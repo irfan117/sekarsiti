@@ -40,17 +40,13 @@ export async function verifyMidtransSignature(
   const encoder = new TextEncoder();
   const data = encoder.encode(rawSignature);
   
-  // Support crypto.subtle (Edge/Node 18+)
-  let hashHex = '';
-  if (typeof crypto !== 'undefined' && crypto.subtle) {
-    const hashBuffer = await crypto.subtle.digest('SHA-512', data);
-    const hashArray = Array.from(new Uint8Array(hashBuffer));
-    hashHex = hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
-  } else {
-    // Fallback Node.js crypto module
-    const nodeCrypto = await import('crypto');
-    hashHex = nodeCrypto.createHash('sha512').update(rawSignature).digest('hex');
+  // Gunakan Web Crypto API standar (didukung native di Cloudflare Workers & Node.js 18+)
+  if (!globalThis.crypto?.subtle) {
+    throw new Error('Web Crypto API (crypto.subtle) tidak tersedia di runtime ini.');
   }
+  const hashBuffer = await globalThis.crypto.subtle.digest('SHA-512', data);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  const hashHex = hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
 
   return hashHex.toLowerCase() === String(signatureKey).toLowerCase().trim();
 }

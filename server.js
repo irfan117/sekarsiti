@@ -261,15 +261,12 @@ async function verifyMidtransSignature(orderId, statusCode, grossAmount, serverK
   const rawSignature = `${orderId}${statusCode}${grossAmount}${serverKey}`;
   const encoder = new TextEncoder();
   const data = encoder.encode(rawSignature);
-  let hashHex = "";
-  if (typeof crypto !== "undefined" && crypto.subtle) {
-    const hashBuffer = await crypto.subtle.digest("SHA-512", data);
-    const hashArray = Array.from(new Uint8Array(hashBuffer));
-    hashHex = hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
-  } else {
-    const nodeCrypto = await import("crypto");
-    hashHex = nodeCrypto.createHash("sha512").update(rawSignature).digest("hex");
+  if (!globalThis.crypto?.subtle) {
+    throw new Error("Web Crypto API (crypto.subtle) tidak tersedia di runtime ini.");
   }
+  const hashBuffer = await globalThis.crypto.subtle.digest("SHA-512", data);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  const hashHex = hashArray.map((b) => b.toString(16).padStart(2, "0")).join("");
   return hashHex.toLowerCase() === String(signatureKey).toLowerCase().trim();
 }
 async function executePaymentTransition(params) {
@@ -627,7 +624,7 @@ async function handleCheckStatus(req, res) {
 }
 
 // api/cloudinary/delete.ts
-import crypto2 from "crypto";
+import crypto from "crypto";
 async function handleDeleteCloudinaryAsset(req, res) {
   try {
     const { publicId, resourceType = "image" } = req.body || {};
@@ -650,7 +647,7 @@ async function handleDeleteCloudinaryAsset(req, res) {
     }
     const timestamp = Math.floor(Date.now() / 1e3).toString();
     const toSign = `public_id=${publicId}&timestamp=${timestamp}${apiSecret}`;
-    const signature = crypto2.createHash("sha1").update(toSign).digest("hex");
+    const signature = crypto.createHash("sha1").update(toSign).digest("hex");
     const formData = new URLSearchParams();
     formData.append("public_id", publicId);
     formData.append("timestamp", timestamp);
