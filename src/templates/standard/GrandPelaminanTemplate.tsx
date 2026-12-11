@@ -53,7 +53,7 @@ export const GrandPelaminanTemplate: React.FC<Props> = ({ onBackToLanding, onOrd
     invitation={customData}
     onBackToLanding={onBackToLanding}
     onOrder={onOrderViaWhatsApp}
-    orderPrice={49000}
+    orderPrice={69000}
     dataScript={DATA_SCRIPT}
     feedbackScript={FEEDBACK_SCRIPT}
   />

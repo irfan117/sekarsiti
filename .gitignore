@@ -10,6 +10,7 @@ test-results/
 !.env.example
 .venv*
 storage/
+marketing/
 *.mp4
 *.webm
 *.mov

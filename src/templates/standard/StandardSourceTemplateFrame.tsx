@@ -99,6 +99,7 @@ export const buildStandardSourceDocument = (
     songTitle: invitation.songTitle,
     audioUrl: invitation.audioUrl,
     mediaSlots: invitation.mediaSlots,
+    designMode: invitation.designMode || 'with_photos',
   } : null;
   const sourceWithDate = invitation?.countdownIsoDate
     ? sourceHtml.replace(/((?:const|let)\s+[A-Z0-9_]*(?:DATE|TARGET)[A-Z0-9_]*\s*=\s*')[^']+(';)/gi, (_match, prefix, suffix) => prefix + invitation.countdownIsoDate + suffix)
@@ -158,14 +159,92 @@ if (invitation) {
     const selected = typeof target.index === 'number' ? elements.slice(target.index, target.index + 1) : elements;
     selected.forEach((element) => { element.textContent = value; });
   });
+  const isTypographyPure = invitation.designMode === 'typography_pure';
+  const defaultFloralArt = '/images/standard_editorial_floral_arch.jpg';
+  const buildMonogramSvg = (label, roleText) => {
+    const initial = String(label || 'S').trim().charAt(0).toLocaleUpperCase('id-ID') || 'S';
+    const sub = String(roleText || '').replace(/[<>&"]/g, '');
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500">'
+      + '<rect width="400" height="500" fill="#FAF8F3"/>'
+      + '<rect x="18" y="18" width="364" height="464" rx="182" fill="none" stroke="#C6A679" stroke-width="1.5" stroke-opacity="0.7"/>'
+      + '<rect x="30" y="30" width="340" height="440" rx="170" fill="none" stroke="#C6A679" stroke-width="0.75" stroke-dasharray="4 4" stroke-opacity="0.5"/>'
+      + '<circle cx="200" cy="225" r="78" fill="#F3EFE6" stroke="#C6A679" stroke-width="1.2"/>'
+      + '<text x="200" y="250" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="84" fill="#181816">' + initial + '</text>'
+      + '<text x="200" y="346" text-anchor="middle" font-family="sans-serif" font-size="13" letter-spacing="4" fill="#8C734B">' + sub + '</text>'
+      + '</svg>';
+    return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+  };
+
+  const heroImgVal = valueFor('mediaSlots.heroImage');
+  const brideImgVal = valueFor('mediaSlots.bridePortrait');
+  const groomImgVal = valueFor('mediaSlots.groomPortrait');
+  const galleryArr = (invitation.mediaSlots && Array.isArray(invitation.mediaSlots.galleryImages))
+    ? invitation.mediaSlots.galleryImages.filter(Boolean)
+    : [];
+  const hasRealUserPhotos = !isTypographyPure && Boolean(heroImgVal || brideImgVal || groomImgVal || galleryArr.length > 0);
+  const replacedElements = new Set();
+
   (config.imageTargets || []).forEach((target) => {
+    const elements = Array.from(document.querySelectorAll(target.selector));
+    if (!elements.length) return;
+    if (target.slot === 'mediaSlots.bridePortrait') {
+      elements.forEach((element, idx) => {
+        replacedElements.add(element);
+        if (isTypographyPure) {
+          element.src = idx === 1
+            ? buildMonogramSvg(invitation.groomName, 'MEMPELAI PRIA')
+            : buildMonogramSvg(invitation.brideName, 'MEMPELAI WANITA');
+          return;
+        }
+        const candidate = idx === 1 ? (groomImgVal || brideImgVal) : brideImgVal;
+        if (typeof candidate === 'string' && candidate) {
+          element.src = candidate;
+        } else {
+          element.src = idx === 1
+            ? buildMonogramSvg(invitation.groomName, 'MEMPELAI PRIA')
+            : buildMonogramSvg(invitation.brideName, 'MEMPELAI WANITA');
+        }
+      });
+      return;
+    }
     const value = valueFor(target.slot);
-    if (typeof value !== 'string' || !value) return;
-    document.querySelectorAll(target.selector).forEach((element) => { element.src = value; });
+    elements.forEach((element) => {
+      replacedElements.add(element);
+      if (!isTypographyPure && typeof value === 'string' && value) {
+        element.src = value;
+      } else {
+        element.src = defaultFloralArt;
+      }
+    });
   });
-  if (config.gallerySelector && invitation.mediaSlots && Array.isArray(invitation.mediaSlots.galleryImages)) {
-    const images = invitation.mediaSlots.galleryImages.filter(Boolean);
-    if (images.length) document.querySelectorAll(config.gallerySelector).forEach((image, index) => { image.src = images[index % images.length]; });
+
+  if (config.gallerySelector) {
+    const galleryImgs = Array.from(document.querySelectorAll(config.gallerySelector));
+    const shouldHideGallery = isTypographyPure || galleryArr.length < 3;
+    if (shouldHideGallery && galleryImgs.length) {
+      const gallerySection = galleryImgs[0].closest('section, [id*="gallery"], [id="page-5"]');
+      if (gallerySection) {
+        gallerySection.style.display = 'none';
+      } else {
+        galleryImgs.forEach((img) => { img.style.display = 'none'; });
+      }
+    } else if (galleryArr.length >= 3) {
+      galleryImgs.forEach((image, index) => {
+        replacedElements.add(image);
+        image.src = galleryArr[index % galleryArr.length];
+      });
+    }
+  }
+
+  // Sapu bersih seluruh <img> sisa (foto demo orang lain) ketika mode Tanpa Foto atau tanpa galeri
+  if (isTypographyPure || !hasRealUserPhotos || galleryArr.length < 3) {
+    document.querySelectorAll('img').forEach((img) => {
+      if (replacedElements.has(img)) return;
+      if (img.closest('[style*="display: none"]')) return;
+      const src = img.getAttribute('src') || '';
+      if (src.startsWith('data:image/svg')) return;
+      img.src = defaultFloralArt;
+    });
   }
   (config.mapTargets || []).forEach((selector) => {
     if (!invitation.mapsUrl) return;
@@ -378,7 +457,7 @@ export const StandardSourceTemplateFrame: React.FC<Props> = ({
           className="fixed right-4 top-4 z-[80] inline-flex items-center gap-1.5 rounded-full bg-[#181816] hover:bg-[#C6A679] hover:text-[#181816] text-[#FAF9F6] px-4 py-2 text-xs font-semibold shadow-lg transition-all active:scale-95 cursor-pointer backdrop-blur"
         >
           <Zap size={14} className="text-[#C6A679]" />
-          <span>Pesan Template Ini (Rp{orderPrice ? orderPrice.toLocaleString('id-ID') : '49.000'})</span>
+          <span>Pesan Template Ini (Rp{orderPrice ? orderPrice.toLocaleString('id-ID') : '69.000'})</span>
         </button>
       )}
     </div>

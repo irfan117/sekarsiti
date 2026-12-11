@@ -38,8 +38,8 @@ async function runTests() {
   // 1. Pengguna memanipulasi harga menjadi Rp100
   test('1. Proteksi Manipulasi Harga: Harga diambil dari katalog resmi server', () => {
     const pkg = resolvePackagePrice('standar-royal-classic');
-    assert.strictEqual(pkg?.officialPrice, 49000, 'Harga resmi harus Rp49.000');
-    // Berapa pun nilai yang dikirim frontend, resolvePackagePrice tetap Rp49.000
+    assert.strictEqual(pkg?.officialPrice, 69000, 'Harga resmi harus Rp69.000');
+    // Berapa pun nilai yang dikirim frontend, resolvePackagePrice tetap Rp69.000
   });
 
   // 2. Pengguna mengirim package ID yang tidak valid
@@ -53,7 +53,7 @@ async function runTests() {
     const isValid = await verifyMidtransSignature(
       'ORDER-123',
       '200',
-      '49000',
+      '69000',
       'Mid-server-secret-key',
       'fake-signature-key-12345'
     );
@@ -74,13 +74,13 @@ async function runTests() {
 
   // 5. Nominal webhook berbeda dari pesanan internal (Amount Mismatch)
   await testAsync('5. Nominal Webhook Mismatch Ditolak (Anti-Tampering)', async () => {
-    // Simulasi internal order dengan harga paket resmi 49000
+    // Simulasi internal order dengan harga paket resmi 69000
     // Tapi webhook mengirim gross_amount 1000
     // Kita uji logika validasi nominal di paymentProcessor
     const pkg = resolvePackagePrice('standar-royal-classic');
     const receivedAmount = 1000;
     const isAmountValid = pkg ? receivedAmount >= pkg.officialPrice : false;
-    assert.strictEqual(isAmountValid, false, 'Nominal 1000 harus ditolak karena kurang dari 49000');
+    assert.strictEqual(isAmountValid, false, 'Nominal 1000 harus ditolak karena kurang dari 69000');
   });
 
   // 6. Webhook settlement dikirim berulang (Idempotency)

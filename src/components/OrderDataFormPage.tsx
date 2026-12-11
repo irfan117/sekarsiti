@@ -48,7 +48,8 @@ import {
 import { safeCopyToClipboard } from '../utils/clipboardUtils';
 import { useAuth } from '../context/AuthContext';
 
-// Import all 9 Standard Template components for live interactive preview
+// Import all 10 Standard Template components for live interactive preview
+import { SakinahMonogramTemplate } from '../templates/standard/SakinahMonogramTemplate';
 import { RoyalClassicTemplate } from '../templates/standard/RoyalClassicTemplate';
 import { JurnalPesisirTemplate } from '../templates/standard/JurnalPesisirTemplate';
 import { LangitPorselenTemplate } from '../templates/standard/LangitPorselenTemplate';
@@ -69,6 +70,7 @@ const ADMIN_PHONE = '6283850714456';
 const ORDERABLE_TEMPLATES: InvitationItem[] = STANDARD_TEMPLATES;
 
 const STANDARD_COMPONENTS_MAP: Record<string, React.FC<any>> = {
+  'standar-sakinah-monogram': SakinahMonogramTemplate,
   'standar-royal-classic': RoyalClassicTemplate,
   'standar-jurnal-pesisir': JurnalPesisirTemplate,
   'standar-langit-porselen': LangitPorselenTemplate,
@@ -242,8 +244,8 @@ export const OrderDataFormPage: React.FC<OrderDataFormPageProps> = ({
     [templateId]
   );
 
-  const finalPrice = 49000;
-  const formattedPrice = 'Rp49.000';
+  const finalPrice = 69000;
+  const formattedPrice = 'Rp69.000';
 
   // Auth Submit Handler
   const handleAuthSubmit = async (e: React.FormEvent) => {
@@ -817,7 +819,7 @@ export const OrderDataFormPage: React.FC<OrderDataFormPageProps> = ({
                 Pratinjau: {previewData.brideName} &amp; {previewData.groomName}
               </p>
               <p className="text-[10px] text-stone-400 truncate">
-                {selectedTemplate.title} &middot; Seri Standar Rp49.000
+                {selectedTemplate.title} &middot; Seri Standar Rp69.000
               </p>
             </div>
           </div>
@@ -840,7 +842,7 @@ export const OrderDataFormPage: React.FC<OrderDataFormPageProps> = ({
               ) : (
                 <>
                   <Zap className="w-4 h-4 text-[#181816]" />
-                  <span>Lanjut Bayar &amp; Aktifkan (Rp49.000)</span>
+                  <span>Lanjut Bayar &amp; Aktifkan (Rp69.000)</span>
                 </>
               )}
             </button>
@@ -881,7 +883,7 @@ export const OrderDataFormPage: React.FC<OrderDataFormPageProps> = ({
           <div className="space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="text-xs uppercase tracking-widest font-semibold text-[#7A8B74] block">
-                Formulir Pemesanan Mandiri &middot; Seri Standar Rp49.000
+                Formulir Pemesanan Mandiri &middot; Seri Standar Rp69.000
               </span>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] text-emerald-900 font-medium">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
@@ -998,7 +1000,7 @@ export const OrderDataFormPage: React.FC<OrderDataFormPageProps> = ({
                     Pesanan Tersimpan — Menunggu Pembayaran Midtrans
                   </h3>
                   <p className="text-xs text-stone-700 leading-relaxed">
-                    Data undangan ({submittedOrder.clientName}) telah tersimpan dengan aman (ID: <span className="font-mono font-semibold">{submittedOrder.id}</span>). Silakan selesaikan pembayaran tagihan Rp49.000 melalui Virtual Account / QRIS yang Anda pilih.
+                    Data undangan ({submittedOrder.clientName}) telah tersimpan dengan aman (ID: <span className="font-mono font-semibold">{submittedOrder.id}</span>). Silakan selesaikan pembayaran tagihan Rp69.000 melalui Virtual Account / QRIS yang Anda pilih.
                   </p>
                 </div>
               </div>
@@ -1042,7 +1044,7 @@ export const OrderDataFormPage: React.FC<OrderDataFormPageProps> = ({
                   <h2 className="text-sm font-bold text-[#2C2E28]">1. Pilihan Desain Tema Seri Standar</h2>
                 </div>
                 <span className="text-xs font-bold text-[#414A35] bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
-                  Investasi: Rp49.000
+                  Investasi: Rp69.000
                 </span>
               </div>
 
@@ -1082,7 +1084,7 @@ export const OrderDataFormPage: React.FC<OrderDataFormPageProps> = ({
                             <p className="text-[10px] text-stone-500 truncate">{item.styleLabel}</p>
                           </div>
                           <span className="text-[11px] font-bold text-[#414A35] shrink-0">
-                            Rp49.000
+                            Rp69.000
                           </span>
                         </div>
                       </div>

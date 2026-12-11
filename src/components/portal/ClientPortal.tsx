@@ -207,7 +207,7 @@ export const ClientPortal: React.FC<ClientPortalProps> = ({
                     className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#414A35] hover:bg-[#343B2A] text-white rounded-xl text-xs font-semibold shadow-xs transition-colors"
                   >
                     <PlusCircle className="w-4 h-4" />
-                    <span>Pesan Seri Standar (Rp49.000)</span>
+                    <span>Pesan Seri Standar (Rp69.000)</span>
                   </a>
                 </div>
               </div>
@@ -229,7 +229,7 @@ export const ClientPortal: React.FC<ClientPortalProps> = ({
                           {inv.brideName} &amp; {inv.groomName}
                         </p>
                         <p className="text-[11px] text-stone-500 truncate">
-                          {inv.templateId.startsWith('standar-') ? 'Seri Standar (Rp49rb)' : 'Seri Editorial Studio'} &middot;{' '}
+                          {inv.templateId.startsWith('standar-') ? 'Seri Standar (Rp69rb)' : 'Seri Editorial Studio'} &middot;{' '}
                           <span className={inv.status === 'published' ? 'text-emerald-700 font-semibold' : 'text-amber-700 font-semibold'}>
                             {inv.status === 'published' ? 'Publik & Aktif' : 'Menunggu Konfirmasi'}
                           </span>

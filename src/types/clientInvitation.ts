@@ -21,7 +21,8 @@ export type TemplateId =
   | 'standar-serenade-camelia'
   | 'standar-grand-pelaminan'
   | 'standar-timeless-botanical'
-  | 'standar-voilier-de-soie';
+  | 'standar-voilier-de-soie'
+  | 'standar-sakinah-monogram';
 
 export type StandardTemplateId = Extract<TemplateId, `standar-${string}`>;
 

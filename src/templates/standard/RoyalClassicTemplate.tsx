@@ -216,7 +216,7 @@ export const RoyalClassicTemplate: React.FC<Props> = ({ onBackToLanding, onOrder
       invitation={customData}
       onBackToLanding={onBackToLanding}
       onOrder={onOrderViaWhatsApp}
-      orderPrice={49000}
+      orderPrice={69000}
       dataScript={ROYAL_CLASSIC_DATA_SCRIPT}
       feedbackScript={ROYAL_CLASSIC_FEEDBACK_SCRIPT}
     />

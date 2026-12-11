@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { ArrowUpRight, Eye, MessageCircle, Sparkles, Zap, ShieldCheck } from 'lucide-react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { ArrowUpRight, Eye, MessageCircle, Sparkles, Zap, ShieldCheck, CheckCircle2 } from 'lucide-react';
 import { InvitationItem } from '../types';
 import { TEMPLATES } from '../data/catalog';
 import { STANDARD_TEMPLATES } from '../data/standardCatalog';
@@ -12,66 +12,76 @@ const EDITORIAL_META: Record<
   { seriesLabel: string; shortDesc: string }
 > = {
   'noir-editorial': {
-    seriesLabel: 'SERI NO. 01 · NOIR EDITORIAL',
+    seriesLabel: 'NOIR EDITORIAL',
     shortDesc: 'Estetika monokrom high-fashion, split-screen desktop interaktif, dan monogram berkarakter kuat.',
   },
   'ruang-rasa': {
-    seriesLabel: 'SERI NO. 02 · EDITORIAL MONOCHROME',
+    seriesLabel: 'EDITORIAL MONOCHROME',
     shortDesc: 'Eksplorasi tipografi murni, ruang kosong yang bernapas, dan ketenangan kontemporer.',
   },
   'malam-zamrud': {
-    seriesLabel: 'SERI NO. 03 · ART DECO & ONYX',
+    seriesLabel: 'ART DECO & ONYX',
     shortDesc: 'Kemegahan malam beraksen logam kuningan untuk perayaan yang intim nan berwibawa.',
   },
   'setangkai': {
-    seriesLabel: 'SERI NO. 04 · SAGE & FOLIAGE',
+    seriesLabel: 'SAGE & FOLIAGE',
     shortDesc: 'Keanggunan botanical sage yang lembut, hadir dalam tata letak dual-pane yang sinematik.',
   },
   'suasana': {
-    seriesLabel: 'SERI NO. 05 · BOTANICAL ARCHIVE',
+    seriesLabel: 'BOTANICAL ARCHIVE',
     shortDesc: 'Sentuhan tekstur kertas gading dan lipatan interaktif bergaya buku kenangan.',
   },
   'lembayung': {
-    seriesLabel: 'SERI NO. 06 · CINEMATIC 35MM',
+    seriesLabel: 'CINEMATIC 35MM',
     shortDesc: 'Nostalgia rol film sinematik dengan gerbang sampul dua pintu dan polaroid berserak.',
   },
   'cetak-biru': {
-    seriesLabel: 'SERI NO. 07 · BLUEPRINT ARCHIVIST',
+    seriesLabel: 'BLUEPRINT ARCHIVIST',
     shortDesc: 'Presisi cetak biru arsitektur dengan tipografi tabular dan komposisi garis geometris.',
   },
   'atlas-cinta': {
-    seriesLabel: "SERI NO. 08 · TRAVELLER'S ATLAS",
+    seriesLabel: "TRAVELLER'S ATLAS",
     shortDesc: 'Perpaduan peta perjalanan dan kisah yang mengalir dalam format atlas editorial.',
   },
   'lantera': {
-    seriesLabel: 'SERI NO. 09 · GOLD & ONYX LANTERN',
+    seriesLabel: 'GOLD & ONYX LANTERN',
     shortDesc: 'Malam onyx megah beraksen kilau emas, partikel kunang-kunang, dan 3 kolom desktop layout.',
   },
   'pasang': {
-    seriesLabel: 'SERI NO. 10 · COASTAL TIDE & SAND',
+    seriesLabel: 'COASTAL TIDE & SAND',
     shortDesc: 'Nuansa pesisir tenang dengan rising tide water level interaktif dan bingkai kerikil halus.',
   },
   'pop-kuning': {
-    seriesLabel: 'SERI NO. 11 · NEO-BRUTALIST CHEERFUL',
+    seriesLabel: 'NEO-BRUTALIST CHEERFUL',
     shortDesc: 'Gaya pop ceria berani dengan polaroid bertape washi, running marquee, dan panel bab reaktif.',
   },
   'porselen-biru': {
-    seriesLabel: 'SERI NO. 12 · AZULEJO PORCELAIN',
+    seriesLabel: 'AZULEJO PORCELAIN',
     shortDesc: 'Keanggunan ubin keramik Azulejo biru Delft dengan bingkai lengkung kubah dan tiket bertekstur.',
   },
   'senja-kinanti': {
-    seriesLabel: 'SERI NO. 13 · TERRACOTTA SUNSET',
+    seriesLabel: 'TERRACOTTA SUNSET',
     shortDesc: 'Pesona golden hour sinematik dengan video latar senja, sundial berputar, dan background photo parallax ikrar janji suci.',
   },
   'kraton-heritage': {
-    seriesLabel: 'SERI NO. 14 · ROYAL KRATON HERITAGE',
+    seriesLabel: 'ROYAL KRATON HERITAGE',
     shortDesc: 'Adiluhung tradisi kebesaran Keraton Jawa dengan gerbang Kori Agung berstempel segel emas, background photo sakral, dan kidung laras madya.',
   },
 };
 
+const STYLE_LABELS: Record<string, string> = {
+  all: 'Semua Gaya',
+  minimalist: 'Minimalis',
+  luxury: 'Klasik & Mewah',
+  rustic: 'Alam & Pesisir',
+  pastel: 'Floral & Pastel',
+  vintage: 'Sinematik',
+  traditional: 'Adat & Tradisi',
+};
+
 function getEditorialMeta(id: string) {
   return EDITORIAL_META[id] ?? {
-    seriesLabel: 'SERI EKSKLUSIF · SEKARSITI',
+    seriesLabel: 'SERI EKSKLUSIF',
     shortDesc: 'Desain terkurasi dengan ketelitian estetika atelier.',
   };
 }
@@ -91,9 +101,9 @@ export const TemplateCollection: React.FC<TemplateCollectionProps> = ({
   onOpenDedicatedDemo,
   onPreviewPortfolio,
 }) => {
+  const [activeCatalog, setActiveCatalog] = useState<'standar' | 'editorial'>('standar');
+  const [activeStyle, setActiveStyle] = useState<string>('all');
   const [publicPortfolios, setPublicPortfolios] = useState<PortfolioItemData[]>([]);
-  const [visibleCards, setVisibleCards] = useState<Set<string>>(new Set());
-  const cardRefs = useRef<Map<string, HTMLElement>>(new Map());
 
   useEffect(() => {
     PortfolioStore.initFromSupabase().then(() => {
@@ -105,24 +115,17 @@ export const TemplateCollection: React.FC<TemplateCollectionProps> = ({
     return unsubscribe;
   }, []);
 
-  // Intersection Observer for stagger reveal
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const id = (entry.target as HTMLElement).dataset.cardId;
-            if (id) setVisibleCards((prev) => new Set([...prev, id]));
-          }
-        });
-      },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
-    );
-    cardRefs.current.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
+  // Reset filter gaya ketika berpindah antar katalog
+  const handleSwitchCatalog = (catalog: 'standar' | 'editorial', scrollToTop = false) => {
+    setActiveCatalog(catalog);
+    setActiveStyle('all');
+    if (scrollToTop) {
+      const section = document.getElementById('koleksi');
+      section?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
 
-  const portfolioByTemplateId = React.useMemo(() => {
+  const portfolioByTemplateId = useMemo(() => {
     const map = new Map<string, PortfolioItemData>();
     publicPortfolios.forEach((p) => {
       if (p.templateId && !map.has(p.templateId)) map.set(p.templateId, p);
@@ -130,373 +133,396 @@ export const TemplateCollection: React.FC<TemplateCollectionProps> = ({
     return map;
   }, [publicPortfolios]);
 
+  const currentItems = activeCatalog === 'standar' ? STANDARD_TEMPLATES : TEMPLATES;
+
+  // Daftar gaya unik yang tersedia pada katalog aktif
+  const availableStyles = useMemo(() => {
+    const styleSet = new Set<string>();
+    currentItems.forEach((item) => {
+      if (item.style) styleSet.add(String(item.style));
+    });
+    return ['all', ...Array.from(styleSet)];
+  }, [currentItems]);
+
+  const filteredItems = useMemo(() => {
+    if (activeStyle === 'all') return currentItems;
+    return currentItems.filter((item) => String(item.style) === activeStyle);
+  }, [currentItems, activeStyle]);
+
+  const minStandardPrice = useMemo(
+    () => Math.min(...STANDARD_TEMPLATES.map((t) => t.price)),
+    []
+  );
+  const minEditorialPrice = useMemo(
+    () => Math.min(...TEMPLATES.map((t) => t.price)),
+    []
+  );
+
   return (
-    <section id="koleksi" className="py-20 sm:py-28 bg-[#FAF9F6]">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-24">
+    <section id="koleksi" className="py-14 sm:py-24 bg-[#FAF9F6]">
+      {/* Anchor kompatibilitas navigasi lama */}
+      <div id="katalog-standar" className="scroll-mt-20" />
+      <div id="katalog-editorial" className="scroll-mt-20" />
 
-        {/* =========================================================================
-            KATALOG 1: SERI STANDAR - DITEMPATKAN DI ATAS
-            Template standar dengan pilihan desain dan alur pemesanan mandiri.
-           ========================================================================= */}
-        <div id="katalog-standar" className="space-y-12">
-          {/* Header Seri Standar */}
-          <div className="space-y-4 max-w-3xl text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#181816] text-[#C6A679] text-[11px] font-sans font-semibold tracking-wider uppercase">
-              <Sparkles className="w-3 h-3 text-[#C6A679]" />
-              Seri Standar · {STANDARD_TEMPLATES.length} Pilihan Desain
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 space-y-6 sm:space-y-10">
+
+        {/* ——— Unified Section Header ——— */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6">
+          <div className="space-y-2.5 sm:space-y-3 max-w-2xl text-left">
+            <div className="inline-flex items-center gap-2">
+              <span className="block w-5 h-[1px] bg-[#C6A679]" />
+              <p className="text-[10px] sm:text-[11px] font-sans font-semibold tracking-[0.18em] text-[#C6A679] uppercase">
+                Koleksi Desain Sekarsiti
+              </p>
             </div>
-            <h2 className="font-serif font-normal text-[#181816] text-3xl sm:text-4xl lg:text-[2.6rem] leading-[1.18] tracking-[-0.015em]">
-              Undangan Pernikahan Digital, Sesuai Gaya Anda.
+            <h2 className="font-serif font-normal text-[#181816] text-2xl sm:text-4xl lg:text-[2.6rem] leading-[1.18] tracking-[-0.015em]">
+              Pilih Katalog Sesuai Kebutuhan Anda.
             </h2>
-            <p className="font-sans text-base text-[#716E68] font-light leading-relaxed max-w-2xl">
-              Pilih desain yang paling sesuai dengan impian Anda, buka demo interaktifnya, lalu lakukan pemesanan mandiri 100% otomatis. Bayar instan via Midtrans (QRIS / Virtual Account) Rp49.000 dan undangan Anda langsung terbit aktif seketika lengkap dengan Portal Klien untuk kelola RSVP, buku tamu, dan musik.
+            <p className="font-sans text-xs sm:text-sm text-[#716E68] font-light leading-relaxed max-w-xl">
+              Tersedia dua lini koleksi: <strong>Seri Standar</strong> untuk pemesanan mandiri serba instan, serta <strong>Seri Editorial</strong> dengan kurasi penuh bersama desainer studio.
             </p>
+          </div>
+        </div>
 
-            {/* Feature Highlights Banner */}
-            <div className="flex flex-wrap items-center gap-2.5 pt-2">
-              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-[12px] font-medium border border-emerald-200">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                Rp49.000 &middot; Aktivasi Otomatis
+        {/* ——— Sticky Segmented Catalog Switcher + Style Filter ——— */}
+        <div className="sticky top-[56px] sm:top-[64px] z-30 -mx-4 px-4 sm:mx-0 sm:px-0 py-3 bg-[#FAF9F6]/95 backdrop-blur-md border-b border-[#E8E5DF]/80 space-y-3">
+          {/* 2-Catalog Segmented Control */}
+          <div
+            role="tablist"
+            aria-label="Pilih katalog undangan"
+            className="grid grid-cols-2 p-1 bg-[#EDEAE2] rounded-2xl border border-[#E2DDD3] max-w-xl"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeCatalog === 'standar'}
+              onClick={() => handleSwitchCatalog('standar')}
+              className={`relative flex flex-col sm:flex-row sm:items-center justify-center gap-0.5 sm:gap-2 py-2.5 px-3 rounded-xl text-left sm:text-center transition-all duration-200 cursor-pointer ${
+                activeCatalog === 'standar'
+                  ? 'bg-[#181816] text-[#FAF9F6] shadow-sm'
+                  : 'text-[#5A5751] hover:text-[#181816]'
+              }`}
+            >
+              <div className="flex items-center justify-center gap-1.5">
+                <Zap className={`w-3.5 h-3.5 shrink-0 ${activeCatalog === 'standar' ? 'text-[#C6A679]' : 'text-[#8C734B]'}`} />
+                <span className="text-xs sm:text-sm font-sans font-semibold tracking-tight">
+                  Seri Standar
+                </span>
+                <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
+                  activeCatalog === 'standar'
+                    ? 'bg-white/15 text-[#FAF9F6]'
+                    : 'bg-[#DFDBD1] text-[#5A5751]'
+                }`}>
+                  {STANDARD_TEMPLATES.length}
+                </span>
+              </div>
+              <span className={`text-[10px] text-center sm:hidden ${
+                activeCatalog === 'standar' ? 'text-[#C6A679]' : 'text-[#716E68]'
+              }`}>
+                Mandiri · Mulai Rp{(minStandardPrice / 1000).toFixed(0)}rb
               </span>
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-stone-100 text-stone-700 text-[12px] font-medium border border-stone-200">
-                <Zap className="w-3.5 h-3.5 text-amber-600" />
-                Langsung Jadi Hari Ini
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeCatalog === 'editorial'}
+              onClick={() => handleSwitchCatalog('editorial')}
+              className={`relative flex flex-col sm:flex-row sm:items-center justify-center gap-0.5 sm:gap-2 py-2.5 px-3 rounded-xl text-left sm:text-center transition-all duration-200 cursor-pointer ${
+                activeCatalog === 'editorial'
+                  ? 'bg-[#181816] text-[#FAF9F6] shadow-sm'
+                  : 'text-[#5A5751] hover:text-[#181816]'
+              }`}
+            >
+              <div className="flex items-center justify-center gap-1.5">
+                <Sparkles className={`w-3.5 h-3.5 shrink-0 ${activeCatalog === 'editorial' ? 'text-[#C6A679]' : 'text-[#8C734B]'}`} />
+                <span className="text-xs sm:text-sm font-sans font-semibold tracking-tight">
+                  Seri Editorial
+                </span>
+                <span className={`text-[10px] font-mono px-1.5 py-0.5 rounded-full ${
+                  activeCatalog === 'editorial'
+                    ? 'bg-white/15 text-[#FAF9F6]'
+                    : 'bg-[#DFDBD1] text-[#5A5751]'
+                }`}>
+                  {TEMPLATES.length}
+                </span>
+              </div>
+              <span className={`text-[10px] text-center sm:hidden ${
+                activeCatalog === 'editorial' ? 'text-[#C6A679]' : 'text-[#716E68]'
+              }`}>
+                Desainer · Mulai Rp{(minEditorialPrice / 1000).toFixed(0)}rb
               </span>
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-stone-100 text-stone-700 text-[12px] font-medium border border-stone-200">
-                <Sparkles className="w-3.5 h-3.5 text-[#C6A679]" />
-                Portal Klien Mandiri (PIN)
+            </button>
+          </div>
+
+          {/* Style Filter Pills (Horizontal Scroll on Mobile) */}
+          <div className="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5">
+            {availableStyles.map((styleKey) => {
+              const isSelected = activeStyle === styleKey;
+              return (
+                <button
+                  key={styleKey}
+                  type="button"
+                  onClick={() => setActiveStyle(styleKey)}
+                  className={`px-3 py-1.5 rounded-full text-[11px] sm:text-xs font-sans font-medium whitespace-nowrap transition-all cursor-pointer shrink-0 border ${
+                    isSelected
+                      ? 'bg-[#414A35] text-[#FAF9F6] border-[#414A35] shadow-2xs'
+                      : 'bg-white text-[#5A5751] border-[#E5E0D6] hover:border-[#C6A679] hover:text-[#181816]'
+                  }`}
+                >
+                  {STYLE_LABELS[styleKey] || styleKey}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* ——— Compact Info Strip for Active Catalog ——— */}
+        {activeCatalog === 'standar' ? (
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-white border border-[#E8E5DF] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
+            <div className="flex items-start sm:items-center gap-2.5 text-left">
+              <div className="p-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/70 shrink-0">
+                <Zap className="w-4 h-4" />
+              </div>
+              <div>
+                <p className="text-xs sm:text-sm font-semibold text-[#181816]">
+                  Seri Standar — Pemesanan Mandiri &amp; Aktif Seketika
+                </p>
+                <p className="text-[11px] sm:text-xs text-[#716E68] leading-snug mt-0.5">
+                  Isi data sendiri, lihat pratinjau nyata, bayar otomatis (QRIS / VA), langsung aktif lengkap dengan Portal Mempelai.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5 sm:shrink-0">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-[10px] sm:text-[11px] font-medium border border-emerald-200/70">
+                <CheckCircle2 className="w-3 h-3" />
+                Siap Hari Ini
               </span>
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-stone-100 text-stone-700 text-[12px] font-medium border border-stone-200">
-                <ShieldCheck className="w-3.5 h-3.5 text-stone-500" />
-                RSVP, Musik, &amp; Amplop Digital
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-stone-100 text-stone-700 text-[10px] sm:text-[11px] font-medium border border-stone-200/70">
+                <ShieldCheck className="w-3 h-3 text-[#8C734B]" />
+                RSVP, Musik &amp; Amplop
               </span>
             </div>
           </div>
+        ) : (
+          <div className="p-3.5 sm:p-4 rounded-2xl bg-white border border-[#E8E5DF] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
+            <div className="flex items-start sm:items-center gap-2.5 text-left">
+              <div className="p-2 rounded-xl bg-[#FAF5EB] text-[#8C734B] border border-[#E8D8BC] shrink-0">
+                <Sparkles className="w-4 h-4" />
+              </div>
+              <div>
+                <p className="text-xs sm:text-sm font-semibold text-[#181816]">
+                  Seri Editorial Atelier — Kurasi Penuh Bersama Desainer
+                </p>
+                <p className="text-[11px] sm:text-xs text-[#716E68] leading-snug mt-0.5">
+                  Tata letak editorial eksklusif, pendampingan foto &amp; revisi penuh via WhatsApp Studio, termasuk Portal Mempelai.
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-1.5 sm:shrink-0">
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FAF5EB] text-[#8C734B] text-[10px] sm:text-[11px] font-medium border border-[#E8D8BC]">
+                <MessageCircle className="w-3 h-3" />
+                Konsultasi Desainer WA
+              </span>
+              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-stone-100 text-stone-700 text-[10px] sm:text-[11px] font-medium border border-stone-200/70">
+                <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                1 Hari Pengerjaan
+              </span>
+            </div>
+          </div>
+        )}
 
-          {/* Grid Seri Standar */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-7">
-            {STANDARD_TEMPLATES.map((item, idx) => {
-              const isVisible = visibleCards.has(item.id);
-              const handleCardClick = () => {
-                if (item.hasDedicatedDemo) {
-                  onOpenDedicatedDemo(item.id);
-                } else {
-                  onPreviewTemplate(item);
-                }
-              };
+        {/* ——— Compact 2-Column Mobile / 3-Column Desktop Grid ——— */}
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 xl:gap-7">
+          {filteredItems.map((item) => {
+            const isStandar = activeCatalog === 'standar';
+            const matching = !isStandar ? portfolioByTemplateId.get(item.id) : undefined;
+            const isRealPortfolio = Boolean(matching && !matching.id.startsWith('PF-DEFAULT-'));
+            const cardImage =
+              isRealPortfolio && (matching!.coverImage || matching!.heroImage)
+                ? (matching!.coverImage || matching!.heroImage)!
+                : item.image;
 
-              return (
-                <article
-                  key={item.id}
-                  ref={(el) => {
-                    if (el) cardRefs.current.set(item.id, el);
-                  }}
-                  data-card-id={item.id}
-                  className={`group flex flex-col bg-white border border-[#E8E5DF] hover:border-[#C6A679] rounded-2xl overflow-hidden shadow-[0_2px_10px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_45px_rgba(198,166,121,0.18)] transition-all duration-500 ease-out ${
-                    isVisible
-                      ? 'opacity-100 translate-y-0'
-                      : 'opacity-0 translate-y-[15px]'
-                  }`}
-                  style={{ transitionDelay: `${idx * 90}ms` }}
+            const editorialMeta = !isStandar ? getEditorialMeta(item.id) : null;
+            const subtitleLabel = isStandar ? item.styleLabel : editorialMeta!.seriesLabel;
+            const cardDescription = isStandar ? item.description : editorialMeta!.shortDesc;
+
+            const handleOpenDemo = () => {
+              if (isRealPortfolio && onPreviewPortfolio) {
+                onPreviewPortfolio(matching!);
+              } else if (item.hasDedicatedDemo) {
+                onOpenDedicatedDemo(item.id);
+              } else {
+                onPreviewTemplate(item);
+              }
+            };
+
+            const handleOrder = () => {
+              if (isStandar && onOrderStandard) {
+                onOrderStandard(item);
+              } else {
+                onOrderViaWhatsApp(item);
+              }
+            };
+
+            return (
+              <article
+                key={item.id}
+                className="group flex flex-col bg-white border border-[#E8E5DF] hover:border-[#C6A679] rounded-xl sm:rounded-2xl overflow-hidden shadow-[0_1px_4px_rgba(0,0,0,0.03)] hover:shadow-[0_10px_35px_rgba(198,166,121,0.16)] transition-all duration-300"
+              >
+                {/* Cover Image — Compact 3:4 on mobile, 4:5 on desktop */}
+                <div
+                  onClick={handleOpenDemo}
+                  className="relative overflow-hidden bg-[#EDE9E0] cursor-pointer aspect-[3/4] sm:aspect-[4/5]"
                 >
-                  {/* Cover Image */}
-                  <div
-                    onClick={handleCardClick}
-                    className="relative overflow-hidden bg-[#EDE9E0] cursor-pointer"
-                    style={{ aspectRatio: '4/5' }}
-                  >
-                    <img
-                      src={item.image}
-                      alt={`Template undangan standar ${item.title} — sekarsiti`}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover group-hover:scale-[1.035] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                    />
+                  <img
+                    src={cardImage}
+                    alt={`Template undangan digital ${item.title} — sekarsiti`}
+                    loading="lazy"
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
+                  />
 
-                    {/* Hover overlay */}
-                    <div className="absolute inset-0 bg-[#181816]/35 opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-center justify-center">
-                      <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FAF9F6]/95 text-[#181816] text-[12px] font-sans font-semibold shadow-sm translate-y-1 group-hover:translate-y-0 transition-transform duration-300">
-                        <Eye className="w-3.5 h-3.5" />
-                        Buka Demo Interaktif
-                      </span>
-                    </div>
+                  {/* Desktop Hover Overlay */}
+                  <div className="hidden sm:flex absolute inset-0 bg-[#181816]/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 items-center justify-center">
+                    <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FAF9F6]/95 text-[#181816] text-xs font-sans font-semibold shadow-sm translate-y-1 group-hover:translate-y-0 transition-transform duration-300">
+                      <Eye className="w-3.5 h-3.5" />
+                      Buka Demo Interaktif
+                    </span>
+                  </div>
 
-                    {/* Badges */}
-                    <div className="absolute top-3.5 left-3.5 flex flex-col gap-1.5">
-                      <span className="text-[10px] font-sans font-bold tracking-[0.12em] uppercase bg-[#181816] text-[#C6A679] px-2.5 py-1 rounded-full shadow-xs">
-                        {item.categoryLabel || 'Seri Standar'}
+                  {/* Top-Left Badge (Single clean badge on mobile) */}
+                  <div className="absolute top-2 left-2 sm:top-3 sm:left-3 flex flex-col gap-1">
+                    {item.isBestSeller ? (
+                      <span className="text-[9px] sm:text-[10px] font-sans font-bold tracking-[0.1em] uppercase bg-[#181816]/90 text-[#C6A679] px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full backdrop-blur-xs">
+                        Terlaris
                       </span>
-                      {item.isBestSeller && (
-                        <span className="text-[10px] font-sans font-bold tracking-[0.12em] uppercase bg-[#C6A679] text-[#181816] px-2.5 py-1 rounded-full shadow-xs">
-                          Paling Disukai
+                    ) : item.isNew ? (
+                      <span className="text-[9px] sm:text-[10px] font-sans font-bold tracking-[0.1em] uppercase bg-[#C6A679]/95 text-[#181816] px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full backdrop-blur-xs">
+                        Baru
+                      </span>
+                    ) : null}
+                  </div>
+
+                  {/* Subtle Demo Tap Indicator on Mobile */}
+                  <div className="sm:hidden absolute bottom-2 right-2">
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#181816]/75 backdrop-blur-xs text-[#FAF9F6] text-[9px] font-medium">
+                      <Eye className="w-2.5 h-2.5 text-[#C6A679]" />
+                      Demo
+                    </span>
+                  </div>
+                </div>
+
+                {/* Card Content */}
+                <div className="p-2.5 sm:p-5 flex flex-col gap-2.5 sm:gap-4 flex-1 justify-between">
+                  <div className="space-y-1 sm:space-y-1.5 text-left">
+                    <p className="text-[9px] sm:text-[10px] font-sans font-semibold tracking-[0.1em] sm:tracking-[0.14em] text-[#C6A679] uppercase line-clamp-1">
+                      {subtitleLabel}
+                    </p>
+                    <h3
+                      onClick={handleOpenDemo}
+                      className="font-serif text-[15px] sm:text-xl font-normal text-[#181816] leading-snug hover:text-[#C6A679] transition-colors cursor-pointer line-clamp-1"
+                    >
+                      {item.title}
+                    </h3>
+                    {/* Description shown on tablet/desktop to keep mobile cards crisp */}
+                    <p className="hidden sm:block font-sans text-[13px] text-[#716E68] font-light leading-relaxed line-clamp-2">
+                      {cardDescription}
+                    </p>
+                  </div>
+
+                  {/* Price + Action Footer */}
+                  <div className="space-y-2 sm:space-y-3 pt-1.5 sm:pt-3 border-t border-[#F0EDE8]">
+                    {/* Pricing Row */}
+                    <div className="flex items-baseline flex-wrap gap-x-1.5 gap-y-0.5">
+                      <span className="font-sans text-[13px] sm:text-base font-bold text-[#181816]">
+                        Rp{item.price.toLocaleString('id-ID')}
+                      </span>
+                      {item.originalPrice && (
+                        <span className="font-sans text-[10px] sm:text-xs text-[#B0AB9E] line-through font-light">
+                          Rp{item.originalPrice.toLocaleString('id-ID')}
                         </span>
                       )}
                     </div>
 
-                    <div className="absolute top-3.5 right-3.5">
-                      <span className="text-[11px] font-mono font-bold bg-white/90 backdrop-blur-sm text-stone-900 px-2 py-0.5 rounded-md shadow-xs">
-                        Rp{item.price.toLocaleString('id-ID')}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Card Content */}
-                  <div className="p-5 sm:p-6 flex flex-col gap-4 flex-1 justify-between">
-                    <div className="space-y-2 text-left">
-                      <p className="text-[10px] font-sans font-semibold tracking-[0.14em] text-[#C6A679] uppercase">
-                        {item.styleLabel}
-                      </p>
-                      <h3
-                        onClick={handleCardClick}
-                        className="font-serif text-xl sm:text-2xl font-normal text-[#181816] leading-tight hover:text-[#C6A679] transition-colors duration-200 cursor-pointer"
+                    {/* Action Buttons — Compact touch-friendly on mobile, full on desktop */}
+                    <div className="flex items-center gap-1.5 sm:gap-2">
+                      <button
+                        type="button"
+                        onClick={handleOpenDemo}
+                        className="inline-flex items-center justify-center gap-1 text-[11px] sm:text-xs font-sans font-medium text-[#5A5751] hover:text-[#181816] py-1.5 sm:py-2 px-2.5 sm:px-3.5 rounded-full border border-[#E5E0D6] hover:border-[#181816] transition-colors cursor-pointer shrink-0"
                       >
-                        {item.title}
-                      </h3>
-                      <p className="font-sans text-[13px] text-[#716E68] font-light leading-relaxed line-clamp-2">
-                        {item.description}
-                      </p>
-                    </div>
+                        <span>Demo</span>
+                        <ArrowUpRight className="w-3 h-3 hidden sm:inline" />
+                      </button>
 
-                    {/* Features list mini */}
-                    <div className="space-y-1.5 py-2 border-y border-[#F3EFEA] text-left">
-                      {item.features?.slice(1, 4).map((f, i) => (
-                        <div key={i} className="flex items-center gap-1.5 text-[11px] text-[#5A5751]">
-                          <span className="w-1 h-1 rounded-full bg-[#C6A679]" />
-                          <span className="line-clamp-1">{f}</span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Pricing + Action Buttons */}
-                    <div className="pt-2 flex items-center justify-between gap-2">
-                      <div className="flex items-baseline gap-2">
-                        <span className="font-sans text-base font-semibold text-[#181816]">
-                          Rp{item.price.toLocaleString('id-ID')}
-                        </span>
-                        {item.originalPrice && (
-                          <span className="font-sans text-[11px] text-[#B0AB9E] line-through font-light">
-                            Rp{item.originalPrice.toLocaleString('id-ID')}
-                          </span>
+                      <button
+                        type="button"
+                        onClick={handleOrder}
+                        className={`flex-1 inline-flex items-center justify-center gap-1 sm:gap-1.5 text-[11px] sm:text-xs font-sans font-semibold text-[#FAF9F6] py-1.5 sm:py-2 px-2.5 sm:px-4 rounded-full transition-all cursor-pointer shadow-2xs active:scale-[0.98] whitespace-nowrap ${
+                          isStandar
+                            ? 'bg-[#414A35] hover:bg-[#2C2E28]'
+                            : 'bg-[#181816] hover:bg-[#C6A679]'
+                        }`}
+                      >
+                        {isStandar ? (
+                          <>
+                            <Zap className="w-3 h-3 text-[#C6A679] shrink-0" />
+                            <span className="sm:hidden">Pesan</span>
+                            <span className="hidden sm:inline">Pesan Instan</span>
+                          </>
+                        ) : (
+                          <>
+                            <MessageCircle className="w-3 h-3 shrink-0" />
+                            <span className="sm:hidden">Konsultasi</span>
+                            <span className="hidden sm:inline">Konsultasi WA</span>
+                          </>
                         )}
-                      </div>
-
-                      <div className="flex items-center gap-2 shrink-0">
-                        <button
-                          onClick={handleCardClick}
-                          className="inline-flex items-center gap-1 text-[12px] font-sans font-medium text-[#716E68] hover:text-[#181816] py-1.5 px-3 rounded-full border border-[#E8E5DF] hover:border-[#181816] transition-all duration-200 cursor-pointer whitespace-nowrap"
-                        >
-                          Demo
-                          <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                        </button>
-
-                        <button
-                          onClick={() => (onOrderStandard ? onOrderStandard(item) : onOrderViaWhatsApp(item))}
-                          className="inline-flex items-center gap-1.5 text-[12px] font-sans font-semibold text-[#FAF9F6] bg-[#414A35] hover:bg-[#2C2E28] py-1.5 px-3.5 rounded-full transition-all duration-300 cursor-pointer whitespace-nowrap shadow-sm active:scale-95"
-                        >
-                          <Zap className="w-3.5 h-3.5 text-[#C6A679]" />
-                          Pesan Instan
-                        </button>
-                      </div>
+                      </button>
                     </div>
 
-                    {/* Footer completion note */}
-                    <div className="flex items-center justify-between text-[11px] font-sans text-[#9C9891]">
+                    {/* Desktop Footer Meta */}
+                    <div className="hidden sm:flex items-center justify-between text-[11px] font-sans text-[#9C9891] pt-0.5">
                       <div className="flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                        <span className={`w-1.5 h-1.5 rounded-full ${isStandar ? 'bg-emerald-500 animate-pulse' : 'bg-[#C6A679]'}`} />
                         <span>{item.completionTime}</span>
                       </div>
                       <span className="text-[10px] tracking-wide text-[#8C734B] font-medium">
-                        Portal Data Klien
+                        Termasuk Portal Mempelai
                       </span>
                     </div>
-
                   </div>
-                </article>
-              );
-            })}
-          </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
 
-        {/* ——— Section Divider & Transition to Atelier Collection ——— */}
-        <div className="relative py-6 flex items-center justify-center">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-[#E8E5DF]" />
-          </div>
-          <div className="relative px-6 py-2.5 bg-[#FAF9F6] border border-[#E8E5DF] rounded-full flex items-center gap-2.5 shadow-xs">
-            <span className="w-2 h-2 rounded-full bg-[#C6A679]" />
-            <span className="text-[11px] font-sans font-semibold tracking-[0.16em] uppercase text-[#716E68]">
-              Atau Eksplorasi Koleksi Editorial Atelier Penuh Kurator di Bawah Ini
-            </span>
-          </div>
-        </div>
-
-        {/* =========================================================================
-            KATALOG 2: SERI EDITORIAL ATELIER (KATALOG ASLI SEBELUMNYA)
-            Ditempatkan di bawah Seri Standar.
-            Menampilkan seluruh 14 template asli tanpa tombol "Lihat Lebih Banyak".
-           ========================================================================= */}
-        <div id="katalog-editorial" className="space-y-12">
-          {/* Section Header Editorial */}
-          <div className="space-y-5 max-w-2xl text-left">
-            <div className="inline-flex items-center gap-2.5">
-              <span className="block w-6 h-[1px] bg-[#C6A679]" />
-              <p className="text-[11px] font-sans font-semibold tracking-[0.18em] text-[#C6A679] uppercase">
-                Seri Editorial Atelier 2025
+        {/* ——— Bottom Cross-Catalog Switcher Banner ——— */}
+        <div className="pt-4 sm:pt-6">
+          <div className="p-4 sm:p-5 rounded-2xl bg-[#F3EFE6] border border-[#E5DFD3] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+            <div className="text-left space-y-0.5">
+              <p className="text-xs sm:text-sm font-serif font-semibold text-[#181816]">
+                {activeCatalog === 'standar'
+                  ? 'Ingin desain yang lebih artistik dengan pendampingan desainer?'
+                  : 'Ingin undangan yang langsung jadi hari ini dengan pemesanan mandiri?'}
+              </p>
+              <p className="text-[11px] sm:text-xs text-[#716E68]">
+                {activeCatalog === 'standar'
+                  ? `Lihat ${TEMPLATES.length} pilihan Seri Editorial Atelier dengan kebebasan revisi penuh.`
+                  : `Lihat ${STANDARD_TEMPLATES.length} pilihan Seri Standar yang otomatis aktif setelah pembayaran.`}
               </p>
             </div>
-            <h2 className="font-serif font-normal text-[#181816] text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.18] tracking-[-0.015em] text-balance">
-              Koleksi yang Berbicara<br className="hidden sm:block" /> Melalui Rasa.
-            </h2>
-            <p className="font-sans text-base text-[#716E68] font-light leading-relaxed max-w-lg">
-              Pilihlah nuansa yang paling dekat dengan kepribadian berdua — dari minimalisme monokrom,
-              kehangatan kertas arsip, hingga nostalgi rol film sinematik. Didukung pendampingan kurator desainer
-              dan fleksibilitas revisi penuh.
-            </p>
-          </div>
-
-          {/* Template Grid — All 14 Original Editorial Templates */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7">
-            {TEMPLATES.map((template, idx) => {
-              const matching = portfolioByTemplateId.get(template.id);
-              const isReal = Boolean(matching && !matching.id.startsWith('PF-DEFAULT-'));
-              const cardImage = isReal && (matching!.coverImage || matching!.heroImage)
-                ? (matching!.coverImage || matching!.heroImage)
-                : template.image;
-
-              const { seriesLabel, shortDesc } = getEditorialMeta(template.id);
-              const isVisible = visibleCards.has(template.id);
-
-              const handleClick = () => {
-                if (isReal && onPreviewPortfolio) onPreviewPortfolio(matching!);
-                else if (template.hasDedicatedDemo) onOpenDedicatedDemo(template.id);
-                else onPreviewTemplate(template);
-              };
-
-              return (
-                <article
-                  key={template.id}
-                  ref={(el) => {
-                    if (el) cardRefs.current.set(template.id, el);
-                  }}
-                  data-card-id={template.id}
-                  className={`group flex flex-col bg-white border border-[#E8E5DF] hover:border-[#C6A679]/60 rounded-2xl overflow-hidden shadow-[0_1px_4px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_40px_rgba(0,0,0,0.08)] transition-all duration-500 ease-out ${
-                    isVisible
-                      ? 'opacity-100 translate-y-0'
-                      : 'opacity-0 translate-y-[15px]'
-                  }`}
-                  style={{ transitionDelay: `${(idx % 3) * 80}ms` }}
-                >
-
-                  {/* ——— Cover Image (Portrait 4:5 ratio) ——— */}
-                  <div
-                    onClick={handleClick}
-                    className="relative overflow-hidden bg-[#EDE9E0] cursor-pointer"
-                    style={{ aspectRatio: '4/5' }}
-                  >
-                    <img
-                      src={cardImage}
-                      alt={`Template undangan digital ${template.title} — sekarsiti`}
-                      referrerPolicy="no-referrer"
-                      className="w-full h-full object-cover group-hover:scale-[1.035] transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]"
-                    />
-
-                    {/* Hover overlay */}
-                    <div className="absolute inset-0 bg-[#181816]/30 opacity-0 group-hover:opacity-100 transition-opacity duration-400 flex items-center justify-center">
-                      <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#FAF9F6]/95 text-[#181816] text-[12px] font-sans font-semibold shadow-sm translate-y-1 group-hover:translate-y-0 transition-transform duration-300">
-                        <Eye className="w-3.5 h-3.5" />
-                        Buka Demo
-                      </span>
-                    </div>
-
-                    {/* Badges */}
-                    <div className="absolute top-3.5 left-3.5 flex flex-col gap-1.5">
-                      {template.isBestSeller && (
-                        <span className="text-[10px] font-sans font-bold tracking-[0.12em] uppercase bg-[#181816] text-[#C6A679] px-2.5 py-1 rounded-full">
-                          Terlaris
-                        </span>
-                      )}
-                      {template.isNew && (
-                        <span className="text-[10px] font-sans font-bold tracking-[0.12em] uppercase bg-[#C6A679] text-[#181816] px-2.5 py-1 rounded-full">
-                          Baru
-                        </span>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* ——— Card Content ——— */}
-                  <div className="p-5 sm:p-6 flex flex-col gap-4 flex-1 justify-between">
-
-                    <div className="space-y-2 text-left">
-                      {/* Series label */}
-                      <p className="text-[10px] font-sans font-semibold tracking-[0.14em] text-[#C6A679] uppercase">
-                        {seriesLabel}
-                      </p>
-
-                      {/* Title */}
-                      <h3
-                        onClick={handleClick}
-                        className="font-serif text-xl sm:text-2xl font-normal text-[#181816] leading-tight hover:text-[#C6A679] transition-colors duration-200 cursor-pointer"
-                      >
-                        {template.title}
-                      </h3>
-
-                      {/* Short editorial description */}
-                      <p className="font-sans text-[13px] text-[#716E68] font-light leading-relaxed line-clamp-2">
-                        {shortDesc}
-                      </p>
-                    </div>
-
-                    {/* ——— Footer: Price + Actions ——— */}
-                    <div className="pt-3 border-t border-[#F0EDE8] flex items-center justify-between gap-2">
-
-                      {/* Pricing */}
-                      <div className="flex items-baseline gap-2">
-                        <span className="font-sans text-sm font-semibold text-[#181816]">
-                          Rp{template.price.toLocaleString('id-ID')}
-                        </span>
-                        {template.originalPrice && (
-                          <span className="font-sans text-[11px] text-[#B0AB9E] line-through font-light">
-                            Rp{template.originalPrice.toLocaleString('id-ID')}
-                          </span>
-                        )}
-                      </div>
-
-                      {/* Action buttons */}
-                      <div className="flex items-center gap-2 shrink-0">
-                        <button
-                          onClick={handleClick}
-                          className="inline-flex items-center gap-1 text-[12px] font-sans font-medium text-[#716E68] hover:text-[#181816] py-1.5 px-3 rounded-full border border-[#E8E5DF] hover:border-[#181816] transition-all duration-200 cursor-pointer whitespace-nowrap"
-                        >
-                          Demo
-                          <ArrowUpRight className="w-3 h-3 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                        </button>
-
-                        <button
-                          onClick={() => onOrderViaWhatsApp(template)}
-                          className="inline-flex items-center gap-1.5 text-[12px] font-sans font-semibold text-[#FAF9F6] bg-[#181816] hover:bg-[#C6A679] py-1.5 px-3.5 rounded-full transition-all duration-300 cursor-pointer whitespace-nowrap shadow-sm"
-                        >
-                          <MessageCircle className="w-3.5 h-3.5" />
-                          Konsultasi Desain (WA)
-                        </button>
-                      </div>
-
-                    </div>
-
-                    {/* Completion time & Included Value */}
-                    <div className="flex items-center justify-between gap-2 text-[11px] font-sans text-[#9C9891]">
-                      <div className="flex items-center gap-2">
-                        <span className="block w-3 h-[1px] bg-[#C6A679]" />
-                        <span>{template.completionTime}</span>
-                      </div>
-                      <span className="text-[10px] tracking-wide text-[#8C734B] font-medium">
-                        Termasuk Ruang Mempelai
-                      </span>
-                    </div>
-
-                  </div>
-
-                </article>
-              );
-            })}
+            <button
+              type="button"
+              onClick={() => handleSwitchCatalog(activeCatalog === 'standar' ? 'editorial' : 'standar', true)}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#181816] hover:bg-[#414A35] text-[#FAF9F6] text-xs font-sans font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <span>
+                {activeCatalog === 'standar' ? 'Lihat Seri Editorial' : 'Lihat Seri Standar'}
+              </span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-[#C6A679]" />
+            </button>
           </div>
         </div>
 
