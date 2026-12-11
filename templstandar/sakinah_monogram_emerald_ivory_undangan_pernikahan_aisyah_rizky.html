@@ -1,12 +1,12 @@
 <!--
-DESIGN CONCEPT BRIEF — "SAKINAH MONOGRAM" (ALHAMBRA BOTANICAL SANCTUARY & GILDED LETTERPRESS)
-1. Konsep & Produk Inti: Undangan pernikahan digital haute-couture layar penuh (100svh per bab) untuk Aisyah & Rizky — dirancang khusus agar tampil utuh, sakral, dan mewah TANPA foto prewedding (0 foto manusia secara bawaan), sekaligus menyediakan bingkai lengkung Mihrab adaptif (#bride-portrait-wrap / #groom-portrait-wrap) apabila potret mempelai disematkan.
-2. Palet Warna 60-30-10:
-   - 60% Warm Alabaster & Linen Parchment (#FAF8F2, #F2ECE0, #E5DEC9)
-   - 30% Deep Cypress Emerald Sanctuary (#15241C, #1E3328, #4A5D52)
-   - 10% Brushed Antique Brass & Soft Jasmine Gold (#C5A065, #DFC291, #9A7842)
-3. Tipografi: 'Cormorant Garamond' (Display Calligraphic Serif), 'Amiri' (Kaligrafi Arab Sakral), & 'Plus Jakarta Sans' (Clean Modern Indonesian UI & Body).
-4. Signature Interaction: Pintu Kembar Lengkung Mihrab (Split Mihrab Arch Doors) dengan Segel Monogram Kuningan Timbul (A & R) yang membelah halus ke kiri-kanan saat diketuk, membuka kunci gulir 100svh dan mengalunkan melodi akustik harpa-piano lembut.
+DESIGN CONCEPT BRIEF — "SAKINAH MONOGRAM" (HAUTE-COUTURE LETTERPRESS, OBSIDIAN CHARCOAL & CHAMPAGNE FOIL)
+1. Konsep & Produk Inti: Undangan pernikahan digital haute-couture layar penuh (100svh per bab) untuk Aisyah & Rizky — terinspirasi dari undangan cetak letterpress di atas kertas katun hangat (#FAF7F2) berpadu ruang velvet obsidian (#181512) dan foil emas sampanye (#C59B5F), dengan bingkai lengkung adaptif (#bride-portrait-wrap / #groom-portrait-wrap).
+2. Palet Warna 60-30-10 (ZERO GREEN):
+   - 60% Warm Alabaster & Silk Parchment (#FAF7F2, #F2ECE2, #E5DDD0)
+   - 30% Obsidian Charcoal & Deep Espresso Ink (#181512, #241F1B, #6E645B)
+   - 10% Burnished Champagne Gold & Antique Bronze (#C59B5F, #DFC08E, #8F6D39)
+3. Tipografi: 'Cormorant Garamond' (Display Calligraphic Serif), 'Amiri' (Kaligrafi Arab Sakral), & 'Plus Jakarta Sans' (Modern Indonesian UI & Body).
+4. Signature Interaction: Pintu Kembar Lengkung (Split Arch Doors) dengan Segel Monogram Foil Emas Sampanye (A & R) yang membelah halus ke kiri-kanan saat diketuk, membuka kunci gulir 100svh dan mengalunkan melodi akustik harpa-piano lembut.
 -->
 <!DOCTYPE html>
 <html lang="id">
@@ -30,19 +30,29 @@ DESIGN CONCEPT BRIEF — "SAKINAH MONOGRAM" (ALHAMBRA BOTANICAL SANCTUARY & GILD
       theme: {
         extend: {
           colors: {
-            alabaster: '#FAF8F2',
-            parchment: '#F2ECE0',
-            hairline: '#E5DEC9',
+            alabaster: '#FAF7F2',
+            parchment: '#F2ECE2',
+            hairline: '#E5DDD0',
+            obsidian: {
+              950: '#100E0C',
+              900: '#181512',
+              800: '#241F1B',
+              600: '#6E645B'
+            },
+            /* Semantic aliases kept for React StandardSourceTemplateFrame wish card classes */
             cypress: {
-              950: '#0E1913',
-              900: '#15241C',
-              800: '#1E3328',
-              600: '#4A5D52'
+              900: '#181512',
+              600: '#6E645B'
             },
             brass: {
-              300: '#DFC291',
-              500: '#C5A065',
-              700: '#9A7842'
+              300: '#DFC08E',
+              500: '#C59B5F',
+              700: '#8F6D39'
+            },
+            champagne: {
+              300: '#DFC08E',
+              500: '#C59B5F',
+              700: '#8F6D39'
             }
           },
           fontFamily: {
@@ -57,18 +67,18 @@ DESIGN CONCEPT BRIEF — "SAKINAH MONOGRAM" (ALHAMBRA BOTANICAL SANCTUARY & GILD
 
   <style>
     /* =====================================================================
-       1. DESIGN TOKENS & LETTERPRESS TEXTURES
+       1. DESIGN TOKENS & LETTERPRESS TEXTURES (ZERO GREEN)
     ====================================================================== */
     :root {
-      --bg-alabaster: #FAF8F2;
-      --bg-parchment: #F2ECE0;
-      --border-hairline: #E5DEC9;
-      --emerald-deep: #15241C;
-      --emerald-elevated: #1E3328;
-      --ink-sage: #4A5D52;
-      --brass-primary: #C5A065;
-      --brass-highlight: #DFC291;
-      --brass-bronze: #9A7842;
+      --bg-alabaster: #FAF7F2;
+      --bg-parchment: #F2ECE2;
+      --border-hairline: #E5DDD0;
+      --obsidian-deep: #181512;
+      --obsidian-elevated: #241F1B;
+      --ink-taupe: #6E645B;
+      --champagne-primary: #C59B5F;
+      --champagne-highlight: #DFC08E;
+      --bronze-deep: #8F6D39;
       --ease-gate: cubic-bezier(0.77, 0, 0.175, 1);
       --ease-out-luxe: cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -84,26 +94,27 @@ DESIGN CONCEPT BRIEF — "SAKINAH MONOGRAM" (ALHAMBRA BOTANICAL SANCTUARY & GILD
       padding: 0;
       width: 100%;
       height: 100%;
-      background-color: var(--emerald-deep);
-      color: var(--emerald-deep);
+      background-color: var(--obsidian-deep);
+      color: var(--obsidian-deep);
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       overflow: hidden;
     }
 
-    /* Fine Cotton Letterpress & Subtle Alhambra Lattice Texture */
+    /* Warm Cotton Letterpress Texture */
     .linen-letterpress {
       background-image:
-        radial-gradient(rgba(197, 160, 101, 0.11) 0.85px, transparent 0.85px),
-        radial-gradient(rgba(21, 36, 28, 0.035) 0.75px, transparent 0.75px);
-      background-size: 26px 26px, 13px 13px;
-      background-position: 0 0, 6.5px 6.5px;
+        radial-gradient(rgba(197, 155, 95, 0.085) 0.85px, transparent 0.85px),
+        radial-gradient(rgba(24, 21, 18, 0.028) 0.75px, transparent 0.75px);
+      background-size: 28px 28px, 14px 14px;
+      background-position: 0 0, 7px 7px;
     }
 
+    /* Deep Obsidian Velvet Sanctuary Texture */
     .sanctuary-velvet {
-      background-color: var(--emerald-deep);
+      background-color: var(--obsidian-deep);
       background-image:
-        radial-gradient(circle at 50% 18%, rgba(197, 160, 101, 0.11) 0%, transparent 58%),
-        radial-gradient(rgba(223, 194, 145, 0.065) 0.85px, transparent 0.85px);
+        radial-gradient(circle at 50% 18%, rgba(197, 155, 95, 0.12) 0%, transparent 56%),
+        radial-gradient(rgba(223, 192, 142, 0.055) 0.85px, transparent 0.85px);
       background-size: 100% 100%, 28px 28px;
     }
 
@@ -113,60 +124,110 @@ DESIGN CONCEPT BRIEF — "SAKINAH MONOGRAM" (ALHAMBRA BOTANICAL SANCTUARY & GILD
       inset: 0;
       pointer-events: none;
       z-index: 45;
-      opacity: 0.032;
+      opacity: 0.028;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     }
 
     /* =====================================================================
-       2. STRICT FULL-VIEWPORT (100svh) SCROLL-SNAP ARCHITECTURE
+       2. FULL-SCREEN SNAP SCROLLER & 100SVH ROOMS
     ====================================================================== */
-    .sakinah-scroller {
-      height: 100svh;
+    #sakinah-scroller {
       width: 100%;
-      overflow-y: hidden; /* Unlocked when Mihrab seal is tapped */
+      height: 100svh;
+      overflow-y: hidden;
       overflow-x: hidden;
       scroll-snap-type: y mandatory;
       scroll-behavior: smooth;
-      position: relative;
+      scrollbar-width: none;
     }
 
-    .sakinah-scroller.is-unlocked {
+    #sakinah-scroller::-webkit-scrollbar {
+      display: none;
+    }
+
+    #sakinah-scroller.is-unlocked {
       overflow-y: auto;
     }
 
-    .sakinah-scroller::-webkit-scrollbar {
-      width: 4px;
-    }
-    .sakinah-scroller::-webkit-scrollbar-track {
-      background: var(--emerald-deep);
-    }
-    .sakinah-scroller::-webkit-scrollbar-thumb {
-      background: var(--brass-primary);
-      border-radius: 999px;
-    }
-
     .sakinah-room {
+      position: relative;
+      width: 100%;
       height: 100svh;
       min-height: 100svh;
       max-height: 100svh;
-      width: 100%;
       scroll-snap-align: start;
       scroll-snap-stop: always;
-      position: relative;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
     }
 
     /* =====================================================================
-       3. SPLIT MIHRAB ARCH COVER DOORS & EMBOSSED BRASS MONOGRAM SEAL
+       3. SPLIT ARCH COVER GATE (#envelope-cover-gate)
     ====================================================================== */
     #envelope-cover-gate {
       position: fixed;
       inset: 0;
       z-index: 50;
-      height: 100svh;
       width: 100%;
+      height: 100svh;
       overflow: hidden;
-      transition: visibility 1.15s linear;
+      pointer-events: auto;
+    }
+
+    .cover-door {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      background-color: var(--obsidian-deep);
+      background-image:
+        radial-gradient(circle at 50% 44%, rgba(197, 155, 95, 0.13) 0%, transparent 62%),
+        radial-gradient(rgba(223, 192, 142, 0.05) 0.85px, transparent 0.85px);
+      background-size: 100% 100%, 26px 26px;
+      transition: transform 1.15s var(--ease-gate);
+      will-change: transform;
+    }
+
+    .cover-door-left {
+      left: 0;
+      border-right: 1px solid rgba(197, 155, 95, 0.4);
+      box-shadow: inset -14px 0 32px rgba(0, 0, 0, 0.42);
+    }
+
+    .cover-door-right {
+      right: 0;
+      border-left: 1px solid rgba(197, 155, 95, 0.4);
+      box-shadow: inset 14px 0 32px rgba(0, 0, 0, 0.42);
+    }
+
+    .cover-center-stage {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2.25rem 1.25rem 2rem;
+      transition: opacity 0.5s ease, transform 0.65s var(--ease-gate);
+    }
+
+    #envelope-cover-gate.is-opening .cover-center-stage {
+      opacity: 0;
+      transform: scale(0.96);
+      pointer-events: none;
+    }
+
+    #envelope-cover-gate.is-opening .cover-door-left {
+      transform: translateX(-102%);
+    }
+
+    #envelope-cover-gate.is-opening .cover-door-right {
+      transform: translateX(102%);
     }
 
     #envelope-cover-gate.is-parted {
@@ -174,1176 +235,623 @@ DESIGN CONCEPT BRIEF — "SAKINAH MONOGRAM" (ALHAMBRA BOTANICAL SANCTUARY & GILD
       visibility: hidden;
     }
 
-    .mihrab-door-panel {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      width: 50.2%;
-      background-color: var(--bg-alabaster);
-      transition: transform 1080ms var(--ease-gate), box-shadow 1080ms var(--ease-gate);
-      will-change: transform;
+    /* Sculpted Champagne Gold Seal Button */
+    @keyframes seal-orbit {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
     }
 
-    .mihrab-door-left {
-      left: 0;
-      border-right: 1px solid rgba(197, 160, 101, 0.55);
-      box-shadow: 10px 0 34px rgba(21, 36, 28, 0.08);
-    }
-
-    .mihrab-door-right {
-      right: 0;
-      border-left: 1px solid rgba(197, 160, 101, 0.55);
-      box-shadow: -10px 0 34px rgba(21, 36, 28, 0.08);
-    }
-
-    #envelope-cover-gate.is-opening .mihrab-door-left {
-      transform: translate3d(-104%, 0, 0);
-    }
-
-    #envelope-cover-gate.is-opening .mihrab-door-right {
-      transform: translate3d(104%, 0, 0);
-    }
-
-    .cover-center-stage {
-      transition: opacity 420ms ease, transform 520ms var(--ease-out-luxe);
-      will-change: opacity, transform;
-    }
-
-    #envelope-cover-gate.is-opening .cover-center-stage {
-      opacity: 0;
-      transform: scale(0.95);
-      pointer-events: none;
-    }
-
-    /* Embossed Brushed Brass Seal Medallion */
-    .brass-seal-btn {
-      background:
-        radial-gradient(circle at 32% 26%, #F3DFB9 0%, #DFC291 28%, #C5A065 64%, #8E6C37 100%);
+    .champagne-seal-btn {
+      position: relative;
+      background: radial-gradient(circle at 32% 28%, #EED6AC 0%, #C59B5F 52%, #8F6D39 100%);
       box-shadow:
-        0 14px 30px -8px rgba(21, 36, 28, 0.34),
-        0 0 0 4px rgba(250, 248, 242, 0.92),
-        0 0 0 5px rgba(197, 160, 101, 0.55),
-        inset 0 2px 4px rgba(255, 252, 244, 0.7),
-        inset 0 -3px 7px rgba(84, 60, 24, 0.42);
-      transition: transform 340ms var(--ease-out-luxe), box-shadow 340ms ease;
+        0 14px 36px rgba(0, 0, 0, 0.55),
+        inset 0 2px 4px rgba(255, 250, 240, 0.55),
+        inset 0 -3px 8px rgba(72, 51, 20, 0.55);
+      transition: transform 0.35s var(--ease-out-luxe), box-shadow 0.35s var(--ease-out-luxe);
     }
 
-    .brass-seal-btn:hover {
-      transform: translateY(-2px) scale(1.04);
+    .champagne-seal-btn:hover {
+      transform: translateY(-2px) scale(1.03);
       box-shadow:
-        0 18px 36px -8px rgba(21, 36, 28, 0.4),
-        0 0 0 4px rgba(250, 248, 242, 0.96),
-        0 0 0 6px rgba(197, 160, 101, 0.8),
-        inset 0 2px 5px rgba(255, 252, 244, 0.82),
-        inset 0 -3px 7px rgba(84, 60, 24, 0.42);
+        0 18px 44px rgba(197, 155, 95, 0.28),
+        inset 0 2px 5px rgba(255, 250, 240, 0.7),
+        inset 0 -3px 8px rgba(72, 51, 20, 0.55);
     }
 
-    .brass-seal-btn:active {
+    .champagne-seal-btn:active {
       transform: scale(0.97);
     }
 
-    .brass-seal-btn:focus-visible {
-      outline: 2px solid var(--emerald-deep);
-      outline-offset: 6px;
-    }
-
-    @keyframes brassHaloPulse {
-      0% { transform: scale(0.96); opacity: 0.72; }
-      75% { transform: scale(1.32); opacity: 0; }
-      100% { transform: scale(1.32); opacity: 0; }
-    }
-
-    .brass-halo-ring {
-      animation: brassHaloPulse 2.6s var(--ease-out-luxe) infinite;
+    .seal-orbit-ring {
+      animation: seal-orbit 28s linear infinite;
     }
 
     /* =====================================================================
-       4. ARCHITECTURAL MIHRAB ARCH SHAPES & PORTRAIT SLOTS
+       4. ROOM REVEALS & MOTION CHOREOGRAPHY
     ====================================================================== */
-    /* Pointed Moorish/Mihrab Arch Silhouette via polygon + border-radius */
-    .mihrab-arch-mask {
-      border-radius: 50% 50% 14px 14px / 38% 38% 14px 14px;
-    }
-
-    .mihrab-portrait-slot {
-      border-radius: 50% 50% 12px 12px / 40% 40% 12px 12px;
-      background:
-        radial-gradient(circle at 50% 28%, #FFFDF8 0%, #FAF8F2 56%, #EDE4D3 100%);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.85),
-        0 10px 24px -12px rgba(21, 36, 28, 0.18);
-    }
-
-    /* Graceful CSS parchment + botanical sheen fallback for Hero Crest */
-    .hero-crest-arch-surface {
-      border-radius: 50% 50% 18px 18px / 40% 40% 18px 18px;
-      background:
-        radial-gradient(circle at 50% 24%, rgba(255, 253, 248, 0.92) 0%, rgba(242, 236, 224, 0.88) 55%, rgba(229, 222, 201, 0.95) 100%);
-      box-shadow:
-        0 22px 48px -18px rgba(21, 36, 28, 0.2),
-        inset 0 0 0 1px rgba(197, 160, 101, 0.45);
-    }
-
-    /* Monumental Responsive Display Scales (independent of JIT parser) */
-    .cover-couple-title {
-      font-size: clamp(2.65rem, 8.8vw, 4.5rem);
-      line-height: 0.96;
-    }
-
-    .hero-couple-title {
-      font-size: clamp(2.8rem, 7.2vw, 5.35rem);
-      line-height: 0.94;
-    }
-
-    .sacred-quote-display {
-      font-size: clamp(1.22rem, 3.1vw, 1.9rem);
-      line-height: 1.56;
-    }
-
-    /* =====================================================================
-       5. VIEWPORT-TRIGGERED ENTRANCE CHOREOGRAPHY (.is-entered)
-    ====================================================================== */
-    .reveal-rise {
+    .reveal-node {
       opacity: 0;
-      transform: translate3d(0, 20px, 0);
-      transition: transform 780ms var(--ease-out-luxe), opacity 640ms ease;
-      transition-delay: var(--d, 0ms);
-      will-change: transform, opacity;
+      transform: translateY(14px);
+      transition: opacity 0.65s var(--ease-out-luxe), transform 0.65s var(--ease-out-luxe);
     }
 
-    .reveal-scale {
-      opacity: 0;
-      transform: scale(0.93);
-      transition: transform 860ms var(--ease-out-luxe), opacity 680ms ease;
-      transition-delay: var(--d, 0ms);
-      will-change: transform, opacity;
-    }
-
-    .reveal-slide-left {
-      opacity: 0;
-      transform: translate3d(-12px, 0, 0);
-      transition: transform 780ms var(--ease-out-luxe), opacity 640ms ease;
-      transition-delay: var(--d, 0ms);
-      will-change: transform, opacity;
-    }
-
-    .reveal-slide-right {
-      opacity: 0;
-      transform: translate3d(12px, 0, 0);
-      transition: transform 780ms var(--ease-out-luxe), opacity 640ms ease;
-      transition-delay: var(--d, 0ms);
-      will-change: transform, opacity;
-    }
-
-    .sakinah-room.is-entered .reveal-rise,
-    .sakinah-room.is-entered .reveal-slide-left,
-    .sakinah-room.is-entered .reveal-slide-right {
+    .sakinah-room.is-entered .reveal-node {
       opacity: 1;
-      transform: translate3d(0, 0, 0);
+      transform: translateY(0);
     }
 
-    .sakinah-room.is-entered .reveal-scale {
-      opacity: 1;
-      transform: scale(1);
-    }
+    .sakinah-room.is-entered .delay-1 { transition-delay: 80ms; }
+    .sakinah-room.is-entered .delay-2 { transition-delay: 160ms; }
+    .sakinah-room.is-entered .delay-3 { transition-delay: 240ms; }
+    .sakinah-room.is-entered .delay-4 { transition-delay: 320ms; }
 
-    /* Self-drawing brass sanctuary border lines */
-    .brass-draw-line {
-      stroke-dasharray: 1;
-      stroke-dashoffset: 1;
-      transition: stroke-dashoffset 1450ms var(--ease-out-luxe);
-      transition-delay: var(--d, 140ms);
-    }
-
-    .sakinah-room.is-entered .brass-draw-line {
-      stroke-dashoffset: 0;
-    }
-
-    /* Subtle olive sprig breath */
-    @keyframes sprigBreeze {
-      0%, 100% { transform: rotate(-1.4deg) translateY(0); }
-      50% { transform: rotate(1.6deg) translateY(-3px); }
-    }
-    .sakinah-room.is-entered .sprig-breeze {
-      animation: sprigBreeze 7.5s ease-in-out 800ms infinite;
-    }
-
-    /* Spinning Brass Ring Indicator for Floating Music Disc */
-    @keyframes brassRingSpin {
+    /* Music Ring Spin */
+    @keyframes spin-slow {
       from { transform: rotate(0deg); }
       to { transform: rotate(360deg); }
     }
+
     .music-ring-spin {
-      animation: brassRingSpin 10s linear infinite;
+      animation: spin-slow 12s linear infinite;
     }
+
     .music-ring-paused {
       animation-play-state: paused;
     }
 
-    /* Countdown Tabular Roll */
-    @keyframes digitSoftFlip {
-      0% { opacity: 0.35; transform: translateY(32%); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-    .digit-tick {
-      display: inline-block;
-      animation: digitSoftFlip 280ms var(--ease-out-luxe) forwards;
+    /* Chapter Dock Active Pill */
+    .chapter-dock-btn {
+      color: rgba(250, 247, 242, 0.72);
+      transition: all 0.28s var(--ease-out-luxe);
+      white-space: nowrap;
     }
 
-    /* Internal Guestbook Scrollbar */
-    #guestbook-list-box {
-      overscroll-behavior: contain;
+    .chapter-dock-btn:hover {
+      color: #FAF7F2;
     }
+
+    .chapter-dock-btn.is-active {
+      background-color: #C59B5F;
+      color: #181512;
+      font-weight: 700;
+      box-shadow: 0 2px 10px rgba(197, 155, 95, 0.35);
+    }
+
+    /* Tabular Countdown Tick */
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    @keyframes digit-pulse {
+      0% { opacity: 0.45; transform: translateY(2px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .digit-tick {
+      animation: digit-pulse 0.32s var(--ease-out-luxe);
+    }
+
+    /* Custom Scrollbar for Guestbook List */
     #guestbook-list-box::-webkit-scrollbar {
       width: 4px;
     }
     #guestbook-list-box::-webkit-scrollbar-track {
-      background: rgba(21, 36, 28, 0.06);
-      border-radius: 999px;
+      background: rgba(24, 21, 18, 0.06);
     }
     #guestbook-list-box::-webkit-scrollbar-thumb {
-      background: rgba(197, 160, 101, 0.65);
-      border-radius: 999px;
+      background: rgba(197, 155, 95, 0.55);
+      border-radius: 9999px;
     }
 
-    /* Chapter Dock Active Pill Expansion */
-    .chapter-dock-btn .chapter-label {
-      max-width: 0;
-      opacity: 0;
-      overflow: hidden;
-      white-space: nowrap;
-      transition: max-width 320ms var(--ease-out-luxe), opacity 240ms ease, margin 240ms ease;
-    }
-    .chapter-dock-btn.is-active {
-      background-color: var(--brass-primary);
-      color: var(--emerald-deep);
-    }
-    .chapter-dock-btn.is-active .chapter-label {
-      max-width: 96px;
-      opacity: 1;
-      margin-left: 5px;
-    }
-    @media (min-width: 768px) {
-      .chapter-dock-btn .chapter-label {
-        max-width: 96px;
-        opacity: 0.88;
-        margin-left: 5px;
-      }
-      .chapter-dock-btn.is-active .chapter-label {
-        opacity: 1;
-      }
-    }
-
-    /* =====================================================================
-       6. ACCESSIBILITY: PREFERS-REDUCED-MOTION
-    ====================================================================== */
     @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
+      .cover-door,
+      .cover-center-stage,
+      .reveal-node,
+      .seal-orbit-ring,
+      .music-ring-spin {
+        transition: none !important;
+        animation: none !important;
       }
-      .reveal-rise,
-      .reveal-scale,
-      .reveal-slide-left,
-      .reveal-slide-right {
-        opacity: 1 !important;
-        transform: none !important;
-      }
-      .brass-draw-line {
-        stroke-dashoffset: 0 !important;
+      #sakinah-scroller {
+        scroll-behavior: auto;
       }
     }
   </style>
 </head>
-<body class="antialiased selection:bg-brass-500 selection:text-alabaster">
-
-  <!-- Subtle Handmade Cotton Paper Grain -->
+<body class="bg-obsidian-900 text-obsidian-900 antialiased selection:bg-champagne-500/25 selection:text-obsidian-900">
+  <!-- Subtle Paper Grain Texture -->
   <div class="paper-grain-overlay" aria-hidden="true"></div>
 
-  <!-- Optional Custom Background Audio Hook (auto-used if src is populated) -->
+  <!-- Optional Custom Audio Element (Hydrated by SakinahMonogramTemplate.tsx) -->
   <audio id="custom-bg-audio" preload="none" loop class="hidden"></audio>
 
   <!-- =====================================================================
-       HANDCRAFTED INLINE SVG SYMBOL LIBRARY (ALHAMBRA MIHRAB & BOTANICALS)
+       COVER GATE: SPLIT DOORS IN OBSIDIAN CHARCOAL & CHAMPAGNE FOIL
   ====================================================================== -->
-  <svg xmlns="http://www.w3.org/2000/svg" class="hidden" aria-hidden="true">
-    <defs>
-      <!-- 1. #sym-mihrab-arch: Double-line pointed Alhambra Mihrab arch with Khatam star keystone -->
-      <symbol id="sym-mihrab-arch" viewBox="0 0 320 420">
-        <!-- Outer Architectural Frame & Spandrel Borders -->
-        <rect x="10" y="10" width="300" height="400" rx="6" fill="none" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.32" />
-        <!-- Outer Pointed Ogee Mihrab Arch -->
-        <path
-          d="M 26 402 L 26 178 C 26 102, 88 54, 160 22 C 232 54, 294 102, 294 178 L 294 402 Z"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.35"
-        />
-        <!-- Inner Parallel Scalloped/Double Hairline Mihrab Arch -->
-        <path
-          d="M 38 392 L 38 182 C 38 113, 95 67, 160 36 C 225 67, 282 113, 282 182 L 282 392 Z"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="0.9"
-          stroke-dasharray="3 3"
-          stroke-opacity="0.72"
-        />
-        <!-- Colonnette Capitals Left & Right -->
-        <line x1="20" y1="178" x2="44" y2="178" stroke="currentColor" stroke-width="1.3" />
-        <line x1="276" y1="178" x2="300" y2="178" stroke="currentColor" stroke-width="1.3" />
-        <!-- Spandrel Rosette Arabesques (Top Left & Top Right) -->
-        <g stroke="currentColor" stroke-width="0.85" fill="none" opacity="0.65">
-          <circle cx="48" cy="48" r="14" />
-          <polygon points="48,37 51,45 59,48 51,51 48,59 45,51 37,48 45,45" />
-          <circle cx="272" cy="48" r="14" />
-          <polygon points="272,37 275,45 283,48 275,51 272,59 269,51 261,48 269,45" />
-        </g>
-        <!-- Keystone 8-Point Khatam Star & Crescent Finial at Apex -->
-        <g transform="translate(160, 22)">
-          <polygon points="0,-10 2.6,-2.6 10,0 2.6,2.6 0,10 -2.6,2.6 -10,0 -2.6,-2.6" fill="currentColor" />
-          <circle cx="0" cy="28" r="3" fill="currentColor" fill-opacity="0.75" />
-        </g>
-      </symbol>
-
-      <!-- 2. #sym-olive-jasmine: Delicate botanical olive & Indonesian jasmine corner sprig -->
-      <symbol id="sym-olive-jasmine" viewBox="0 0 180 180">
-        <!-- Graceful Engraved Stem -->
-        <g fill="none" stroke="currentColor" stroke-linecap="round">
-          <path d="M 22 158 C 46 124, 84 86, 146 34" stroke-width="1.35" />
-          <path d="M 64 114 C 54 88, 56 64, 68 44" stroke-width="1.05" />
-          <path d="M 98 82 C 120 82, 140 74, 158 58" stroke-width="1.05" />
-        </g>
-        <!-- Paired Olive Leaves with Translucent Brass Wash -->
-        <g fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="0.95">
-          <path d="M 46 130 C 30 124, 22 110, 30 98 C 44 104, 50 118, 46 130 Z" />
-          <path d="M 54 124 C 70 128, 84 122, 88 108 C 74 106, 60 112, 54 124 Z" />
-          <path d="M 82 96 C 68 86, 66 70, 76 60 C 88 68, 90 84, 82 96 Z" />
-          <path d="M 114 66 C 106 52, 110 36, 122 30 C 130 42, 126 56, 114 66 Z" />
-          <path d="M 122 60 C 136 64, 150 58, 156 46 C 142 42, 128 48, 122 60 Z" />
-        </g>
-        <!-- 5-Petal Sacred White/Gold Jasmine Blossom (Melati) -->
-        <g transform="translate(68, 42)">
-          <path
-            d="M 0 -13 C 4 -9, 4 -3, 0 0 C -4 -3, -4 -9, 0 -13 Z
-               M 12 -4 C 9 1, 4 3, 0 0 C 2 -4, 7 -6, 12 -4 Z
-               M 8 10 C 3 9, -1 5, 0 0 C 4 1, 8 5, 8 10 Z
-               M -8 10 C -8 5, -4 1, 0 0 C 1 5, -3 9, -8 10 Z
-               M -12 -4 C -7 -6, -2 -4, 0 0 C -4 3, -9 1, -12 -4 Z"
-            fill="currentColor"
-            fill-opacity="0.28"
-            stroke="currentColor"
-            stroke-width="0.95"
-          />
-          <circle cx="0" cy="0" r="2.4" fill="currentColor" />
-        </g>
-        <!-- Secondary Jasmine Star Blossom & Dew Buds -->
-        <g transform="translate(156, 58) scale(0.76)">
-          <path
-            d="M 0 -12 C 3.5 -8, 3.5 -3, 0 0 C -3.5 -3, -3.5 -8, 0 -12 Z
-               M 11 -3 C 8 1, 3 3, 0 0 C 2 -4, 6 -5, 11 -3 Z
-               M 7 9 C 3 8, -1 4, 0 0 C 4 1, 7 4, 7 9 Z
-               M -7 9 C -7 4, -4 1, 0 0 C 1 4, -3 8, -7 9 Z
-               M -11 -3 C -6 -5, -2 -4, 0 0 C -3 3, -8 1, -11 -3 Z"
-            fill="currentColor"
-            fill-opacity="0.24"
-            stroke="currentColor"
-            stroke-width="1"
-          />
-          <circle cx="0" cy="0" r="2.2" fill="currentColor" />
-        </g>
-        <circle cx="149" cy="31" r="3" fill="currentColor" fill-opacity="0.85" />
-        <circle cx="136" cy="24" r="2" fill="currentColor" fill-opacity="0.55" />
-      </symbol>
-
-      <!-- 3. #sym-filigree-divider: Horizontal geometric diamond & jasmine divider -->
-      <symbol id="sym-filigree-divider" viewBox="0 0 320 28">
-        <line x1="6" y1="14" x2="118" y2="14" stroke="currentColor" stroke-width="0.85" stroke-opacity="0.38" />
-        <line x1="202" y1="14" x2="314" y2="14" stroke="currentColor" stroke-width="0.85" stroke-opacity="0.38" />
-        <!-- Side Jasmine Petals -->
-        <path d="M 122 14 L 130 9 L 138 14 L 130 19 Z" fill="none" stroke="currentColor" stroke-width="0.95" />
-        <path d="M 182 14 L 190 9 L 198 14 L 190 19 Z" fill="none" stroke="currentColor" stroke-width="0.95" />
-        <!-- Center 8-Point Khatam Star Medallion -->
-        <rect x="151" y="5" width="18" height="18" transform="rotate(45 160 14)" fill="none" stroke="currentColor" stroke-width="1.05" />
-        <rect x="151" y="5" width="18" height="18" fill="none" stroke="currentColor" stroke-width="0.85" stroke-opacity="0.65" />
-        <circle cx="160" cy="14" r="2.6" fill="currentColor" />
-      </symbol>
-    </defs>
-  </svg>
-
-  <!-- =====================================================================
-       COVER GATE: SPLIT MIHRAB ARCH DOORS (#envelope-cover-gate, fixed 100svh)
-  ====================================================================== -->
-  <section
-    id="envelope-cover-gate"
-    aria-label="Sampul Undangan Pernikahan Aisyah dan Rizky"
-    class="select-none"
-  >
-    <!-- Left Architectural Mihrab Lattice Door -->
-    <div class="mihrab-door-panel mihrab-door-left linen-letterpress overflow-hidden" aria-hidden="true">
-      <div class="absolute inset-3 sm:inset-5 border border-r-0 border-brass-500/45"></div>
-      <div class="absolute inset-5 sm:inset-7 border border-r-0 border-cypress-900/12"></div>
-      <!-- Top-Left & Bottom-Left Botanical Corner Filigree -->
-      <svg viewBox="0 0 180 180" class="absolute top-5 left-5 sm:top-8 sm:left-8 w-20 h-20 sm:w-28 sm:h-28 text-brass-500/75 -rotate-12">
-        <use href="#sym-olive-jasmine" />
-      </svg>
-      <svg viewBox="0 0 180 180" class="absolute bottom-5 left-5 sm:bottom-8 sm:left-8 w-20 h-20 sm:w-28 sm:h-28 text-cypress-900/20 scale-y-[-1]">
-        <use href="#sym-olive-jasmine" />
-      </svg>
-      <!-- Left Half of Grand Pointed Mihrab Arch Meeting at Seam -->
-      <svg
-        viewBox="0 0 160 420"
-        preserveAspectRatio="none"
-        class="absolute right-0 top-1/2 -translate-y-1/2 h-[78%] w-[160px] sm:w-[230px] text-brass-500/35"
-      >
-        <path d="M 18 400 L 18 175 C 18 102, 82 54, 160 22" fill="none" stroke="currentColor" stroke-width="1.3" />
-        <path d="M 30 390 L 30 180 C 30 112, 90 66, 160 36" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 4" />
-      </svg>
+  <section id="envelope-cover-gate" aria-label="Gerbang Undangan Pernikahan">
+    <!-- Left & Right Split Doors -->
+    <div class="cover-door cover-door-left" aria-hidden="true">
+      <div class="absolute inset-3 sm:inset-6 border-y border-l border-champagne-500/30 pointer-events-none"></div>
+      <div class="hidden sm:block absolute top-8 left-8 w-5 h-5 border-t border-l border-champagne-300/60"></div>
+      <div class="hidden sm:block absolute bottom-8 left-8 w-5 h-5 border-b border-l border-champagne-300/60"></div>
+    </div>
+    <div class="cover-door cover-door-right" aria-hidden="true">
+      <div class="absolute inset-3 sm:inset-6 border-y border-r border-champagne-500/30 pointer-events-none"></div>
+      <div class="hidden sm:block absolute top-8 right-8 w-5 h-5 border-t border-r border-champagne-300/60"></div>
+      <div class="hidden sm:block absolute bottom-8 right-8 w-5 h-5 border-b border-r border-champagne-300/60"></div>
     </div>
 
-    <!-- Right Architectural Mihrab Lattice Door -->
-    <div class="mihrab-door-panel mihrab-door-right linen-letterpress overflow-hidden" aria-hidden="true">
-      <div class="absolute inset-3 sm:inset-5 border border-l-0 border-brass-500/45"></div>
-      <div class="absolute inset-5 sm:inset-7 border border-l-0 border-cypress-900/12"></div>
-      <!-- Top-Right & Bottom-Right Botanical Corner Filigree -->
-      <svg viewBox="0 0 180 180" class="absolute top-5 right-5 sm:top-8 sm:right-8 w-20 h-20 sm:w-28 sm:h-28 text-brass-500/75 scale-x-[-1] rotate-12">
-        <use href="#sym-olive-jasmine" />
-      </svg>
-      <svg viewBox="0 0 180 180" class="absolute bottom-5 right-5 sm:bottom-8 sm:right-8 w-20 h-20 sm:w-28 sm:h-28 text-cypress-900/20 rotate-180">
-        <use href="#sym-olive-jasmine" />
-      </svg>
-      <!-- Right Half of Grand Pointed Mihrab Arch Meeting at Seam -->
-      <svg
-        viewBox="0 0 160 420"
-        preserveAspectRatio="none"
-        class="absolute left-0 top-1/2 -translate-y-1/2 h-[78%] w-[160px] sm:w-[230px] text-brass-500/35"
-      >
-        <path d="M 142 400 L 142 175 C 142 102, 78 54, 0 22" fill="none" stroke="currentColor" stroke-width="1.3" />
-        <path d="M 130 390 L 130 180 C 130 112, 70 66, 0 36" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 4" />
-      </svg>
-    </div>
-
-    <!-- Centerpiece Stage Spanning Across the Door Seam -->
-    <div class="cover-center-stage relative z-10 h-full w-full max-w-2xl mx-auto px-6 py-7 sm:py-10 flex flex-col items-center justify-between text-center text-cypress-900">
-      <!-- Top Label & Date -->
-      <div class="pt-4 sm:pt-2">
-        <p class="text-[10px] sm:text-[11px] font-bold tracking-[0.32em] uppercase text-brass-700">
+    <!-- Center Stage Content -->
+    <div class="cover-center-stage">
+      <!-- Top Header -->
+      <header class="text-center pt-4 sm:pt-6">
+        <p class="text-[10px] sm:text-[11px] font-semibold tracking-[0.34em] uppercase text-champagne-300">
           UNDANGAN PERNIKAHAN
         </p>
-        <p class="mt-1.5 text-[10.5px] sm:text-xs font-medium tracking-[0.22em] uppercase text-cypress-600">
-          MINGGU, 18 OKTOBER 2026
-        </p>
-        <svg viewBox="0 0 320 28" class="w-40 sm:w-48 h-4 mx-auto mt-2 text-brass-500" aria-hidden="true">
-          <use href="#sym-filigree-divider" />
-        </svg>
-      </div>
+        <div class="mt-2.5 flex items-center justify-center gap-3">
+          <span class="h-px w-8 bg-champagne-500/45"></span>
+          <p class="text-[10px] sm:text-[11px] tracking-[0.26em] uppercase text-alabaster/75">
+            MINGGU, 18 OKTOBER 2026
+          </p>
+          <span class="h-px w-8 bg-champagne-500/45"></span>
+        </div>
+      </header>
 
-      <!-- Center Couple Title, Embossed Brass Monogram Seal & Personalized Guest Card -->
-      <div class="my-auto flex flex-col items-center py-1">
-        <p class="font-arabic text-lg sm:text-xl text-brass-700 leading-relaxed" aria-label="Bismillahirrahmanirrahim">
-          بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
-        </p>
-
-        <h1 class="cover-couple-title mt-1.5 font-display font-medium tracking-tight text-cypress-900">
+      <!-- Monumental Couple Names + Sculpted Champagne Seal -->
+      <div class="flex flex-col items-center text-center my-auto px-4">
+        <h1 class="font-display text-[3.1rem] sm:text-[4.5rem] lg:text-[5.25rem] font-medium leading-[0.94] tracking-tight text-alabaster">
           <span>Aisyah</span>
-          <span class="italic font-normal text-brass-500 mx-1.5">&amp;</span>
+          <span class="block sm:inline italic font-normal text-champagne-300 mx-2 text-[2.3rem] sm:text-[3.5rem]">&amp;</span>
           <span>Rizky</span>
         </h1>
 
-        <!-- Embossed Brass Monogram Seal Button (#open-seal-btn) -->
-        <div class="mt-5 sm:mt-6 flex flex-col items-center">
+        <!-- Sculpted Champagne Gold Seal -->
+        <div class="mt-7 sm:mt-9 flex flex-col items-center">
           <button
             id="open-seal-btn"
             type="button"
-            aria-label="Ketuk Segel untuk Membuka Undangan"
-            class="brass-seal-btn relative w-24 h-24 sm:w-28 sm:h-28 rounded-full flex flex-col items-center justify-center text-cypress-950 cursor-pointer group"
+            aria-label="Ketuk segel untuk membuka undangan"
+            class="champagne-seal-btn w-28 h-28 sm:w-32 sm:h-32 rounded-full flex items-center justify-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne-300"
           >
-            <span class="brass-halo-ring pointer-events-none absolute -inset-1.5 rounded-full border border-brass-500"></span>
-            <span class="pointer-events-none absolute inset-2 rounded-full border border-dashed border-cypress-900/35"></span>
-            <span class="font-display text-[1.7rem] sm:text-[2rem] font-semibold leading-none tracking-wide text-cypress-900">
-              <span id="cover-monogram-bride">A</span>
-              <span class="italic font-normal text-[0.72em] text-cypress-900/80">&amp;</span>
-              <span id="cover-monogram-groom">R</span>
-            </span>
-            <span class="mt-1 text-[7.5px] font-bold tracking-[0.26em] uppercase text-cypress-900/80">
-              BUKA
+            <!-- Outer Rotating Hairline Ring -->
+            <span
+              class="seal-orbit-ring absolute -inset-2.5 rounded-full border border-dashed border-champagne-300/50 pointer-events-none"
+              aria-hidden="true"
+            ></span>
+            <!-- Inner Embossed Ring -->
+            <span
+              class="w-[84%] h-[84%] rounded-full border border-obsidian-900/35 flex items-center justify-center"
+            >
+              <span class="font-display text-2xl sm:text-[1.75rem] font-semibold tracking-wider text-obsidian-900">
+                <span id="cover-monogram-bride">A</span>
+                <span class="italic font-normal text-obsidian-900/75 mx-0.5">&amp;</span>
+                <span id="cover-monogram-groom">R</span>
+              </span>
             </span>
           </button>
 
-          <p class="mt-3 text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] uppercase text-brass-700">
-            Ketuk Segel untuk Membuka Undangan
-          </p>
-        </div>
-
-        <!-- Personalized Guest Badge -->
-        <div class="mt-4 sm:mt-5 w-full max-w-[310px] sm:max-w-[340px] bg-alabaster/95 border border-brass-500/45 px-5 py-3 shadow-[0_10px_28px_-12px_rgba(21,36,28,0.18)] relative">
-          <span class="pointer-events-none absolute inset-1 border border-hairline"></span>
-          <p class="relative text-[9.5px] font-semibold tracking-[0.2em] uppercase text-cypress-600">
-            Kepada Yth. Bapak/Ibu/Saudara/i
-          </p>
-          <p
-            id="cover-guest-name"
-            class="relative mt-1 font-display text-xl sm:text-2xl font-semibold text-cypress-900 break-words leading-snug"
-          >
-            Tamu Undangan
+          <p class="mt-5 text-[10px] sm:text-[11px] font-medium tracking-[0.28em] uppercase text-champagne-300/90">
+            Ketuk Segel untuk Membuka
           </p>
         </div>
       </div>
 
-      <!-- Bottom Sanctuary Location Tag -->
-      <div class="pb-1 text-[9.5px] font-semibold tracking-[0.28em] uppercase text-cypress-600/80">
-        <span>Yogyakarta</span>
-        <span class="mx-2 text-brass-500">•</span>
-        <span>Sakinah Sanctuary</span>
+      <!-- Bottom Guest Plaque -->
+      <div class="w-full max-w-xs sm:max-w-sm border border-champagne-500/35 bg-obsidian-800/85 backdrop-blur-sm px-5 py-3.5 text-center">
+        <p class="text-[9.5px] sm:text-[10px] tracking-[0.22em] uppercase text-champagne-300/80">
+          Kepada Yth. Bapak/Ibu/Saudara/i
+        </p>
+        <p
+          id="cover-guest-name"
+          class="mt-1 font-display text-xl sm:text-2xl font-medium text-alabaster tracking-wide truncate"
+        >
+          Tamu Undangan
+        </p>
       </div>
     </div>
   </section>
 
   <!-- =====================================================================
-       FLOATING HUD (VISIBLE ONCE COVER OPENS)
+       FLOATING HUD: MUSIC TOGGLE & CHAPTER PILL DOCK
   ====================================================================== -->
-  <!-- Top-Right Floating Music Disc Button (#music-toggle-btn) -->
   <div
     id="floating-music-hud"
-    class="fixed top-14 right-3.5 sm:top-16 sm:right-6 z-40 opacity-0 pointer-events-none transition-opacity duration-500"
+    class="fixed top-14 right-3 sm:right-6 z-40 opacity-0 pointer-events-none transition-opacity duration-500"
   >
     <button
       id="music-toggle-btn"
       type="button"
-      aria-label="Putar atau jeda musik latar"
       aria-pressed="false"
-      class="group flex items-center gap-2 p-1.5 sm:pl-1.5 sm:pr-3 sm:py-1.5 rounded-full bg-cypress-900/95 border border-brass-500/60 hover:border-brass-300 text-alabaster shadow-[0_10px_25px_rgba(14,25,19,0.38)] backdrop-blur-md transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-brass-300"
+      aria-label="Putar atau jeda musik latar"
+      class="group flex items-center gap-2 rounded-full bg-obsidian-900/90 backdrop-blur-md border border-champagne-500/45 pl-1.5 pr-3 py-1.5 text-alabaster shadow-lg hover:border-champagne-300 transition-colors cursor-pointer"
     >
-      <span class="relative w-6 h-6 rounded-full flex items-center justify-center bg-cypress-800">
-        <span
-          id="music-brass-ring"
-          class="music-ring-spin music-ring-paused absolute inset-0 rounded-full border border-dashed border-brass-300"
-        ></span>
-        <svg class="w-3 h-3 text-brass-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M9 18V5l12-2v13" />
-          <circle cx="6" cy="18" r="3" />
-          <circle cx="18" cy="16" r="3" />
+      <span
+        id="music-brass-ring"
+        class="music-ring-spin music-ring-paused w-6 h-6 rounded-full border border-dashed border-champagne-300 flex items-center justify-center text-champagne-300"
+      >
+        <svg class="w-3 h-3 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
         </svg>
       </span>
-      <span id="music-status-text" class="hidden sm:inline text-[9.5px] font-bold tracking-[0.2em] uppercase text-brass-300">
-        Musik
+      <span id="music-status-text" class="text-[10px] font-semibold tracking-[0.18em] uppercase text-champagne-300">
+        Jeda
       </span>
     </button>
   </div>
 
-  <!-- Bottom Centered Compact Floating Chapter Dock -->
-  <nav
+  <div
     id="floating-chapter-dock"
-    aria-label="Navigasi Bab Undangan"
-    class="fixed bottom-2.5 sm:bottom-4 left-1/2 -translate-x-1/2 z-40 opacity-0 pointer-events-none transition-opacity duration-500 max-w-[calc(100vw-16px)]"
+    class="fixed bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-40 opacity-0 pointer-events-none transition-opacity duration-500 max-w-[96vw]"
   >
-    <div class="flex items-center gap-0.5 sm:gap-1 px-1.5 py-1.5 rounded-full bg-cypress-900/95 border border-brass-500/45 shadow-[0_14px_34px_rgba(14,25,19,0.45)] backdrop-blur-md">
-      <button
-        type="button"
-        data-target="#room-01"
-        class="chapter-dock-btn is-active h-7 sm:h-8 px-2 sm:px-2.5 rounded-full flex items-center justify-center text-[10px] font-bold tracking-wider uppercase text-alabaster/80 hover:text-brass-300 transition-colors cursor-pointer"
-      >
-        <span>01</span>
-        <span class="chapter-label text-[9.5px] tracking-[0.14em]">Pembuka</span>
-      </button>
-      <button
-        type="button"
-        data-target="#room-02"
-        class="chapter-dock-btn h-7 sm:h-8 px-2 sm:px-2.5 rounded-full flex items-center justify-center text-[10px] font-bold tracking-wider uppercase text-alabaster/80 hover:text-brass-300 transition-colors cursor-pointer"
-      >
-        <span>02</span>
-        <span class="chapter-label text-[9.5px] tracking-[0.14em]">Ayat</span>
-      </button>
-      <button
-        type="button"
-        data-target="#room-03"
-        class="chapter-dock-btn h-7 sm:h-8 px-2 sm:px-2.5 rounded-full flex items-center justify-center text-[10px] font-bold tracking-wider uppercase text-alabaster/80 hover:text-brass-300 transition-colors cursor-pointer"
-      >
-        <span>03</span>
-        <span class="chapter-label text-[9.5px] tracking-[0.14em]">Mempelai</span>
-      </button>
-      <button
-        type="button"
-        data-target="#room-04"
-        class="chapter-dock-btn h-7 sm:h-8 px-2 sm:px-2.5 rounded-full flex items-center justify-center text-[10px] font-bold tracking-wider uppercase text-alabaster/80 hover:text-brass-300 transition-colors cursor-pointer"
-      >
-        <span>04</span>
-        <span class="chapter-label text-[9.5px] tracking-[0.14em]">Acara</span>
-      </button>
-      <button
-        type="button"
-        data-target="#room-05"
-        class="chapter-dock-btn h-7 sm:h-8 px-2 sm:px-2.5 rounded-full flex items-center justify-center text-[10px] font-bold tracking-wider uppercase text-alabaster/80 hover:text-brass-300 transition-colors cursor-pointer"
-      >
-        <span>05</span>
-        <span class="chapter-label text-[9.5px] tracking-[0.14em]">Kasih</span>
-      </button>
-      <button
-        type="button"
-        data-target="#room-06"
-        class="chapter-dock-btn h-7 sm:h-8 px-2 sm:px-2.5 rounded-full flex items-center justify-center text-[10px] font-bold tracking-wider uppercase text-alabaster/80 hover:text-brass-300 transition-colors cursor-pointer"
-      >
-        <span>06</span>
-        <span class="chapter-label text-[9.5px] tracking-[0.14em]">RSVP</span>
-      </button>
-      <button
-        type="button"
-        data-target="#room-07"
-        class="chapter-dock-btn h-7 sm:h-8 px-2 sm:px-2.5 rounded-full flex items-center justify-center text-[10px] font-bold tracking-wider uppercase text-alabaster/80 hover:text-brass-300 transition-colors cursor-pointer"
-      >
-        <span>07</span>
-        <span class="chapter-label text-[9.5px] tracking-[0.14em]">Penutup</span>
-      </button>
-    </div>
-  </nav>
+    <nav
+      aria-label="Navigasi Bab Undangan"
+      class="flex items-center gap-0.5 sm:gap-1 rounded-full bg-obsidian-900/95 backdrop-blur-md border border-champagne-500/45 px-2 sm:px-2.5 py-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.35)] overflow-x-auto"
+    >
+      <button type="button" data-target="#room-01" class="chapter-dock-btn is-active rounded-full px-2 sm:px-3 py-1 text-[9.5px] sm:text-[10.5px] font-medium tracking-wider uppercase cursor-pointer">Pembuka</button>
+      <button type="button" data-target="#room-02" class="chapter-dock-btn rounded-full px-2 sm:px-3 py-1 text-[9.5px] sm:text-[10.5px] font-medium tracking-wider uppercase cursor-pointer">Ayat</button>
+      <button type="button" data-target="#room-03" class="chapter-dock-btn rounded-full px-2 sm:px-3 py-1 text-[9.5px] sm:text-[10.5px] font-medium tracking-wider uppercase cursor-pointer">Mempelai</button>
+      <button type="button" data-target="#room-04" class="chapter-dock-btn rounded-full px-2 sm:px-3 py-1 text-[9.5px] sm:text-[10.5px] font-medium tracking-wider uppercase cursor-pointer">Acara</button>
+      <button type="button" data-target="#room-05" class="chapter-dock-btn rounded-full px-2 sm:px-3 py-1 text-[9.5px] sm:text-[10.5px] font-medium tracking-wider uppercase cursor-pointer">Hadiah</button>
+      <button type="button" data-target="#room-06" class="chapter-dock-btn rounded-full px-2 sm:px-3 py-1 text-[9.5px] sm:text-[10.5px] font-medium tracking-wider uppercase cursor-pointer">RSVP</button>
+      <button type="button" data-target="#room-07" class="chapter-dock-btn rounded-full px-2 sm:px-3 py-1 text-[9.5px] sm:text-[10.5px] font-medium tracking-wider uppercase cursor-pointer">Penutup</button>
+    </nav>
+  </div>
 
-  <!-- Floating Toast Feedback -->
+  <!-- =====================================================================
+       TOAST NOTIFICATION
+  ====================================================================== -->
   <div
     id="sakinah-toast"
     role="status"
     aria-live="polite"
-    class="pointer-events-none fixed bottom-14 sm:bottom-16 left-1/2 -translate-x-1/2 z-50 opacity-0 translate-y-2 transition-all duration-300 w-max max-w-[calc(100vw-32px)]"
+    class="fixed bottom-16 sm:bottom-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300"
   >
-    <div class="bg-cypress-950 border border-brass-500 text-alabaster px-4 py-2 rounded-full shadow-2xl flex items-center gap-2">
-      <span class="w-2 h-2 rounded-full bg-brass-300"></span>
-      <span id="sakinah-toast-text" class="text-xs font-medium tracking-wide">Tersalin ✓</span>
+    <div class="rounded-full bg-obsidian-900 border border-champagne-500/60 px-4 py-2 shadow-xl">
+      <p id="sakinah-toast-text" class="text-[11px] font-medium tracking-wide text-alabaster whitespace-nowrap"></p>
     </div>
   </div>
 
   <!-- =====================================================================
-       MAIN 100svh SCROLL-SNAP CONTAINER (.sakinah-scroller)
+       MAIN 100SVH SNAP SCROLLER (7 EDITORIAL ROOMS)
   ====================================================================== -->
-  <main id="sakinah-scroller" class="sakinah-scroller">
+  <main id="sakinah-scroller">
 
-    <!-- ===================================================================
-         ROOM 01: PEMBUKA / HERO SANCTUARY (Light Alabaster #FAF8F2, 100svh)
-    ==================================================================== -->
-    <section
-      id="room-01"
-      aria-label="Pembuka Undangan Pernikahan Aisyah dan Rizky"
-      class="sakinah-room linen-letterpress bg-alabaster text-cypress-900 px-5 sm:px-10 md:px-14 pt-12 sm:pt-14 pb-16 sm:pb-20 flex items-center"
-    >
-      <!-- Subtle Architectural Perimeter Hairline -->
-      <div class="pointer-events-none absolute inset-3 sm:inset-5 border border-hairline" aria-hidden="true"></div>
+    <!-- -------------------------------------------------------------------
+         ROOM 01: PEMBUKA / HERO (Warm Alabaster #FAF7F2)
+    -------------------------------------------------------------------- -->
+    <section id="room-01" class="sakinah-room bg-alabaster linen-letterpress px-5 sm:px-8 lg:px-12 pt-11 pb-16 sm:py-12">
+      <!-- Subtle Outer Editorial Frame on Desktop -->
+      <div class="hidden lg:block absolute inset-6 border border-champagne-500/20 pointer-events-none" aria-hidden="true"></div>
 
-      <div class="relative z-10 w-full max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-12 items-center gap-4 sm:gap-6 md:gap-10 lg:gap-14">
-        <!-- Right on Desktop / Top Compact Centerpiece on Mobile: Grand Layered Mihrab Botanical Crest -->
-        <div
-          style="--d: 140ms;"
-          class="reveal-scale md:col-span-5 md:order-2 flex flex-col items-center justify-center"
-        >
-          <div class="relative w-[158px] h-[206px] sm:w-[216px] sm:h-[282px] md:w-[296px] md:h-[388px] flex items-center justify-center">
-            <!-- Masked Floral Flat-Lay & Graceful CSS Parchment Fallback -->
-            <div class="hero-crest-arch-surface absolute inset-0 overflow-hidden">
+      <div class="relative z-10 w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-12 items-center">
+        <!-- Editorial Floral Arch (Top on Mobile, Right Column on Desktop) -->
+        <div class="order-1 lg:order-2 lg:col-span-5 flex flex-col items-center reveal-node delay-1">
+          <div class="relative w-40 sm:w-52 lg:w-full lg:max-w-[360px] rounded-t-full border border-champagne-500/45 p-1.5 sm:p-2 bg-alabaster shadow-[0_18px_48px_rgba(24,21,18,0.10)]">
+            <div class="relative aspect-[3/4] max-h-[26svh] sm:max-h-[34svh] lg:max-h-[60svh] w-full rounded-t-full overflow-hidden bg-parchment">
               <img
                 src="/images/standard_editorial_floral_arch.jpg"
-                alt=""
-                aria-hidden="true"
-                onerror="this.style.display='none'"
-                class="w-full h-full object-cover object-bottom opacity-45 mix-blend-multiply"
+                alt="Rangkaian Bunga Editorial Pernikahan Aisyah dan Rizky"
+                class="w-full h-full object-cover object-center opacity-100"
               />
-              <div
-                class="absolute inset-0 bg-gradient-to-b from-alabaster/70 via-alabaster/30 to-parchment/80"
-                aria-hidden="true"
-              ></div>
             </div>
-
-            <!-- Architectural Double-Line Mihrab Arch SVG Overlay -->
-            <svg
-              viewBox="0 0 320 420"
-              class="pointer-events-none absolute inset-2 w-[calc(100%-16px)] h-[calc(100%-16px)] text-brass-500/85"
-              aria-hidden="true"
-            >
-              <use href="#sym-mihrab-arch" />
-            </svg>
-
-            <!-- Botanical Olive & Jasmine Corner Sprigs -->
-            <svg
-              viewBox="0 0 180 180"
-              class="sprig-breeze pointer-events-none absolute -top-3 -right-3 w-16 h-16 sm:w-24 sm:h-24 text-brass-700/80"
-              aria-hidden="true"
-            >
-              <use href="#sym-olive-jasmine" />
-            </svg>
-            <svg
-              viewBox="0 0 180 180"
-              class="sprig-breeze pointer-events-none absolute -bottom-3 -left-3 w-16 h-16 sm:w-24 sm:h-24 text-cypress-600/55 rotate-180"
-              aria-hidden="true"
-            >
-              <use href="#sym-olive-jasmine" />
-            </svg>
-
-            <!-- Central Embossed Emerald & Brass Monogram Medallion -->
-            <div class="relative z-10 w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 rounded-full bg-alabaster/95 border border-brass-500/70 shadow-[0_14px_32px_-10px_rgba(21,36,28,0.22)] flex flex-col items-center justify-center">
-              <span class="pointer-events-none absolute inset-1.5 rounded-full border border-dashed border-brass-500/55"></span>
-              <span class="text-[8px] sm:text-[9px] font-bold tracking-[0.26em] uppercase text-brass-700">
-                SAKINAH
-              </span>
-              <div class="mt-0.5 font-display text-3xl sm:text-4xl md:text-5xl font-medium leading-none text-cypress-900">
-                <span class="dyn-bride-initial">A</span>
-                <span class="italic font-normal text-brass-500 text-[0.72em] mx-0.5">&amp;</span>
-                <span class="dyn-groom-initial">R</span>
-              </div>
-              <span class="mt-1 text-[8px] sm:text-[9px] font-semibold tracking-[0.22em] text-cypress-600 tabular-nums">
-                18 . 10 . 2026
-              </span>
+            <!-- Floating Embossed Monogram Badge -->
+            <div class="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-alabaster border border-champagne-500/55 px-3.5 sm:px-5 py-1 sm:py-1.5 shadow-sm whitespace-nowrap">
+              <p class="font-display text-xs sm:text-sm font-semibold tracking-[0.24em] uppercase text-obsidian-900">
+                <span class="dyn-bride-initial">A</span> &amp; <span class="dyn-groom-initial">R</span>
+                <span class="text-champagne-700 mx-1">·</span>
+                <span>18.10.26</span>
+              </p>
             </div>
           </div>
         </div>
 
-        <!-- Left on Desktop / Bottom on Mobile: Editorial Typography & Live Tabular Countdown -->
-        <div class="md:col-span-7 md:order-1 text-center md:text-left">
-          <div style="--d: 80ms;" class="reveal-rise inline-flex items-center gap-2.5">
-            <span class="hidden md:inline-block w-8 h-[1px] bg-brass-500"></span>
-            <span class="text-[10px] sm:text-xs font-bold tracking-[0.32em] uppercase text-brass-700">
+        <!-- Typography & Hairline Countdown Strip (Bottom on Mobile, Left Column on Desktop) -->
+        <div class="order-2 lg:order-1 lg:col-span-7 flex flex-col items-center lg:items-start text-center lg:text-left mt-2 lg:mt-0">
+          <div class="flex items-center gap-3 reveal-node delay-1">
+            <span class="h-px w-6 sm:w-10 bg-champagne-500/60"></span>
+            <p class="text-[10px] sm:text-[11px] font-semibold tracking-[0.34em] uppercase text-champagne-700">
               THE WEDDING OF
-            </span>
+            </p>
+            <span class="h-px w-6 sm:w-10 bg-champagne-500/60 lg:hidden"></span>
           </div>
 
-          <h2
-            style="--d: 180ms;"
-            class="hero-couple-title reveal-rise mt-1.5 sm:mt-2 font-display font-medium tracking-tight text-cypress-900"
-          >
+          <h2 class="mt-2 sm:mt-4 font-display text-[2.6rem] sm:text-[4rem] lg:text-[clamp(3.3rem,5.8vw,5.4rem)] font-medium leading-[0.94] tracking-tight text-obsidian-900 reveal-node delay-2">
             <span>Aisyah</span>
-            <span class="italic font-normal text-brass-500 mx-1.5">&amp;</span>
+            <span class="italic font-normal text-champagne-500 mx-1.5 sm:mx-2.5">&amp;</span>
             <span>Rizky</span>
           </h2>
 
-          <p
-            style="--d: 260ms;"
-            class="reveal-rise mt-2 sm:mt-3 text-xs sm:text-sm font-semibold tracking-[0.18em] uppercase text-cypress-600"
-          >
-            <span>Minggu, 18 Oktober 2026</span>
-            <span class="mx-1.5 text-brass-500">•</span>
-            <span>Yogyakarta</span>
+          <p class="mt-2.5 sm:mt-4 text-xs sm:text-sm font-medium tracking-[0.16em] uppercase text-obsidian-900/85 reveal-node delay-2">
+            Minggu, 18 Oktober 2026 &bull; Yogyakarta
           </p>
 
-          <p
-            style="--d: 320ms;"
-            class="reveal-rise hidden sm:block mt-2.5 text-xs md:text-sm leading-relaxed text-cypress-600 max-w-md mx-auto md:mx-0"
-          >
-            Dengan penuh rasa syukur, kami mengundang Bapak/Ibu/Saudara/i untuk menyaksikan dan mendoakan ikrar suci pernikahan kami.
+          <p class="mt-2 sm:mt-3 max-w-md text-xs sm:text-[13.5px] leading-relaxed text-obsidian-600 reveal-node delay-3">
+            Dengan memohon rahmat dan ridho Allah SWT, kami mengundang kehadiran Bapak/Ibu/Saudara/i untuk merayakan ikatan suci kami.
           </p>
 
-          <div style="--d: 360ms;" class="reveal-rise my-3 sm:my-4 flex justify-center md:justify-start">
-            <svg viewBox="0 0 320 28" class="w-44 sm:w-52 h-4 text-brass-500" aria-hidden="true">
-              <use href="#sym-filigree-divider" />
-            </svg>
-          </div>
-
-          <!-- 4-Box Tabular Live Countdown -->
+          <!-- Sleek Hairline-Divided Tabular Countdown Strip (Uniform, Zero Clunky Boxes) -->
           <div
-            style="--d: 420ms;"
-            class="reveal-rise grid grid-cols-4 gap-2 sm:gap-3 max-w-sm sm:max-w-md mx-auto md:mx-0"
-            aria-label="Hitung mundur menuju hari pernikahan"
+            aria-label="Hitung Mundur Menuju Hari Bahagia"
+            class="mt-4 sm:mt-7 w-full max-w-sm lg:max-w-md grid grid-cols-4 divide-x divide-champagne-500/35 border-y border-champagne-500/35 py-2.5 sm:py-3.5 reveal-node delay-4"
           >
-            <div class="bg-parchment/85 border border-brass-500/40 py-2 sm:py-3 px-1 text-center">
-              <span
-                id="cd-days"
-                class="block font-display text-2xl sm:text-3xl md:text-4xl font-semibold leading-none text-cypress-900 tabular-nums"
-              >
-                00
-              </span>
-              <span class="mt-1 block text-[8.5px] sm:text-[9.5px] font-bold tracking-[0.22em] uppercase text-brass-700">
-                Hari
-              </span>
+            <div class="px-2 text-center lg:text-left lg:pl-0 lg:pr-4">
+              <span id="cd-days" class="block font-display text-2xl sm:text-3xl lg:text-[2.25rem] font-semibold leading-none text-obsidian-900 tabular-nums">00</span>
+              <span class="mt-1 block text-[9px] sm:text-[10px] font-semibold tracking-[0.2em] uppercase text-champagne-700">Hari</span>
             </div>
-
-            <div class="bg-parchment/85 border border-brass-500/40 py-2 sm:py-3 px-1 text-center">
-              <span
-                id="cd-hours"
-                class="block font-display text-2xl sm:text-3xl md:text-4xl font-semibold leading-none text-cypress-900 tabular-nums"
-              >
-                00
-              </span>
-              <span class="mt-1 block text-[8.5px] sm:text-[9.5px] font-bold tracking-[0.22em] uppercase text-brass-700">
-                Jam
-              </span>
+            <div class="px-2 text-center lg:text-left lg:px-5">
+              <span id="cd-hours" class="block font-display text-2xl sm:text-3xl lg:text-[2.25rem] font-semibold leading-none text-obsidian-900 tabular-nums">00</span>
+              <span class="mt-1 block text-[9px] sm:text-[10px] font-semibold tracking-[0.2em] uppercase text-champagne-700">Jam</span>
             </div>
-
-            <div class="bg-parchment/85 border border-brass-500/40 py-2 sm:py-3 px-1 text-center">
-              <span
-                id="cd-mins"
-                class="block font-display text-2xl sm:text-3xl md:text-4xl font-semibold leading-none text-cypress-900 tabular-nums"
-              >
-                00
-              </span>
-              <span class="mt-1 block text-[8.5px] sm:text-[9.5px] font-bold tracking-[0.22em] uppercase text-brass-700">
-                Menit
-              </span>
+            <div class="px-2 text-center lg:text-left lg:px-5">
+              <span id="cd-mins" class="block font-display text-2xl sm:text-3xl lg:text-[2.25rem] font-semibold leading-none text-obsidian-900 tabular-nums">00</span>
+              <span class="mt-1 block text-[9px] sm:text-[10px] font-semibold tracking-[0.2em] uppercase text-champagne-700">Menit</span>
             </div>
-
-            <div class="bg-cypress-900 border border-brass-500/60 py-2 sm:py-3 px-1 text-center text-alabaster">
-              <span
-                id="cd-secs"
-                class="block font-display text-2xl sm:text-3xl md:text-4xl font-semibold leading-none text-brass-300 tabular-nums"
-              >
-                00
-              </span>
-              <span class="mt-1 block text-[8.5px] sm:text-[9.5px] font-bold tracking-[0.22em] uppercase text-alabaster/80">
-                Detik
-              </span>
+            <div class="px-2 text-center lg:text-left lg:px-5">
+              <span id="cd-secs" class="block font-display text-2xl sm:text-3xl lg:text-[2.25rem] font-semibold leading-none text-obsidian-900 tabular-nums">00</span>
+              <span class="mt-1 block text-[9px] sm:text-[10px] font-semibold tracking-[0.2em] uppercase text-champagne-700">Detik</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================
-         ROOM 02: AYAT SUCI (Deep Cypress Emerald #15241C, 100svh)
-    ==================================================================== -->
-    <section
-      id="room-02"
-      aria-labelledby="sacred-verse-title"
-      class="sakinah-room sanctuary-velvet text-alabaster px-5 sm:px-10 md:px-14 pt-12 sm:pt-14 pb-16 sm:pb-20 flex items-center justify-center"
-    >
-      <!-- Fine Brass Geometric Sanctuary Frame -->
-      <div class="relative w-full max-w-3xl mx-auto py-8 sm:py-12 md:py-14 px-6 sm:px-12 md:px-16 text-center">
-        <!-- Self-Drawing Brass Outer & Inner Hairline Frame -->
-        <svg
-          aria-hidden="true"
-          class="pointer-events-none absolute inset-0 w-full h-full"
-          viewBox="0 0 600 420"
-          preserveAspectRatio="none"
-          fill="none"
-        >
-          <rect
-            style="--d: 120ms;"
-            class="brass-draw-line"
-            pathLength="1"
-            x="4"
-            y="4"
-            width="592"
-            height="412"
-            stroke="#C5A065"
-            stroke-opacity="0.65"
-            stroke-width="1.2"
-          />
-          <rect
-            style="--d: 260ms;"
-            class="brass-draw-line"
-            pathLength="1"
-            x="14"
-            y="14"
-            width="572"
-            height="392"
-            stroke="#DFC291"
-            stroke-opacity="0.28"
-            stroke-width="0.8"
-          />
-        </svg>
+    <!-- -------------------------------------------------------------------
+         ROOM 02: AYAT SUCI (Deep Obsidian Charcoal #181512)
+    -------------------------------------------------------------------- -->
+    <section id="room-02" class="sakinah-room sanctuary-velvet px-6 sm:px-10 lg:px-16 py-16">
+      <!-- Architectural Corner Geometry -->
+      <div class="absolute inset-4 sm:inset-8 border border-champagne-500/20 pointer-events-none" aria-hidden="true">
+        <span class="absolute -top-px -left-px w-6 h-6 border-t border-l border-champagne-300/65"></span>
+        <span class="absolute -top-px -right-px w-6 h-6 border-t border-r border-champagne-300/65"></span>
+        <span class="absolute -bottom-px -left-px w-6 h-6 border-b border-l border-champagne-300/65"></span>
+        <span class="absolute -bottom-px -right-px w-6 h-6 border-b border-r border-champagne-300/65"></span>
+      </div>
 
-        <!-- Corner Botanical Filigree Accents -->
-        <svg viewBox="0 0 180 180" class="pointer-events-none absolute top-3 left-3 w-12 h-12 sm:w-16 sm:h-16 text-brass-500/60" aria-hidden="true">
-          <use href="#sym-olive-jasmine" />
-        </svg>
-        <svg viewBox="0 0 180 180" class="pointer-events-none absolute bottom-3 right-3 w-12 h-12 sm:w-16 sm:h-16 text-brass-500/60 rotate-180" aria-hidden="true">
-          <use href="#sym-olive-jasmine" />
-        </svg>
+      <!-- Faint Oversized Monogram Watermark -->
+      <div
+        class="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden"
+        aria-hidden="true"
+      >
+        <p class="font-display text-[12rem] sm:text-[20rem] lg:text-[26rem] font-normal italic text-champagne-500/[0.04] leading-none tracking-tight">
+          <span class="dyn-bride-initial">A</span>&amp;<span class="dyn-groom-initial">R</span>
+        </p>
+      </div>
 
-        <span
-          id="sacred-verse-title"
-          style="--d: 100ms;"
-          class="reveal-rise inline-block text-[10px] sm:text-[11px] font-bold tracking-[0.3em] uppercase text-brass-300"
-        >
-          KALAM ILAHI • SAKINAH, MAWADDAH, WARAHMAH
-        </span>
+      <div class="relative z-10 w-full max-w-3xl mx-auto text-center">
+        <p class="text-[10px] sm:text-[11px] font-semibold tracking-[0.34em] uppercase text-champagne-500 reveal-node delay-1">
+          FIRMAN SUCI
+        </p>
 
         <p
-          style="--d: 200ms;"
-          class="reveal-rise mt-4 sm:mt-6 font-arabic text-2xl sm:text-3xl md:text-4xl text-brass-300 leading-relaxed"
           dir="rtl"
           lang="ar"
+          class="mt-4 sm:mt-6 font-arabic text-2xl sm:text-3xl lg:text-[2.15rem] text-champagne-300 leading-relaxed reveal-node delay-1"
         >
           بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
         </p>
 
+        <!-- Ornamental Diamond Divider -->
+        <div class="my-5 sm:my-7 flex items-center justify-center gap-3 reveal-node delay-2" aria-hidden="true">
+          <span class="h-px w-12 sm:w-20 bg-champagne-500/40"></span>
+          <span class="w-1.5 h-1.5 rotate-45 border border-champagne-300"></span>
+          <span class="h-px w-12 sm:w-20 bg-champagne-500/40"></span>
+        </div>
+
         <blockquote
           id="sacred-quote-text"
-          style="--d: 320ms;"
-          class="sacred-quote-display reveal-rise mt-4 sm:mt-6 font-display italic text-alabaster font-normal max-w-2xl mx-auto"
+          class="font-display italic text-[1.28rem] sm:text-[1.8rem] lg:text-[2.15rem] leading-[1.48] text-alabaster/95 font-normal reveal-node delay-2"
         >
-          “Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan-pasangan dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”
+          &ldquo;Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.&rdquo;
         </blockquote>
-
-        <div style="--d: 420ms;" class="reveal-scale my-4 sm:my-6 flex justify-center">
-          <svg viewBox="0 0 320 28" class="w-48 sm:w-56 h-5 text-brass-500" aria-hidden="true">
-            <use href="#sym-filigree-divider" />
-          </svg>
-        </div>
 
         <cite
           id="sacred-quote-source"
-          style="--d: 500ms;"
-          class="reveal-rise block not-italic text-[11px] sm:text-xs font-bold tracking-[0.28em] uppercase text-brass-300"
+          class="mt-6 sm:mt-8 block not-italic text-[10.5px] sm:text-xs font-semibold tracking-[0.28em] uppercase text-champagne-500 reveal-node delay-3"
         >
           — QS. AR-RUM: 21
         </cite>
       </div>
     </section>
 
-    <!-- ===================================================================
-         ROOM 03: KEDUA MEMPELAI (Warm Parchment #F2ECE0, 100svh)
-    ==================================================================== -->
-    <section
-      id="room-03"
-      aria-labelledby="couple-room-heading"
-      class="sakinah-room linen-letterpress bg-parchment text-cypress-900 px-4 sm:px-8 md:px-14 pt-11 sm:pt-14 pb-16 sm:pb-20 flex items-center"
-    >
-      <div class="pointer-events-none absolute inset-3 sm:inset-5 border border-brass-500/30" aria-hidden="true"></div>
+    <!-- -------------------------------------------------------------------
+         ROOM 03: KEDUA MEMPELAI (Warm Parchment #F2ECE2)
+    -------------------------------------------------------------------- -->
+    <section id="room-03" class="sakinah-room bg-parchment linen-letterpress px-4 sm:px-8 lg:px-12 pt-11 pb-16 sm:py-12">
+      <div class="hidden lg:block absolute inset-6 border border-champagne-500/20 pointer-events-none" aria-hidden="true"></div>
 
-      <div class="relative z-10 w-full max-w-5xl mx-auto flex flex-col justify-center">
-        <!-- Section Header -->
-        <div style="--d: 80ms;" class="reveal-rise text-center mb-3 sm:mb-6">
-          <p class="text-[9.5px] sm:text-[11px] font-bold tracking-[0.3em] uppercase text-brass-700">
-            ASSALAMU’ALAIKUM WARAHMATULLAHI WABARAKATUH
+      <div class="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center">
+        <!-- Chapter Header -->
+        <header class="text-center mb-4 sm:mb-8 reveal-node delay-1">
+          <p class="text-[10px] sm:text-[11px] font-semibold tracking-[0.34em] uppercase text-champagne-700">
+            KEDUA MEMPELAI
           </p>
-          <h2
-            id="couple-room-heading"
-            class="mt-0.5 sm:mt-1 font-display text-2xl sm:text-4xl md:text-5xl font-medium text-cypress-900"
+          <p
+            dir="rtl"
+            lang="ar"
+            class="mt-1.5 font-arabic text-base sm:text-xl text-obsidian-900/85"
           >
-            Kedua Mempelai
-          </h2>
-          <p class="hidden sm:block mt-1 text-xs md:text-sm text-cypress-600 max-w-xl mx-auto">
-            Maha Suci Allah yang telah mempertemukan dua hati dalam ikatan pernikahan yang mulia.
+            السَّلاَمُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ
           </p>
-        </div>
+          <h2 class="mt-1 font-display text-2xl sm:text-4xl font-medium text-obsidian-900">
+            Mempelai yang Berbahagia
+          </h2>
+        </header>
 
-        <!-- Dual Responsive Mihrab Cards (Side-by-side on md+, compact horizontal arch-cards on mobile) -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 md:gap-8 items-stretch">
-          <!-- BRIDE CARD (#bride-card) -->
+        <!-- Paired Vertical Editorial Cards (2-Column on BOTH Mobile & Desktop) -->
+        <div class="w-full grid grid-cols-2 gap-3 sm:gap-7 lg:gap-10 items-stretch">
+          <!-- Bride Card -->
           <article
             id="bride-card"
-            style="--d: 180ms;"
-            class="reveal-slide-left relative bg-alabaster/95 border border-brass-500/45 p-3.5 sm:p-5 md:p-7 flex flex-row md:flex-col items-center gap-3.5 sm:gap-5 text-left md:text-center shadow-[0_14px_34px_-16px_rgba(21,36,28,0.16)]"
+            class="bg-alabaster border border-hairline px-3 py-4 sm:px-7 sm:py-8 flex flex-col items-center text-center shadow-[0_12px_32px_rgba(24,21,18,0.045)] reveal-node delay-2"
           >
-            <span class="pointer-events-none absolute inset-1.5 border border-hairline" aria-hidden="true"></span>
-
-            <!-- Adaptive Pointed-Arch Monogram / Portrait Slot -->
             <div
               id="bride-portrait-wrap"
-              class="mihrab-portrait-slot relative w-[92px] h-[120px] sm:w-[124px] sm:h-[160px] md:w-[168px] md:h-[218px] shrink-0 border border-brass-500/65 p-1.5 overflow-hidden flex items-center justify-center"
+              class="mihrab-portrait-slot relative w-20 h-24 sm:w-32 sm:h-40 rounded-t-full border border-champagne-500/55 bg-parchment overflow-hidden flex items-center justify-center p-1"
             >
               <img
                 id="bride-portrait-img"
-                class="hidden w-full h-full object-cover object-top mihrab-arch-mask"
-                alt="Mempelai Wanita"
+                alt="Potret Mempelai Wanita"
+                class="hidden w-full h-full rounded-t-full object-cover object-top"
               />
               <div
                 id="bride-monogram-fallback"
-                class="w-full h-full mihrab-arch-mask border border-dashed border-brass-500/50 flex flex-col items-center justify-center px-1.5 text-center relative"
+                class="w-full h-full rounded-t-full border border-champagne-500/30 flex items-center justify-center bg-alabaster/70"
               >
-                <svg viewBox="0 0 320 420" class="pointer-events-none absolute inset-0 w-full h-full text-brass-500/40" aria-hidden="true">
-                  <use href="#sym-mihrab-arch" />
-                </svg>
-                <div class="relative w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full bg-alabaster border border-brass-500/60 shadow-inner flex items-center justify-center">
-                  <span class="dyn-bride-initial font-display text-2xl sm:text-3xl md:text-4xl font-medium text-cypress-900 leading-none">
-                    A
-                  </span>
-                </div>
-                <span class="relative mt-1.5 md:mt-2.5 text-[7px] sm:text-[8px] md:text-[9px] font-bold tracking-[0.2em] uppercase text-brass-700 leading-tight">
-                  MEMPELAI WANITA
-                </span>
+                <span class="dyn-bride-initial font-display text-3xl sm:text-5xl font-medium italic text-obsidian-900">A</span>
               </div>
             </div>
 
-            <!-- Bride Details -->
-            <div class="relative min-w-0 flex-1">
-              <span class="inline-block text-[8.5px] sm:text-[9.5px] font-bold tracking-[0.26em] uppercase text-brass-700">
-                THE BRIDE • AL-ARUS
-              </span>
-              <h3 class="mt-0.5 sm:mt-1 font-display text-[1.28rem] sm:text-2xl md:text-3xl font-semibold leading-snug text-cypress-900">
-                Aisyah Humaira Putri, S.Psi.
-              </h3>
-              <div class="my-1.5 sm:my-2.5 hidden md:flex justify-center">
-                <svg viewBox="0 0 320 28" class="w-36 h-3.5 text-brass-500" aria-hidden="true">
-                  <use href="#sym-filigree-divider" />
-                </svg>
-              </div>
-              <p class="mt-1 md:mt-0 text-[11.5px] sm:text-xs md:text-sm leading-relaxed text-cypress-600">
-                Putri dari Bapak H. Ahmad Fauzi &amp; Ibu Hj. Siti Rahmawati
-              </p>
-            </div>
+            <span class="mt-3 sm:mt-5 text-[9px] sm:text-[10px] font-semibold tracking-[0.22em] uppercase text-champagne-700">
+              Mempelai Wanita
+            </span>
+
+            <h3 class="mt-1.5 font-display text-[17px] sm:text-2xl lg:text-[1.75rem] font-semibold leading-tight text-obsidian-900">
+              Aisyah Humaira Putri, S.Psi.
+            </h3>
+
+            <span class="my-2.5 sm:my-3.5 h-px w-8 bg-champagne-500/55" aria-hidden="true"></span>
+
+            <p class="text-[10.5px] sm:text-xs leading-snug sm:leading-relaxed text-obsidian-600">
+              Putri Pertama dari Bapak H. Ahmad Fauzi &amp; Ibu Hj. Siti Rahmawati
+            </p>
           </article>
 
-          <!-- GROOM CARD (#groom-card) -->
+          <!-- Groom Card -->
           <article
             id="groom-card"
-            style="--d: 280ms;"
-            class="reveal-slide-right relative bg-alabaster/95 border border-brass-500/45 p-3.5 sm:p-5 md:p-7 flex flex-row md:flex-col items-center gap-3.5 sm:gap-5 text-left md:text-center shadow-[0_14px_34px_-16px_rgba(21,36,28,0.16)]"
+            class="bg-alabaster border border-hairline px-3 py-4 sm:px-7 sm:py-8 flex flex-col items-center text-center shadow-[0_12px_32px_rgba(24,21,18,0.045)] reveal-node delay-3"
           >
-            <span class="pointer-events-none absolute inset-1.5 border border-hairline" aria-hidden="true"></span>
-
-            <!-- Adaptive Pointed-Arch Monogram / Portrait Slot -->
             <div
               id="groom-portrait-wrap"
-              class="mihrab-portrait-slot relative w-[92px] h-[120px] sm:w-[124px] sm:h-[160px] md:w-[168px] md:h-[218px] shrink-0 border border-brass-500/65 p-1.5 overflow-hidden flex items-center justify-center"
+              class="mihrab-portrait-slot relative w-20 h-24 sm:w-32 sm:h-40 rounded-t-full border border-champagne-500/55 bg-parchment overflow-hidden flex items-center justify-center p-1"
             >
               <img
                 id="groom-portrait-img"
-                class="hidden w-full h-full object-cover object-top mihrab-arch-mask"
-                alt="Mempelai Pria"
+                alt="Potret Mempelai Pria"
+                class="hidden w-full h-full rounded-t-full object-cover object-top"
               />
               <div
                 id="groom-monogram-fallback"
-                class="w-full h-full mihrab-arch-mask border border-dashed border-brass-500/50 flex flex-col items-center justify-center px-1.5 text-center relative"
+                class="w-full h-full rounded-t-full border border-champagne-500/30 flex items-center justify-center bg-alabaster/70"
               >
-                <svg viewBox="0 0 320 420" class="pointer-events-none absolute inset-0 w-full h-full text-brass-500/40" aria-hidden="true">
-                  <use href="#sym-mihrab-arch" />
-                </svg>
-                <div class="relative w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 rounded-full bg-alabaster border border-brass-500/60 shadow-inner flex items-center justify-center">
-                  <span class="dyn-groom-initial font-display text-2xl sm:text-3xl md:text-4xl font-medium text-cypress-900 leading-none">
-                    R
-                  </span>
-                </div>
-                <span class="relative mt-1.5 md:mt-2.5 text-[7px] sm:text-[8px] md:text-[9px] font-bold tracking-[0.2em] uppercase text-brass-700 leading-tight">
-                  MEMPELAI PRIA
-                </span>
+                <span class="dyn-groom-initial font-display text-3xl sm:text-5xl font-medium italic text-obsidian-900">R</span>
               </div>
             </div>
 
-            <!-- Groom Details -->
-            <div class="relative min-w-0 flex-1">
-              <span class="inline-block text-[8.5px] sm:text-[9.5px] font-bold tracking-[0.26em] uppercase text-brass-700">
-                THE GROOM • AL-ARIS
-              </span>
-              <h3 class="mt-0.5 sm:mt-1 font-display text-[1.28rem] sm:text-2xl md:text-3xl font-semibold leading-snug text-cypress-900">
-                Rizky Ramadhan Pratama, S.T.
-              </h3>
-              <div class="my-1.5 sm:my-2.5 hidden md:flex justify-center">
-                <svg viewBox="0 0 320 28" class="w-36 h-3.5 text-brass-500" aria-hidden="true">
-                  <use href="#sym-filigree-divider" />
-                </svg>
-              </div>
-              <p class="mt-1 md:mt-0 text-[11.5px] sm:text-xs md:text-sm leading-relaxed text-cypress-600">
-                Putra dari Bapak H. Hendra Wijaya &amp; Ibu Hj. Nurul Hidayah
-              </p>
-            </div>
+            <span class="mt-3 sm:mt-5 text-[9px] sm:text-[10px] font-semibold tracking-[0.22em] uppercase text-champagne-700">
+              Mempelai Pria
+            </span>
+
+            <h3 class="mt-1.5 font-display text-[17px] sm:text-2xl lg:text-[1.75rem] font-semibold leading-tight text-obsidian-900">
+              Rizky Ramadhan Pratama, S.T.
+            </h3>
+
+            <span class="my-2.5 sm:my-3.5 h-px w-8 bg-champagne-500/55" aria-hidden="true"></span>
+
+            <p class="text-[10.5px] sm:text-xs leading-snug sm:leading-relaxed text-obsidian-600">
+              Putra Kedua dari Bapak Ir. Hendra Wijaya &amp; Ibu Dra. Nurul Hidayah
+            </p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================
-         ROOM 04: RANGKAIAN ACARA (Light Alabaster #FAF8F2, 100svh)
-    ==================================================================== -->
-    <section
-      id="room-04"
-      aria-labelledby="events-room-heading"
-      class="sakinah-room linen-letterpress bg-alabaster text-cypress-900 px-4 sm:px-8 md:px-14 pt-11 sm:pt-14 pb-16 sm:pb-20 flex items-center"
-    >
-      <div class="pointer-events-none absolute inset-3 sm:inset-5 border border-hairline" aria-hidden="true"></div>
+    <!-- -------------------------------------------------------------------
+         ROOM 04: RANGKAIAN ACARA (Warm Alabaster #FAF7F2)
+    -------------------------------------------------------------------- -->
+    <section id="room-04" class="sakinah-room bg-alabaster linen-letterpress px-5 sm:px-8 lg:px-12 pt-11 pb-16 sm:py-12">
+      <div class="hidden lg:block absolute inset-6 border border-champagne-500/20 pointer-events-none" aria-hidden="true"></div>
 
-      <div class="relative z-10 w-full max-w-4xl mx-auto flex flex-col justify-center">
-        <!-- Header -->
-        <div style="--d: 80ms;" class="reveal-rise text-center mb-3.5 sm:mb-7">
-          <span class="text-[10px] sm:text-[11px] font-bold tracking-[0.3em] uppercase text-brass-700">
+      <div class="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center">
+        <header class="text-center mb-4 sm:mb-8 reveal-node delay-1">
+          <p class="text-[10px] sm:text-[11px] font-semibold tracking-[0.34em] uppercase text-champagne-700">
             RANGKAIAN ACARA
-          </span>
-          <h2
-            id="events-room-heading"
-            class="mt-0.5 sm:mt-1 font-display text-2xl sm:text-4xl md:text-5xl font-medium text-cypress-900"
-          >
-            Waktu &amp; Tempat
+          </p>
+          <h2 class="mt-1.5 font-display text-[1.85rem] sm:text-4xl font-medium text-obsidian-900">
+            Waktu &amp; Tempat Pelaksanaan
           </h2>
-          <svg viewBox="0 0 320 28" class="w-40 sm:w-48 h-4 mx-auto mt-1.5 text-brass-500" aria-hidden="true">
-            <use href="#sym-filigree-divider" />
-          </svg>
-        </div>
+        </header>
 
-        <!-- Two Architectural Arch Event Passes -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-6">
-          <!-- Article 0: Akad Nikah -->
-          <article
-            style="--d: 180ms;"
-            class="reveal-rise relative bg-parchment/75 border border-brass-500/55 p-4 sm:p-6 md:p-8 flex flex-col justify-between shadow-[0_14px_32px_-16px_rgba(21,36,28,0.14)]"
-          >
-            <span class="pointer-events-none absolute inset-1.5 border border-hairline" aria-hidden="true"></span>
+        <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-7 items-stretch">
+          <!-- Pass 1: Akad Nikah (Warm Parchment + Champagne Gold Border) -->
+          <article class="bg-parchment border border-champagne-500/45 p-4 sm:p-8 flex flex-col justify-between shadow-[0_12px_32px_rgba(24,21,18,0.05)] reveal-node delay-2">
             <div>
-              <div class="flex items-center justify-between border-b border-brass-500/30 pb-2">
-                <span class="text-[9.5px] font-bold tracking-[0.24em] uppercase text-brass-700">
-                  01 • IKATAN SUCI
+              <div class="flex items-center justify-between border-b border-champagne-500/30 pb-2.5 sm:pb-3.5">
+                <span class="text-[9.5px] sm:text-[10.5px] font-semibold tracking-[0.26em] uppercase text-champagne-700">
+                  01 &bull; SAKRAL
                 </span>
-                <span class="text-[10px] font-semibold tracking-[0.14em] uppercase text-cypress-600">
-                  WIB
+                <span class="text-[10px] font-medium tracking-wider uppercase text-obsidian-600">
+                  Pagi Hari
                 </span>
               </div>
 
-              <h3 class="mt-2.5 sm:mt-3 font-display text-2xl sm:text-3xl font-semibold text-cypress-900">
+              <h3 class="mt-3 sm:mt-5 font-display text-2xl sm:text-3xl font-semibold text-obsidian-900">
                 Akad Nikah
               </h3>
 
-              <div class="mt-2 sm:mt-3 space-y-1 text-xs sm:text-sm text-cypress-900">
-                <p class="font-semibold tracking-wide">Minggu, 18 Oktober 2026</p>
-                <p class="text-brass-700 font-semibold">08.00 – 10.00 WIB</p>
-                <p class="pt-1 text-cypress-600 leading-relaxed">
-                  <strong class="text-cypress-900 font-semibold">Masjid Raya Al-Ikhlas</strong>
-                  <span class="block">Yogyakarta</span>
-                </p>
+              <div class="mt-2.5 sm:mt-4 space-y-1 text-xs sm:text-sm text-obsidian-900">
+                <p class="font-medium">Minggu, 18 Oktober 2026</p>
+                <p class="font-semibold text-champagne-700">08.00 – 10.00 WIB</p>
+              </div>
+
+              <div class="mt-3 sm:mt-4 pt-2.5 sm:pt-3.5 border-t border-champagne-500/25 text-xs sm:text-[13px] text-obsidian-600">
+                <p><strong class="text-obsidian-900 font-semibold">Masjid Raya Al-Ikhlas</strong></p>
+                <p class="mt-0.5">Yogyakarta</p>
               </div>
             </div>
 
-            <div class="mt-3.5 sm:mt-5 pt-2.5 border-t border-brass-500/25">
+            <div class="mt-4 sm:mt-6">
               <a
-                href="https://maps.google.com"
+                href="https://maps.google.com/?q=Masjid+Raya+Al-Ikhlas+Yogyakarta"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="maps-link-btn inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-cypress-900 hover:bg-cypress-800 text-alabaster text-[10px] font-bold tracking-[0.22em] uppercase transition-colors"
+                class="maps-link-btn inline-flex items-center justify-center gap-2 w-full sm:w-auto border border-obsidian-900 bg-obsidian-900 text-alabaster px-4 py-2 text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] uppercase hover:bg-obsidian-800 transition-colors"
               >
-                <svg class="w-3.5 h-3.5 text-brass-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 21s7-5.686 7-11a7 7 0 1 0-14 0c0 5.314 7 11 7 11z" />
-                  <circle cx="12" cy="10" r="2.5" />
-                </svg>
-                <span>Petunjuk Lokasi</span>
+                Buka Peta Lokasi
               </a>
             </div>
           </article>
 
-          <!-- Article 1: Resepsi Pernikahan -->
-          <article
-            style="--d: 290ms;"
-            class="reveal-rise relative bg-cypress-900 border border-brass-500/65 p-4 sm:p-6 md:p-8 flex flex-col justify-between text-alabaster shadow-[0_18px_38px_-16px_rgba(14,25,19,0.38)]"
-          >
-            <span class="pointer-events-none absolute inset-1.5 border border-brass-500/25" aria-hidden="true"></span>
+          <!-- Pass 2: Resepsi Pernikahan (Deep Obsidian Charcoal + Champagne Gold Border) -->
+          <article class="bg-obsidian-900 border border-champagne-500/55 p-4 sm:p-8 flex flex-col justify-between text-alabaster shadow-[0_18px_42px_rgba(24,21,18,0.18)] reveal-node delay-3">
             <div>
-              <div class="flex items-center justify-between border-b border-brass-500/30 pb-2">
-                <span class="text-[9.5px] font-bold tracking-[0.24em] uppercase text-brass-300">
-                  02 • WALIMATUL ’URS
+              <div class="flex items-center justify-between border-b border-champagne-500/30 pb-2.5 sm:pb-3.5">
+                <span class="text-[9.5px] sm:text-[10.5px] font-semibold tracking-[0.26em] uppercase text-champagne-300">
+                  02 &bull; PERAYAAN
                 </span>
-                <span class="text-[10px] font-semibold tracking-[0.14em] uppercase text-alabaster/70">
-                  WIB
+                <span class="text-[10px] font-medium tracking-wider uppercase text-alabaster/65">
+                  Siang Hari
                 </span>
               </div>
 
-              <h3 class="mt-2.5 sm:mt-3 font-display text-2xl sm:text-3xl font-semibold text-alabaster">
+              <h3 class="mt-3 sm:mt-5 font-display text-2xl sm:text-3xl font-semibold text-alabaster">
                 Resepsi Pernikahan
               </h3>
 
-              <div class="mt-2 sm:mt-3 space-y-1 text-xs sm:text-sm text-alabaster">
-                <p class="font-semibold tracking-wide">Minggu, 18 Oktober 2026</p>
-                <p class="text-brass-300 font-semibold">11.00 – 14.00 WIB</p>
-                <p class="pt-1 text-alabaster/80 leading-relaxed">
-                  <strong class="text-alabaster font-semibold">Pendopo Sakinah Heritage</strong>
-                  <span class="block">Yogyakarta</span>
-                </p>
+              <div class="mt-2.5 sm:mt-4 space-y-1 text-xs sm:text-sm text-alabaster/90">
+                <p class="font-medium">Minggu, 18 Oktober 2026</p>
+                <p class="font-semibold text-champagne-300">11.00 – 14.00 WIB</p>
+              </div>
+
+              <div class="mt-3 sm:mt-4 pt-2.5 sm:pt-3.5 border-t border-champagne-500/25 text-xs sm:text-[13px] text-alabaster/75">
+                <p><strong class="text-alabaster font-semibold">Pendopo Sakinah Heritage</strong></p>
+                <p class="mt-0.5">Yogyakarta</p>
               </div>
             </div>
 
-            <div class="mt-3.5 sm:mt-5 pt-2.5 border-t border-brass-500/25">
+            <div class="mt-4 sm:mt-6">
               <a
-                href="https://maps.google.com"
+                href="https://maps.google.com/?q=Pendopo+Sakinah+Heritage+Yogyakarta"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="maps-link-btn inline-flex items-center justify-center gap-2 w-full py-2.5 px-4 bg-brass-500 hover:bg-brass-300 text-cypress-950 text-[10px] font-bold tracking-[0.22em] uppercase transition-colors"
+                class="maps-link-btn inline-flex items-center justify-center gap-2 w-full sm:w-auto border border-champagne-500 bg-champagne-500 text-obsidian-900 px-4 py-2 text-[10px] sm:text-[11px] font-bold tracking-[0.2em] uppercase hover:bg-champagne-300 transition-colors"
               >
-                <svg class="w-3.5 h-3.5 text-cypress-950 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M12 21s7-5.686 7-11a7 7 0 1 0-14 0c0 5.314 7 11 7 11z" />
-                  <circle cx="12" cy="10" r="2.5" />
-                </svg>
-                <span>Petunjuk Lokasi</span>
+                Buka Peta Lokasi
               </a>
             </div>
           </article>
@@ -1351,285 +859,240 @@ DESIGN CONCEPT BRIEF — "SAKINAH MONOGRAM" (ALHAMBRA BOTANICAL SANCTUARY & GILD
       </div>
     </section>
 
-    <!-- ===================================================================
-         ROOM 05: TANDA KASIH / AMPLOP DIGITAL (Deep Cypress Emerald #15241C, 100svh)
-    ==================================================================== -->
-    <section
-      id="room-05"
-      aria-labelledby="gift-room-heading"
-      class="sakinah-room sanctuary-velvet text-alabaster px-4 sm:px-8 md:px-14 pt-11 sm:pt-14 pb-16 sm:pb-20 flex items-center"
-    >
-      <div class="pointer-events-none absolute inset-3 sm:inset-5 border border-brass-500/25" aria-hidden="true"></div>
+    <!-- -------------------------------------------------------------------
+         ROOM 05: TANDA KASIH (Deep Obsidian Charcoal #181512)
+    -------------------------------------------------------------------- -->
+    <section id="room-05" class="sakinah-room sanctuary-velvet px-5 sm:px-8 lg:px-12 pt-11 pb-16 sm:py-12">
+      <div class="hidden lg:block absolute inset-6 border border-champagne-500/20 pointer-events-none" aria-hidden="true"></div>
 
-      <div class="relative z-10 w-full max-w-3xl mx-auto flex flex-col justify-center">
-        <!-- Header & Poetic Gratitude Note -->
-        <div style="--d: 80ms;" class="reveal-rise text-center mb-4 sm:mb-7">
-          <span class="text-[10px] sm:text-[11px] font-bold tracking-[0.3em] uppercase text-brass-300">
+      <div class="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center">
+        <header class="text-center max-w-xl mb-5 sm:mb-9 reveal-node delay-1">
+          <p class="text-[10px] sm:text-[11px] font-semibold tracking-[0.34em] uppercase text-champagne-500">
             TANDA KASIH
-          </span>
-          <h2
-            id="gift-room-heading"
-            class="mt-0.5 sm:mt-1 font-display text-2xl sm:text-4xl md:text-5xl font-medium text-alabaster"
-          >
-            Amplop Digital
-          </h2>
-          <p class="mt-1.5 sm:mt-2.5 text-xs sm:text-sm leading-relaxed text-alabaster/80 max-w-xl mx-auto">
-            Doa restu Bapak/Ibu/Saudara/i merupakan karunia terindah bagi kami. Apabila berkenan mengirimkan tanda kasih secara nontunai, dapat melalui rekening berikut:
           </p>
-        </div>
+          <h2 class="mt-1.5 font-display text-[1.85rem] sm:text-4xl font-medium text-alabaster">
+            Kado Digital &amp; Doa Restu
+          </h2>
+          <p class="mt-2 text-xs sm:text-sm leading-relaxed text-alabaster/70">
+            Doa restu Anda merupakan karunia terindah bagi kami. Namun apabila berkenan memberikan tanda kasih, dapat disalurkan melalui rekening berikut:
+          </p>
+        </header>
 
-        <!-- Two Embossed Bank Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-5">
-          <!-- Primary Bank Card -->
-          <div
+        <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-7 items-stretch">
+          <!-- Primary Bank Card (Brushed Obsidian #241F1B + Champagne Gold Border) -->
+          <article
             id="primary-bank-card"
-            style="--d: 190ms;"
-            class="reveal-slide-left relative bg-cypress-800/95 border border-brass-500/55 p-4 sm:p-6 flex flex-col justify-between shadow-[0_18px_36px_-14px_rgba(0,0,0,0.45)]"
+            class="bg-obsidian-800 border border-champagne-500/50 p-5 sm:p-7 flex flex-col justify-between shadow-[0_18px_42px_rgba(0,0,0,0.35)] reveal-node delay-2"
           >
             <div>
-              <div class="flex items-center justify-between border-b border-brass-500/25 pb-2.5">
-                <span class="bank-name-label text-[10px] sm:text-[11px] font-bold tracking-[0.22em] uppercase text-brass-300">
+              <div class="flex items-center justify-between">
+                <p class="bank-name-label text-[10px] sm:text-[11px] font-bold tracking-[0.22em] uppercase text-champagne-300">
                   BANK SYARIAH INDONESIA (BSI)
-                </span>
-                <span class="w-6 h-4 rounded-sm border border-brass-300/60 bg-brass-500/25" aria-hidden="true"></span>
+                </p>
+                <span class="w-7 h-5 rounded-xs border border-champagne-500/40 bg-champagne-500/10" aria-hidden="true"></span>
               </div>
 
-              <p class="bank-acc-number mt-3 sm:mt-4 font-display text-2xl sm:text-3xl font-semibold tracking-[0.1em] text-alabaster tabular-nums select-all">
+              <p class="bank-acc-number mt-4 sm:mt-6 font-display text-2xl sm:text-[2rem] font-semibold tracking-[0.12em] text-alabaster tabular-nums">
                 7120 4859 10
               </p>
-              <p class="mt-1 text-xs sm:text-sm text-alabaster/80">
-                a.n. <strong class="bank-acc-holder font-semibold text-alabaster">Aisyah Humaira Putri</strong>
+
+              <p class="bank-acc-holder mt-1.5 text-xs sm:text-sm text-alabaster/75">
+                a.n. Aisyah Humaira Putri
               </p>
             </div>
 
-            <button
-              type="button"
-              class="copy-rek-btn relative z-10 mt-3.5 sm:mt-5 w-full py-2.5 px-4 bg-brass-500 hover:bg-brass-300 text-cypress-950 text-[10px] font-bold tracking-[0.22em] uppercase transition-colors cursor-pointer"
-              data-rek="7120485910"
-            >
-              Salin Nomor Rekening
-            </button>
-          </div>
+            <div class="mt-5 sm:mt-7 pt-3.5 border-t border-champagne-500/20">
+              <button
+                type="button"
+                data-rek="7120485910"
+                class="copy-rek-btn w-full border border-champagne-500/70 bg-transparent text-champagne-300 px-4 py-2 text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] uppercase hover:bg-champagne-500 hover:text-obsidian-900 transition-colors cursor-pointer"
+              >
+                Salin Nomor Rekening
+              </button>
+            </div>
+          </article>
 
-          <!-- Secondary Bank Card (#secondary-bank-card) -->
-          <div
+          <!-- Secondary Bank Card (Warm Alabaster #FAF7F2 + Antique Bronze Border) -->
+          <article
             id="secondary-bank-card"
-            style="--d: 300ms;"
-            class="reveal-slide-right relative bg-alabaster text-cypress-900 border border-brass-500/65 p-4 sm:p-6 flex flex-col justify-between shadow-[0_18px_36px_-14px_rgba(0,0,0,0.45)]"
+            class="bg-alabaster border border-champagne-700/40 p-5 sm:p-7 flex flex-col justify-between shadow-[0_18px_42px_rgba(0,0,0,0.28)] reveal-node delay-3"
           >
             <div>
-              <div class="flex items-center justify-between border-b border-brass-500/35 pb-2.5">
-                <span class="bank-name-label text-[10px] sm:text-[11px] font-bold tracking-[0.22em] uppercase text-brass-700">
+              <div class="flex items-center justify-between">
+                <p class="bank-name-label text-[10px] sm:text-[11px] font-bold tracking-[0.22em] uppercase text-champagne-700">
                   BANK MANDIRI
-                </span>
-                <span class="w-6 h-4 rounded-sm border border-brass-700/45 bg-brass-500/20" aria-hidden="true"></span>
+                </p>
+                <span class="w-7 h-5 rounded-xs border border-champagne-700/35 bg-parchment" aria-hidden="true"></span>
               </div>
 
-              <p class="bank-acc-number mt-3 sm:mt-4 font-display text-2xl sm:text-3xl font-semibold tracking-[0.1em] text-cypress-900 tabular-nums select-all">
+              <p class="bank-acc-number mt-4 sm:mt-6 font-display text-2xl sm:text-[2rem] font-semibold tracking-[0.12em] text-obsidian-900 tabular-nums">
                 1370 0294 8172 5
               </p>
-              <p class="mt-1 text-xs sm:text-sm text-cypress-600">
-                a.n. <strong class="bank-acc-holder font-semibold text-cypress-900">Rizky Ramadhan Pratama</strong>
+
+              <p class="bank-acc-holder mt-1.5 text-xs sm:text-sm text-obsidian-600">
+                a.n. Rizky Ramadhan Pratama
               </p>
             </div>
 
-            <button
-              type="button"
-              class="copy-rek-btn relative z-10 mt-3.5 sm:mt-5 w-full py-2.5 px-4 bg-cypress-900 hover:bg-cypress-800 text-alabaster text-[10px] font-bold tracking-[0.22em] uppercase transition-colors cursor-pointer"
-              data-rek="1370029481725"
-            >
-              Salin Nomor Rekening
-            </button>
-          </div>
+            <div class="mt-5 sm:mt-7 pt-3.5 border-t border-hairline">
+              <button
+                type="button"
+                data-rek="1370029481725"
+                class="copy-rek-btn w-full border border-obsidian-900 bg-obsidian-900 text-alabaster px-4 py-2 text-[10px] sm:text-[11px] font-semibold tracking-[0.2em] uppercase hover:bg-obsidian-800 transition-colors cursor-pointer"
+              >
+                Salin Nomor Rekening
+              </button>
+            </div>
+          </article>
         </div>
       </div>
     </section>
 
-    <!-- ===================================================================
-         ROOM 06: RSVP & DOA RESTU (Warm Parchment #F2ECE0, 100svh)
-    ==================================================================== -->
-    <section
-      id="room-06"
-      aria-labelledby="rsvp-room-heading"
-      class="sakinah-room linen-letterpress bg-parchment text-cypress-900 px-4 sm:px-8 md:px-14 pt-11 sm:pt-14 pb-16 sm:pb-20 flex flex-col justify-center"
-    >
-      <div class="pointer-events-none absolute inset-3 sm:inset-5 border border-brass-500/30" aria-hidden="true"></div>
+    <!-- -------------------------------------------------------------------
+         ROOM 06: RSVP & DOA RESTU (Warm Parchment #F2ECE2)
+    -------------------------------------------------------------------- -->
+    <section id="room-06" class="sakinah-room bg-parchment linen-letterpress px-4 sm:px-8 lg:px-12 pt-11 pb-16 sm:py-12">
+      <div class="hidden lg:block absolute inset-6 border border-champagne-500/20 pointer-events-none" aria-hidden="true"></div>
 
-      <div class="relative z-10 w-full max-w-5xl mx-auto max-h-[calc(100svh-116px)] flex flex-col justify-center min-h-0">
-        <!-- Header + Compact Attendance Stat Pills -->
-        <div
-          style="--d: 80ms;"
-          class="reveal-rise flex flex-wrap items-end justify-between gap-2 border-b border-brass-500/35 pb-2 sm:pb-3 mb-2.5 sm:mb-5 pr-11 sm:pr-0 shrink-0"
-        >
-          <div>
-            <span class="text-[9.5px] sm:text-[10.5px] font-bold tracking-[0.28em] uppercase text-brass-700">
-              KONFIRMASI KEHADIRAN &amp; BUKU DOA
-            </span>
-            <h2
-              id="rsvp-room-heading"
-              class="font-display text-2xl sm:text-3xl md:text-4xl font-medium text-cypress-900 leading-none mt-0.5"
-            >
-              RSVP &amp; Doa Restu
-            </h2>
-          </div>
+      <div class="relative z-10 w-full max-w-5xl mx-auto h-full max-h-[82svh] flex flex-col justify-center">
+        <header class="text-center lg:text-left mb-3 sm:mb-6 reveal-node delay-1">
+          <p class="text-[10px] sm:text-[11px] font-semibold tracking-[0.34em] uppercase text-champagne-700">
+            KONFIRMASI &amp; DOA RESTU
+          </p>
+          <h2 class="mt-1 font-display text-2xl sm:text-4xl font-medium text-obsidian-900">
+            RSVP &amp; Buku Tamu
+          </h2>
+        </header>
 
-          <!-- Attendance Stat Pills (#stat-hadir, #stat-ragu, #stat-tidak) -->
-          <div class="flex items-center gap-1.5 sm:gap-2.5">
-            <div class="bg-alabaster border border-brass-500/45 px-2.5 py-1 text-center">
-              <span id="stat-hadir" class="font-display text-base sm:text-lg font-bold text-cypress-900 leading-none tabular-nums">2</span>
-              <span class="ml-1 text-[8.5px] font-bold tracking-wider uppercase text-brass-700">Hadir</span>
-            </div>
-            <div class="bg-alabaster border border-brass-500/35 px-2.5 py-1 text-center">
-              <span id="stat-ragu" class="font-display text-base sm:text-lg font-bold text-cypress-900 leading-none tabular-nums">1</span>
-              <span class="ml-1 text-[8.5px] font-bold tracking-wider uppercase text-cypress-600">Ragu</span>
-            </div>
-            <div class="bg-alabaster border border-brass-500/35 px-2.5 py-1 text-center">
-              <span id="stat-tidak" class="font-display text-base sm:text-lg font-bold text-cypress-600 leading-none tabular-nums">0</span>
-              <span class="ml-1 text-[8.5px] font-bold tracking-wider uppercase text-cypress-600">Absen</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- 2-Column Split on Desktop / Compact Stack + Internal Scrollable Feed on Mobile -->
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-7 flex-1 min-h-0 items-stretch">
-          <!-- Left Column: RSVP Form (#sakinah-rsvp-form) -->
-          <div style="--d: 180ms;" class="reveal-slide-left md:col-span-5 flex flex-col shrink-0">
-            <form
-              id="sakinah-rsvp-form"
-              novalidate
-              class="h-full bg-alabaster/95 border border-brass-500/45 p-3 sm:p-5 md:p-6 flex flex-col justify-between space-y-2 sm:space-y-3 shadow-[0_12px_28px_-14px_rgba(21,36,28,0.14)]"
-            >
-              <div class="hidden md:block border-b border-brass-500/25 pb-2">
-                <span class="text-[10px] font-bold tracking-[0.24em] uppercase text-brass-700">
-                  LEMBAR KONFIRMASI TAMU
-                </span>
-              </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 min-h-0 flex-1 lg:flex-none items-stretch">
+          <!-- Left: Minimalist Underline RSVP Form -->
+          <div class="lg:col-span-5 bg-alabaster border border-hairline p-3.5 sm:p-6 shadow-[0_10px_28px_rgba(24,21,18,0.04)] reveal-node delay-2">
+            <form id="sakinah-rsvp-form" novalidate class="space-y-2.5 sm:space-y-4">
               <div>
-                <label for="rsvp-name-input" class="sr-only">Nama Lengkap</label>
+                <label for="rsvp-name-input" class="block text-[9.5px] font-semibold tracking-[0.2em] uppercase text-obsidian-600">
+                  Nama Lengkap
+                </label>
                 <input
                   id="rsvp-name-input"
                   type="text"
-                  maxlength="60"
-                  required
-                  placeholder="Nama Lengkap Anda"
-                  class="w-full bg-parchment/55 border border-brass-500/40 focus:border-cypress-900 px-3 py-2 text-xs sm:text-sm text-cypress-900 placeholder-cypress-600/65 focus:outline-none transition-colors"
+                  placeholder="Contoh: Ibu Kartika Sari"
+                  class="mt-1 w-full border-b border-obsidian-900/25 bg-transparent py-1.5 text-xs sm:text-sm text-obsidian-900 placeholder:text-obsidian-600/55 focus:border-champagne-500 focus:outline-none"
                 />
               </div>
 
-              <div class="grid grid-cols-2 gap-2">
+              <div class="grid grid-cols-2 gap-3">
                 <div>
-                  <label for="rsvp-attendance-select" class="sr-only">Konfirmasi Kehadiran</label>
+                  <label for="rsvp-attendance-select" class="block text-[9.5px] font-semibold tracking-[0.2em] uppercase text-obsidian-600">
+                    Kehadiran
+                  </label>
                   <select
                     id="rsvp-attendance-select"
-                    class="w-full bg-parchment/55 border border-brass-500/40 focus:border-cypress-900 px-2.5 py-2 text-xs sm:text-sm text-cypress-900 focus:outline-none"
+                    class="mt-1 w-full border-b border-obsidian-900/25 bg-transparent py-1.5 text-xs sm:text-sm text-obsidian-900 focus:border-champagne-500 focus:outline-none"
                   >
                     <option value="Hadir">Hadir</option>
-                    <option value="Ragu">Ragu</option>
+                    <option value="Ragu">Masih Ragu</option>
                     <option value="Tidak Hadir">Tidak Hadir</option>
                   </select>
                 </div>
 
                 <div>
-                  <label for="rsvp-count-select" class="sr-only">Jumlah Tamu</label>
+                  <label for="rsvp-count-select" class="block text-[9.5px] font-semibold tracking-[0.2em] uppercase text-obsidian-600">
+                    Jumlah Tamu
+                  </label>
                   <select
                     id="rsvp-count-select"
-                    class="w-full bg-parchment/55 border border-brass-500/40 focus:border-cypress-900 px-2.5 py-2 text-xs sm:text-sm text-cypress-900 focus:outline-none"
+                    class="mt-1 w-full border-b border-obsidian-900/25 bg-transparent py-1.5 text-xs sm:text-sm text-obsidian-900 focus:border-champagne-500 focus:outline-none"
                   >
                     <option value="1">1 Orang</option>
-                    <option value="2" selected>2 Orang</option>
+                    <option value="2">2 Orang</option>
                     <option value="3">3 Orang</option>
-                    <option value="4">4 Orang</option>
-                    <option value="5">5 Orang</option>
                   </select>
                 </div>
               </div>
 
               <div>
-                <label for="rsvp-wish-textarea" class="sr-only">Ucapan &amp; Doa Restu</label>
+                <label for="rsvp-wish-textarea" class="block text-[9.5px] font-semibold tracking-[0.2em] uppercase text-obsidian-600">
+                  Ucapan &amp; Doa Restu
+                </label>
                 <textarea
                   id="rsvp-wish-textarea"
                   rows="2"
-                  maxlength="280"
-                  required
-                  placeholder="Tuliskan untaian doa & ucapan restu..."
-                  class="w-full bg-parchment/55 border border-brass-500/40 focus:border-cypress-900 px-3 py-2 text-xs sm:text-sm text-cypress-900 placeholder-cypress-600/65 focus:outline-none resize-none transition-colors"
+                  placeholder="Tuliskan doa terbaik untuk kedua mempelai..."
+                  class="mt-1 w-full border-b border-obsidian-900/25 bg-transparent py-1 text-xs sm:text-sm text-obsidian-900 placeholder:text-obsidian-600/55 focus:border-champagne-500 focus:outline-none resize-none"
                 ></textarea>
               </div>
 
-              <p
-                id="rsvp-error-alert"
-                role="status"
-                class="hidden text-[11px] font-medium text-cypress-900 bg-brass-300/35 border border-brass-700/45 px-3 py-1.5"
-              >
-                Mohon lengkapi nama dan ucapan doa Anda terlebih dahulu.
-              </p>
+              <p id="rsvp-error-alert" class="hidden text-[11px] font-medium text-red-700"></p>
 
               <button
                 type="submit"
-                class="w-full py-2.5 px-4 bg-cypress-900 hover:bg-cypress-800 text-alabaster text-[10px] sm:text-[11px] font-bold tracking-[0.22em] uppercase transition-colors cursor-pointer"
+                class="w-full bg-obsidian-900 text-alabaster py-2.5 text-[10.5px] font-semibold tracking-[0.22em] uppercase hover:bg-obsidian-800 transition-colors cursor-pointer"
               >
                 Kirim Konfirmasi &amp; Doa
               </button>
             </form>
           </div>
 
-          <!-- Right Column: Live Wishes Feed (#guestbook-list-box) -->
-          <div
-            style="--d: 280ms;"
-            class="reveal-slide-right md:col-span-7 flex flex-col min-h-0 bg-alabaster/75 border border-brass-500/35 p-3 sm:p-5"
-          >
-            <div class="flex items-center justify-between border-b border-brass-500/25 pb-1.5 sm:pb-2 mb-2 shrink-0">
-              <span class="text-[9.5px] sm:text-[10px] font-bold tracking-[0.24em] uppercase text-cypress-600">
-                UNTAIAN DOA SAHABAT &amp; KERABAT
-              </span>
-              <span class="text-[10px] font-bold tracking-wider uppercase text-brass-700">
-                <span id="wishes-count-badge">3</span> Doa
+          <!-- Right: Live Stats + Scrollable Guestbook List -->
+          <div class="lg:col-span-7 flex flex-col min-h-0 reveal-node delay-3">
+            <!-- Compact 3-Stat Strip -->
+            <div class="grid grid-cols-3 divide-x divide-hairline bg-alabaster border border-hairline py-2 sm:py-2.5 text-center shrink-0">
+              <div>
+                <span id="stat-hadir" class="block font-display text-lg sm:text-2xl font-semibold text-obsidian-900 tabular-nums">18</span>
+                <span class="block text-[8.5px] sm:text-[9.5px] font-semibold tracking-[0.18em] uppercase text-champagne-700">Hadir</span>
+              </div>
+              <div>
+                <span id="stat-ragu" class="block font-display text-lg sm:text-2xl font-semibold text-obsidian-900 tabular-nums">2</span>
+                <span class="block text-[8.5px] sm:text-[9.5px] font-semibold tracking-[0.18em] uppercase text-obsidian-600">Ragu</span>
+              </div>
+              <div>
+                <span id="stat-tidak" class="block font-display text-lg sm:text-2xl font-semibold text-obsidian-900 tabular-nums">1</span>
+                <span class="block text-[8.5px] sm:text-[9.5px] font-semibold tracking-[0.18em] uppercase text-obsidian-600">Berhalangan</span>
+              </div>
+            </div>
+
+            <!-- Wishes Header -->
+            <div class="mt-2.5 sm:mt-3.5 mb-1.5 flex items-center justify-between shrink-0">
+              <p class="text-[9.5px] sm:text-[10.5px] font-semibold tracking-[0.22em] uppercase text-obsidian-600">
+                Doa dari Tamu Undangan
+              </p>
+              <span class="inline-flex items-center gap-1 rounded-full bg-obsidian-900 px-2.5 py-0.5 text-[9.5px] font-semibold text-champagne-300">
+                <span id="wishes-count-badge">3</span> Ucapan
               </span>
             </div>
 
+            <!-- Scrollable Guestbook List -->
             <div
               id="guestbook-list-box"
-              class="flex-1 min-h-0 max-h-[190px] sm:max-h-[250px] md:max-h-[310px] overflow-y-auto space-y-2 sm:space-y-2.5 pr-1"
+              class="flex-1 min-h-[100px] max-h-[19svh] lg:max-h-[34svh] overflow-y-auto space-y-2 pr-1"
             >
-              <article class="bg-alabaster border-l-2 border-brass-500 px-3 py-2 sm:py-2.5 shadow-sm">
+              <article class="bg-alabaster border-l-2 border-champagne-500 px-3 py-2 sm:py-2.5 shadow-xs">
                 <div class="flex items-center justify-between gap-2">
-                  <h4 class="font-display text-base sm:text-lg font-semibold text-cypress-900 leading-tight">
-                    dr. Zahra &amp; Farhan
-                  </h4>
-                  <span class="px-2 py-0.5 bg-cypress-900/10 text-cypress-900 text-[8.5px] font-bold tracking-wider uppercase">
-                    Hadir • 2 Orang
-                  </span>
+                  <h4 class="font-display text-base sm:text-lg font-semibold text-obsidian-900 leading-tight">Dr. H. Budi Santoso</h4>
+                  <span class="px-2 py-0.5 bg-obsidian-900/8 text-obsidian-900 text-[8.5px] font-bold tracking-wider uppercase">Hadir &bull; 2 Orang</span>
                 </div>
-                <p class="mt-1 text-[11.5px] sm:text-xs leading-relaxed text-cypress-600">
-                  Barakallahu lakuma wa baraka ’alaikuma wa jama’a bainakuma fii khair. Semoga Aisyah &amp; Rizky senantiasa dilimpahi ketenteraman sakinah.
+                <p class="mt-1 text-[11px] sm:text-xs leading-relaxed text-obsidian-600">
+                  Barakallahu lakuma wa baraka &lsquo;alaikuma. Semoga Aisyah dan Rizky menjadi keluarga sakinah, mawaddah, warahmah selamanya.
                 </p>
               </article>
 
-              <article class="bg-alabaster border-l-2 border-cypress-900 px-3 py-2 sm:py-2.5 shadow-sm">
+              <article class="bg-alabaster border-l-2 border-champagne-500 px-3 py-2 sm:py-2.5 shadow-xs">
                 <div class="flex items-center justify-between gap-2">
-                  <h4 class="font-display text-base sm:text-lg font-semibold text-cypress-900 leading-tight">
-                    Bapak Irfan Suryadi &amp; Keluarga
-                  </h4>
-                  <span class="px-2 py-0.5 bg-cypress-900/10 text-cypress-900 text-[8.5px] font-bold tracking-wider uppercase">
-                    Hadir • 3 Orang
-                  </span>
+                  <h4 class="font-display text-base sm:text-lg font-semibold text-obsidian-900 leading-tight">Nadia &amp; Farhan</h4>
+                  <span class="px-2 py-0.5 bg-obsidian-900/8 text-obsidian-900 text-[8.5px] font-bold tracking-wider uppercase">Hadir &bull; 2 Orang</span>
                 </div>
-                <p class="mt-1 text-[11.5px] sm:text-xs leading-relaxed text-cypress-600">
-                  Selamat berbahagia untuk kedua keluarga besar. InsyaAllah kami hadir di Yogyakarta memberikan doa restu secara langsung.
+                <p class="mt-1 text-[11px] sm:text-xs leading-relaxed text-obsidian-600">
+                  Selamat menempuh hidup baru sahabatku Aisyah! Turut berbahagia dan insyaAllah kami hadir di Yogyakarta.
                 </p>
               </article>
 
-              <article class="bg-alabaster border-l-2 border-brass-300 px-3 py-2 sm:py-2.5 shadow-sm">
+              <article class="bg-alabaster border-l-2 border-champagne-500 px-3 py-2 sm:py-2.5 shadow-xs">
                 <div class="flex items-center justify-between gap-2">
-                  <h4 class="font-display text-base sm:text-lg font-semibold text-cypress-900 leading-tight">
-                    Nabila Khairunnisa
-                  </h4>
-                  <span class="px-2 py-0.5 bg-brass-500/20 text-brass-700 text-[8.5px] font-bold tracking-wider uppercase">
-                    Ragu • 1 Orang
-                  </span>
+                  <h4 class="font-display text-base sm:text-lg font-semibold text-obsidian-900 leading-tight">Keluarga Besar Wijaya</h4>
+                  <span class="px-2 py-0.5 bg-champagne-500/20 text-champagne-700 text-[8.5px] font-bold tracking-wider uppercase">Hadir &bull; 3 Orang</span>
                 </div>
-                <p class="mt-1 text-[11.5px] sm:text-xs leading-relaxed text-cypress-600">
-                  Selamat menempuh ibadah terpanjang sahabatku! Semoga rumah tangga kalian menjadi taman surga yang penuh berkah.
+                <p class="mt-1 text-[11px] sm:text-xs leading-relaxed text-obsidian-600">
+                  Semoga Allah senantiasa melimpahkan keberkahan dan kebahagiaan dalam rumah tangga kalian berdua.
                 </p>
               </article>
             </div>
@@ -1638,306 +1101,136 @@ DESIGN CONCEPT BRIEF — "SAKINAH MONOGRAM" (ALHAMBRA BOTANICAL SANCTUARY & GILD
       </div>
     </section>
 
-    <!-- ===================================================================
-         ROOM 07: PENUTUP KHIDMAT (Deep Cypress Emerald #15241C, 100svh)
-    ==================================================================== -->
-    <section
-      id="room-07"
-      aria-label="Penutup Undangan Pernikahan Aisyah dan Rizky"
-      class="sakinah-room sanctuary-velvet text-alabaster px-5 sm:px-10 md:px-14 pt-12 sm:pt-14 pb-16 sm:pb-20 flex items-center justify-center"
-    >
-      <div class="pointer-events-none absolute inset-3 sm:inset-6 border border-brass-500/30" aria-hidden="true"></div>
+    <!-- -------------------------------------------------------------------
+         ROOM 07: PENUTUP (Deep Obsidian Charcoal #181512)
+    -------------------------------------------------------------------- -->
+    <section id="room-07" class="sakinah-room sanctuary-velvet px-6 sm:px-10 lg:px-16 py-16">
+      <div class="absolute inset-4 sm:inset-8 border border-champagne-500/20 pointer-events-none" aria-hidden="true"></div>
 
       <div class="relative z-10 w-full max-w-2xl mx-auto text-center flex flex-col items-center">
-        <!-- Intricate Brass Mihrab Medallion -->
-        <div
-          style="--d: 120ms;"
-          class="reveal-scale relative w-28 h-36 sm:w-36 sm:h-44 flex items-center justify-center"
-        >
-          <svg viewBox="0 0 320 420" class="absolute inset-0 w-full h-full text-brass-500" aria-hidden="true">
-            <use href="#sym-mihrab-arch" />
-          </svg>
-          <div class="relative mt-4 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-cypress-800 border border-brass-300/70 flex items-center justify-center shadow-[0_0_30px_rgba(197,160,101,0.22)]">
-            <span class="font-display text-2xl sm:text-3xl font-medium text-alabaster leading-none">
+        <!-- Sculpted Champagne Gold Monogram Crest -->
+        <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full border border-champagne-500/60 p-1.5 flex items-center justify-center reveal-node delay-1">
+          <div class="w-full h-full rounded-full border border-champagne-300/40 bg-obsidian-800/80 flex items-center justify-center">
+            <span class="font-display text-2xl sm:text-3xl font-semibold text-champagne-300 tracking-wider">
               <span class="dyn-bride-initial">A</span>
-              <span class="italic font-normal text-brass-300 text-[0.75em]">&amp;</span>
+              <span class="italic font-normal text-champagne-500 mx-0.5">&amp;</span>
               <span class="dyn-groom-initial">R</span>
             </span>
           </div>
         </div>
 
-        <!-- Heartfelt Thank-You Prayer -->
-        <p
-          style="--d: 240ms;"
-          class="reveal-rise mt-4 sm:mt-6 text-xs sm:text-sm md:text-base leading-relaxed text-alabaster/85 max-w-lg"
-        >
-          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
+        <p class="mt-6 sm:mt-8 text-xs sm:text-sm leading-relaxed text-alabaster/80 max-w-lg reveal-node delay-2">
+          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.
         </p>
 
-        <p
-          style="--d: 320ms;"
-          class="reveal-rise mt-3 sm:mt-4 font-arabic text-xl sm:text-2xl text-brass-300"
-          dir="rtl"
-          lang="ar"
-        >
-          وَالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ
+        <p class="mt-4 sm:mt-5 font-display italic text-lg sm:text-2xl text-champagne-300 reveal-node delay-2">
+          Wassalamu&rsquo;alaikum Warahmatullahi Wabarakatuh
         </p>
 
-        <p
-          style="--d: 360ms;"
-          class="reveal-rise mt-1 text-[10px] sm:text-xs font-semibold tracking-[0.22em] uppercase text-brass-300"
-        >
-          Wassalamu’alaikum Warahmatullahi Wabarakatuh
-        </p>
+        <div class="my-5 sm:my-6 h-px w-16 bg-champagne-500/45 reveal-node delay-3" aria-hidden="true"></div>
 
-        <div style="--d: 420ms;" class="reveal-scale my-3 sm:my-5">
-          <svg viewBox="0 0 320 28" class="w-44 sm:w-52 h-4 text-brass-500" aria-hidden="true">
-            <use href="#sym-filigree-divider" />
-          </svg>
-        </div>
-
-        <p
-          style="--d: 480ms;"
-          class="reveal-rise text-[10px] sm:text-[11px] font-semibold tracking-[0.26em] uppercase text-alabaster/70"
-        >
-          Kami yang berbahagia,
-        </p>
-
-        <h2
-          style="--d: 540ms;"
-          class="reveal-rise mt-1 font-display text-3xl sm:text-5xl font-medium text-alabaster"
-        >
+        <h2 class="font-display text-4xl sm:text-5xl font-medium text-alabaster tracking-tight reveal-node delay-3">
           <span>Aisyah</span>
-          <span class="italic font-normal text-brass-300 mx-1">&amp;</span>
+          <span class="italic font-normal text-champagne-300 mx-1.5">&amp;</span>
           <span>Rizky</span>
         </h2>
 
-        <!-- Subtle Colophon Footer -->
-        <footer
-          style="--d: 620ms;"
-          class="reveal-rise mt-5 sm:mt-7 pt-3 border-t border-brass-500/20 w-40 text-center"
-        >
-          <span class="font-display italic text-sm tracking-[0.18em] text-brass-300/75">
-            sekarsiti.
-          </span>
-        </footer>
+        <p class="mt-8 text-[10px] font-medium tracking-[0.3em] uppercase text-alabaster/40 reveal-node delay-4">
+          sekarsiti.
+        </p>
       </div>
     </section>
 
   </main>
 
   <!-- =====================================================================
-       SAKINAH MONOGRAM INTERACTIVE ENGINE (VANILLA JS)
+       JAVASCRIPT: AUDIO, COUNTDOWN, ROOM NAVIGATION, COPY, DEMO RSVP
   ====================================================================== -->
   <script>
     (() => {
-      'use strict';
-
       const WEDDING_TARGET_DATE = '2026-10-18T08:00:00+07:00';
 
       /* -------------------------------------------------------------------
-         1. GUEST RECIPIENT RESOLVER (?to= or ?u= query param)
-      -------------------------------------------------------------------- */
-      function initGuestNameFromUrl() {
-        const params = new URLSearchParams(window.location.search);
-        const raw = params.get('to') || params.get('u');
-        if (!raw || !raw.trim()) return;
-        const clean = raw.replace(/[<>]/g, '').replace(/\s+/g, ' ').trim().slice(0, 64);
-        if (!clean) return;
-        const guestEl = document.getElementById('cover-guest-name');
-        const rsvpInput = document.getElementById('rsvp-name-input');
-        if (guestEl) guestEl.textContent = clean;
-        if (rsvpInput && !rsvpInput.value) rsvpInput.value = clean;
-      }
-
-      /* -------------------------------------------------------------------
-         2. DYNAMIC MONOGRAM & ADAPTIVE PORTRAIT / FALLBACK OBSERVER
-            Ensures React Data Bridge replacements & portrait injections
-            sync initials and toggle portrait vs gilded monogram cleanly.
-      -------------------------------------------------------------------- */
-      function syncDynamicMonogramsAndPortraits() {
-        const extractInitial = (el, fallback) => {
-          if (!el) return fallback;
-          const txt = (el.textContent || '').trim();
-          const match = txt.match(/[A-Za-z\u00C0-\u024F]/);
-          return match ? match[0].toUpperCase() : fallback;
-        };
-
-        const brideHeading = document.querySelector('#bride-card h3');
-        const groomHeading = document.querySelector('#groom-card h3');
-        const bInit = extractInitial(brideHeading, 'A');
-        const gInit = extractInitial(groomHeading, 'R');
-
-        const coverB = document.getElementById('cover-monogram-bride');
-        const coverG = document.getElementById('cover-monogram-groom');
-        if (coverB) coverB.textContent = bInit;
-        if (coverG) coverG.textContent = gInit;
-
-        document.querySelectorAll('.dyn-bride-initial').forEach((el) => {
-          el.textContent = bInit;
-        });
-        document.querySelectorAll('.dyn-groom-initial').forEach((el) => {
-          el.textContent = gInit;
-        });
-
-        const bindPortraitSlot = (imgId, fallbackId) => {
-          const img = document.getElementById(imgId);
-          const fallback = document.getElementById(fallbackId);
-          if (!img || !fallback) return;
-
-          const evaluate = () => {
-            const rawSrc = (img.getAttribute('src') || '').trim();
-            const isSyntheticFallback =
-              !rawSrc ||
-              rawSrc.includes('standard_editorial_floral_arch.jpg') ||
-              rawSrc.startsWith('data:image/svg+xml');
-
-            if (!isSyntheticFallback) {
-              img.classList.remove('hidden');
-              fallback.classList.add('hidden');
-            } else {
-              img.classList.add('hidden');
-              fallback.classList.remove('hidden');
-            }
-          };
-
-          img.addEventListener('error', () => {
-            img.classList.add('hidden');
-            fallback.classList.remove('hidden');
-          });
-
-          evaluate();
-
-          const obs = new MutationObserver(evaluate);
-          obs.observe(img, { attributes: true, attributeFilter: ['src'] });
-        };
-
-        bindPortraitSlot('bride-portrait-img', 'bride-monogram-fallback');
-        bindPortraitSlot('groom-portrait-img', 'groom-monogram-fallback');
-      }
-
-      /* -------------------------------------------------------------------
-         3. HYBRID AUDIO CONTROLLER (#custom-bg-audio + WebAudio Harp/Piano)
+         1. GENTLE WEBAUDIO HARP-PIANO FALLBACK + CUSTOM AUDIO BRIDGE
       -------------------------------------------------------------------- */
       class SakinahSanctuaryAudio {
         constructor() {
-          this.audioEl = document.getElementById('custom-bg-audio');
-          this.ctx = null;
-          this.master = null;
-          this.timer = null;
           this.isPlaying = false;
-          this.step = 0;
-          // Warm hijaz/major pentatonic harp-piano voicing (Fmaj7 - Dm9 - Bbmaj7 - C6)
-          this.melody = [
-            349.23, 440.00, 523.25, 659.25,
-            293.66, 440.00, 523.25, 587.33,
-            233.08, 349.23, 440.00, 523.25,
-            261.63, 392.00, 440.00, 523.25
-          ];
+          this.ctx = null;
+          this.loopTimer = null;
+          this.customAudio = document.getElementById('custom-bg-audio');
         }
 
         hasCustomAudio() {
-          if (!this.audioEl) return false;
-          const src = (this.audioEl.getAttribute('src') || '').trim();
-          return src.length > 0;
+          return Boolean(this.customAudio && this.customAudio.getAttribute('src'));
+        }
+
+        ensureContext() {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+        }
+
+        playNote(freq, startOffset, duration) {
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime + startOffset;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(0.032, now + 0.08);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.05);
+        }
+
+        startSynthLoop() {
+          const arpeggio = [261.63, 329.63, 392.0, 493.88, 392.0, 329.63, 293.66, 349.23];
+          const playCycle = () => {
+            if (!this.isPlaying) return;
+            arpeggio.forEach((freq, idx) => {
+              this.playNote(freq, idx * 0.65, 1.8);
+            });
+          };
+          playCycle();
+          this.loopTimer = window.setInterval(playCycle, arpeggio.length * 650);
         }
 
         async play() {
           if (this.isPlaying) return true;
-
           if (this.hasCustomAudio()) {
             try {
-              this.audioEl.volume = 0.65;
-              await this.audioEl.play();
+              await this.customAudio.play();
               this.isPlaying = true;
               return true;
             } catch (_) {
-              // Fall back to soothing WebAudio harp/piano synthesizer
+              return false;
             }
           }
-
-          try {
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (!AudioCtx) return false;
-            if (!this.ctx) {
-              this.ctx = new AudioCtx();
-              this.master = this.ctx.createGain();
-              this.master.gain.setValueAtTime(0.0001, this.ctx.currentTime);
-              this.master.connect(this.ctx.destination);
-            }
-            if (this.ctx.state === 'suspended') {
-              await this.ctx.resume();
-            }
-
+          this.ensureContext();
+          if (this.ctx) {
             this.isPlaying = true;
-            const now = this.ctx.currentTime;
-            this.master.gain.cancelScheduledValues(now);
-            this.master.gain.setValueAtTime(0.0001, now);
-            this.master.gain.linearRampToValueAtTime(0.55, now + 0.9);
-
-            const pluckNote = () => {
-              if (!this.isPlaying || !this.ctx) return;
-              const t = this.ctx.currentTime;
-              const freq = this.melody[this.step % this.melody.length];
-
-              const osc = this.ctx.createOscillator();
-              const harmonic = this.ctx.createOscillator();
-              const filter = this.ctx.createBiquadFilter();
-              const env = this.ctx.createGain();
-
-              osc.type = 'sine';
-              osc.frequency.setValueAtTime(freq, t);
-
-              harmonic.type = 'triangle';
-              harmonic.frequency.setValueAtTime(freq * 2, t);
-
-              const harmGain = this.ctx.createGain();
-              harmGain.gain.setValueAtTime(0.12, t);
-
-              filter.type = 'lowpass';
-              filter.frequency.setValueAtTime(1150, t);
-
-              env.gain.setValueAtTime(0.0001, t);
-              env.gain.linearRampToValueAtTime(0.048, t + 0.05);
-              env.gain.exponentialRampToValueAtTime(0.0001, t + 2.9);
-
-              osc.connect(filter);
-              harmonic.connect(harmGain);
-              harmGain.connect(filter);
-              filter.connect(env);
-              env.connect(this.master);
-
-              osc.start(t);
-              harmonic.start(t);
-              osc.stop(t + 3.0);
-              harmonic.stop(t + 3.0);
-
-              this.step += 1;
-            };
-
-            pluckNote();
-            this.timer = window.setInterval(pluckNote, 820);
+            this.startSynthLoop();
             return true;
-          } catch (_) {
-            this.isPlaying = false;
-            return false;
           }
+          return false;
         }
 
         pause() {
           this.isPlaying = false;
-          if (this.audioEl && !this.audioEl.paused) {
-            this.audioEl.pause();
+          if (this.loopTimer) {
+            clearInterval(this.loopTimer);
+            this.loopTimer = null;
           }
-          if (this.timer) {
-            clearInterval(this.timer);
-            this.timer = null;
-          }
-          if (this.ctx && this.master) {
-            const now = this.ctx.currentTime;
-            this.master.gain.cancelScheduledValues(now);
-            this.master.gain.setValueAtTime(Math.max(0.0001, this.master.gain.value), now);
-            this.master.gain.linearRampToValueAtTime(0.0001, now + 0.35);
+          if (this.hasCustomAudio()) {
+            this.customAudio.pause();
           }
         }
 
@@ -1951,7 +1244,19 @@ DESIGN CONCEPT BRIEF — "SAKINAH MONOGRAM" (ALHAMBRA BOTANICAL SANCTUARY & GILD
       }
 
       /* -------------------------------------------------------------------
-         4. VIEWPORT INTERSECTION OBSERVER & CHAPTER DOCK NAVIGATION
+         2. GUEST NAME FROM URL (?to=...)
+      -------------------------------------------------------------------- */
+      function initGuestNameFromUrl() {
+        const params = new URLSearchParams(window.location.search);
+        const guest = (params.get('to') || params.get('guest') || '').replace(/[<>]/g, '').trim();
+        const guestEl = document.getElementById('cover-guest-name');
+        if (guest && guestEl) {
+          guestEl.textContent = guest;
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         3. VIEWPORT INTERSECTION OBSERVER & CHAPTER DOCK NAVIGATION
       -------------------------------------------------------------------- */
       function initRoomNavigation() {
         const scroller = document.getElementById('sakinah-scroller');
@@ -2012,7 +1317,7 @@ DESIGN CONCEPT BRIEF — "SAKINAH MONOGRAM" (ALHAMBRA BOTANICAL SANCTUARY & GILD
       }
 
       /* -------------------------------------------------------------------
-         5. TABULAR LIVE COUNTDOWN (#cd-days, #cd-hours, #cd-mins, #cd-secs)
+         4. TABULAR LIVE COUNTDOWN (#cd-days, #cd-hours, #cd-mins, #cd-secs)
       -------------------------------------------------------------------- */
       function initCountdown() {
         const elDays = document.getElementById('cd-days');
@@ -2054,7 +1359,7 @@ DESIGN CONCEPT BRIEF — "SAKINAH MONOGRAM" (ALHAMBRA BOTANICAL SANCTUARY & GILD
       }
 
       /* -------------------------------------------------------------------
-         6. TOAST & BANK ACCOUNT CLIPBOARD COPY (.copy-rek-btn)
+         5. TOAST & BANK ACCOUNT CLIPBOARD COPY (.copy-rek-btn)
       -------------------------------------------------------------------- */
       let toastTimer = null;
       function showToast(message) {
@@ -2110,9 +1415,7 @@ DESIGN CONCEPT BRIEF — "SAKINAH MONOGRAM" (ALHAMBRA BOTANICAL SANCTUARY & GILD
       }
 
       /* -------------------------------------------------------------------
-         7. DEMO RSVP & WISHES FEED (#sakinah-rsvp-form)
-            Note: In published React bridge mode, capture-phase submit listener
-            in StandardSourceTemplateFrame intercepts cleanly before this runs.
+         6. DEMO RSVP & WISHES FEED (#sakinah-rsvp-form)
       -------------------------------------------------------------------- */
       function initDemoRsvpForm() {
         const form = document.getElementById('sakinah-rsvp-form');
@@ -2146,7 +1449,6 @@ DESIGN CONCEPT BRIEF — "SAKINAH MONOGRAM" (ALHAMBRA BOTANICAL SANCTUARY & GILD
           }
           errorAlert?.classList.add('hidden');
 
-          // Update live counter pills
           const incrementEl =
             attendance === 'Ragu'
               ? statRagu
@@ -2159,29 +1461,28 @@ DESIGN CONCEPT BRIEF — "SAKINAH MONOGRAM" (ALHAMBRA BOTANICAL SANCTUARY & GILD
             incrementEl.textContent = String(curr + 1);
           }
 
-          // Prepend XSS-safe wish card
           const article = document.createElement('article');
-          article.className = 'bg-alabaster border-l-2 border-brass-500 px-3 py-2 sm:py-2.5 shadow-sm';
+          article.className = 'bg-alabaster border-l-2 border-champagne-500 px-3 py-2 sm:py-2.5 shadow-xs';
 
           const topRow = document.createElement('div');
           topRow.className = 'flex items-center justify-between gap-2';
 
           const authorEl = document.createElement('h4');
-          authorEl.className = 'font-display text-base sm:text-lg font-semibold text-cypress-900 leading-tight';
+          authorEl.className = 'font-display text-base sm:text-lg font-semibold text-obsidian-900 leading-tight';
           authorEl.textContent = name;
 
           const badgeEl = document.createElement('span');
           badgeEl.className =
             attendance === 'Hadir'
-              ? 'px-2 py-0.5 bg-cypress-900/10 text-cypress-900 text-[8.5px] font-bold tracking-wider uppercase'
-              : 'px-2 py-0.5 bg-brass-500/20 text-brass-700 text-[8.5px] font-bold tracking-wider uppercase';
+              ? 'px-2 py-0.5 bg-obsidian-900/8 text-obsidian-900 text-[8.5px] font-bold tracking-wider uppercase'
+              : 'px-2 py-0.5 bg-champagne-500/20 text-champagne-700 text-[8.5px] font-bold tracking-wider uppercase';
           badgeEl.textContent =
             attendance === 'Tidak Hadir' ? 'Tidak Hadir' : `${attendance} • ${pax} Orang`;
 
           topRow.append(authorEl, badgeEl);
 
           const msgEl = document.createElement('p');
-          msgEl.className = 'mt-1 text-[11.5px] sm:text-xs leading-relaxed text-cypress-600 whitespace-pre-line';
+          msgEl.className = 'mt-1 text-[11px] sm:text-xs leading-relaxed text-obsidian-600 whitespace-pre-line';
           msgEl.textContent = wish;
 
           article.append(topRow, msgEl);
@@ -2198,11 +1499,10 @@ DESIGN CONCEPT BRIEF — "SAKINAH MONOGRAM" (ALHAMBRA BOTANICAL SANCTUARY & GILD
       }
 
       /* -------------------------------------------------------------------
-         8. BOOTSTRAP & SPLIT MIHRAB GATE OPENING SEQUENCE
+         7. BOOTSTRAP & SPLIT GATE OPENING SEQUENCE
       -------------------------------------------------------------------- */
       document.addEventListener('DOMContentLoaded', () => {
         initGuestNameFromUrl();
-        syncDynamicMonogramsAndPortraits();
         initCountdown();
         initBankCopyButtons();
         initDemoRsvpForm();
