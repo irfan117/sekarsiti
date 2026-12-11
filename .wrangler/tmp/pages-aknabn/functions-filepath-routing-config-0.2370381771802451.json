@@ -1,0 +1,77 @@
+{
+  "routes": [
+    {
+      "routePath": "/api/cloudinary/delete",
+      "mountPath": "/api/cloudinary",
+      "method": "OPTIONS",
+      "module": [
+        "api/cloudinary/delete.ts:onRequestOptions"
+      ]
+    },
+    {
+      "routePath": "/api/cloudinary/delete",
+      "mountPath": "/api/cloudinary",
+      "method": "POST",
+      "module": [
+        "api/cloudinary/delete.ts:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/payment/check-status",
+      "mountPath": "/api/payment",
+      "method": "GET",
+      "module": [
+        "api/payment/check-status.ts:onRequestGet"
+      ]
+    },
+    {
+      "routePath": "/api/payment/check-status",
+      "mountPath": "/api/payment",
+      "method": "OPTIONS",
+      "module": [
+        "api/payment/check-status.ts:onRequestOptions"
+      ]
+    },
+    {
+      "routePath": "/api/payment/check-status",
+      "mountPath": "/api/payment",
+      "method": "POST",
+      "module": [
+        "api/payment/check-status.ts:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/payment/create-transaction",
+      "mountPath": "/api/payment",
+      "method": "OPTIONS",
+      "module": [
+        "api/payment/create-transaction.ts:onRequestOptions"
+      ]
+    },
+    {
+      "routePath": "/api/payment/create-transaction",
+      "mountPath": "/api/payment",
+      "method": "POST",
+      "module": [
+        "api/payment/create-transaction.ts:onRequestPost"
+      ]
+    },
+    {
+      "routePath": "/api/payment/midtrans-webhook",
+      "mountPath": "/api/payment",
+      "method": "OPTIONS",
+      "module": [
+        "api/payment/midtrans-webhook.ts:onRequestOptions"
+      ]
+    },
+    {
+      "routePath": "/api/payment/midtrans-webhook",
+      "mountPath": "/api/payment",
+      "method": "POST",
+      "module": [
+        "api/payment/midtrans-webhook.ts:onRequestPost"
+      ]
+    }
+  ],
+  "baseURL": "/"
+}
