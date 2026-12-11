@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { ArrowUpRight, Eye, MessageCircle, Sparkles, Zap, ShieldCheck, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, Eye, MessageCircle, Sparkles, Zap } from 'lucide-react';
 import { InvitationItem } from '../types';
 import { TEMPLATES } from '../data/catalog';
 import { STANDARD_TEMPLATES } from '../data/standardCatalog';
@@ -276,61 +276,6 @@ export const TemplateCollection: React.FC<TemplateCollectionProps> = ({
             })}
           </div>
         </div>
-
-        {/* ——— Compact Info Strip for Active Catalog ——— */}
-        {activeCatalog === 'standar' ? (
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-white border border-[#E8E5DF] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
-            <div className="flex items-start sm:items-center gap-2.5 text-left">
-              <div className="p-2 rounded-xl bg-emerald-50 text-emerald-700 border border-emerald-200/70 shrink-0">
-                <Zap className="w-4 h-4" />
-              </div>
-              <div>
-                <p className="text-xs sm:text-sm font-semibold text-[#181816]">
-                  Seri Standar — Pemesanan Mandiri &amp; Aktif Seketika
-                </p>
-                <p className="text-[11px] sm:text-xs text-[#716E68] leading-snug mt-0.5">
-                  Isi data sendiri, lihat pratinjau nyata, bayar otomatis (QRIS / VA), langsung aktif lengkap dengan Portal Mempelai.
-                </p>
-              </div>
-            </div>
-            <div className="flex flex-wrap items-center gap-1.5 sm:shrink-0">
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 text-[10px] sm:text-[11px] font-medium border border-emerald-200/70">
-                <CheckCircle2 className="w-3 h-3" />
-                Siap Hari Ini
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-stone-100 text-stone-700 text-[10px] sm:text-[11px] font-medium border border-stone-200/70">
-                <ShieldCheck className="w-3 h-3 text-[#8C734B]" />
-                RSVP, Musik &amp; Amplop
-              </span>
-            </div>
-          </div>
-        ) : (
-          <div className="p-3.5 sm:p-4 rounded-2xl bg-white border border-[#E8E5DF] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
-            <div className="flex items-start sm:items-center gap-2.5 text-left">
-              <div className="p-2 rounded-xl bg-[#FAF5EB] text-[#8C734B] border border-[#E8D8BC] shrink-0">
-                <Sparkles className="w-4 h-4" />
-              </div>
-              <div>
-                <p className="text-xs sm:text-sm font-semibold text-[#181816]">
-                  Seri Editorial Atelier — Kurasi Penuh Bersama Desainer
-                </p>
-                <p className="text-[11px] sm:text-xs text-[#716E68] leading-snug mt-0.5">
-                  Tata letak editorial eksklusif, pendampingan foto &amp; revisi penuh via WhatsApp Studio, termasuk Portal Mempelai.
-                </p>
-              </div>
-            </div>
-            <div className="flex flex-wrap items-center gap-1.5 sm:shrink-0">
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FAF5EB] text-[#8C734B] text-[10px] sm:text-[11px] font-medium border border-[#E8D8BC]">
-                <MessageCircle className="w-3 h-3" />
-                Konsultasi Desainer WA
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-stone-100 text-stone-700 text-[10px] sm:text-[11px] font-medium border border-stone-200/70">
-                <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                1 Hari Pengerjaan
-              </span>
-            </div>
-          </div>
-        )}
 
         {/* ——— Compact 2-Column Mobile / 3-Column Desktop Grid ——— */}
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5 xl:gap-7">

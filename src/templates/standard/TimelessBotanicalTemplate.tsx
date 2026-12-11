@@ -22,6 +22,7 @@ const DATA_SCRIPT = createStandardSourceDataScript({
   ],
   mapTargets: ['a[href*="maps.google"]', 'a[href*="google.com/maps"]'],
   imageTargets: [
+    { selector: 'aside img', slot: 'mediaSlots.heroImage' },
     { selector: '#sec-hero #hero-parallax-img', slot: 'mediaSlots.heroImage' },
     { selector: '#sec-couple img', slot: 'mediaSlots.bridePortrait' },
   ],

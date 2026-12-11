@@ -67,7 +67,25 @@ DESIGN CONCEPT BRIEF — VOILIER DE SOIE (HAUTE COUTURE ATELIER EDITION)
             background-color: #16100E;
             color: #1E1614;
             font-family: 'Plus Jakarta Sans', sans-serif;
-            overflow-x: hidden;
+            overflow-x: clip;
+        }
+
+        @media (min-width: 1024px) {
+            .desktop-split-showcase {
+                position: fixed !important;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: calc(100% - 480px) !important;
+                height: 100vh !important;
+                z-index: 20;
+            }
+            .desktop-split-stream {
+                margin-left: auto !important;
+                margin-right: 0 !important;
+                width: 480px !important;
+                max-width: 480px !important;
+            }
         }
 
         /* Fine Cotton Paper Grain Texture Overlay */
@@ -426,10 +444,10 @@ DESIGN CONCEPT BRIEF — VOILIER DE SOIE (HAUTE COUTURE ATELIER EDITION)
          MAIN COMMERCIAL SPLIT-SCREEN STAGE
          LEFT: DESKTOP VOGUE EDITORIAL POSTER | RIGHT: COUTURE MOBILE EXPERIENCE
          ========================================================================= -->
-    <div class="min-h-screen w-full flex flex-col lg:flex-row justify-center bg-[#140F0D]">
+    <div class="min-h-screen w-full flex flex-col lg:flex-row bg-[#140F0D]">
 
-        <!-- LEFT DESKTOP SHOWCASE (FIXED) -->
-        <aside class="hidden lg:flex lg:w-7/12 xl:w-8/12 h-screen sticky top-0 relative overflow-hidden items-end p-14 select-none border-r border-gold/20">
+        <!-- LEFT DESKTOP SHOWCASE (STICKY FULL-HEIGHT) -->
+        <aside class="desktop-split-showcase hidden lg:flex lg:flex-1 h-screen sticky top-0 self-start relative overflow-hidden items-end p-14 select-none border-r border-gold/20">
             <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=1600&q=85"
                  alt="Nadia & Arkan Editorial Showcase"
                  onerror="this.src='https://placehold.co/1200x1600/1E1614/C9A25D?text=Nadia+%26+Arkan'"
@@ -469,7 +487,7 @@ DESIGN CONCEPT BRIEF — VOILIER DE SOIE (HAUTE COUTURE ATELIER EDITION)
         </aside>
 
         <!-- RIGHT INTERACTIVE MOBILE CONTAINER -->
-        <main id="invitation-viewport" class="w-full max-w-[480px] mx-auto lg:mx-0 bg-ivory paper-texture text-obsidian shadow-2xl relative overflow-hidden">
+        <main id="invitation-viewport" class="desktop-split-stream w-full max-w-[480px] lg:w-[480px] lg:shrink-0 mx-auto lg:mx-0 bg-ivory paper-texture text-obsidian shadow-2xl relative overflow-x-clip">
 
             <!-- TOP SCROLL PROGRESS GOLDEN THREAD -->
             <div class="fixed top-0 left-0 lg:left-auto w-full max-w-[480px] h-1 bg-obsidian/10 z-50">

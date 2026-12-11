@@ -23,7 +23,8 @@ const DATA_SCRIPT = createStandardSourceDataScript({
     { from: 'Arkan', field: 'groomName' },
   ],
   imageTargets: [
-    { selector: '#cover-overlay img', slot: 'mediaSlots.heroImage' },
+    { selector: 'aside img', slot: 'mediaSlots.heroImage' },
+    { selector: '#cover-overlay img, #couture-cover img', slot: 'mediaSlots.heroImage' },
     { selector: '#sec-hero #hero-parallax-img', slot: 'mediaSlots.heroImage' },
     { selector: '#sec-couple img', slot: 'mediaSlots.bridePortrait' },
   ],

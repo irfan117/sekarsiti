@@ -60,7 +60,25 @@ DESIGN CONCEPT BRIEF — TIMELESS BOTANICAL & WARM IVORY (CLEAN LUXURY INDONESIA
             background-color: #EFE9E0;
             color: #3A2E27;
             font-family: 'Plus Jakarta Sans', sans-serif;
-            overflow-x: hidden;
+            overflow-x: clip;
+        }
+
+        @media (min-width: 1024px) {
+            .desktop-split-showcase {
+                position: fixed !important;
+                top: 0;
+                left: 0;
+                bottom: 0;
+                width: calc(100% - 460px) !important;
+                height: 100vh !important;
+                z-index: 20;
+            }
+            .desktop-split-stream {
+                margin-left: auto !important;
+                margin-right: 0 !important;
+                width: 460px !important;
+                max-width: 460px !important;
+            }
         }
 
         body.locked-scroll {
@@ -332,10 +350,10 @@ DESIGN CONCEPT BRIEF — TIMELESS BOTANICAL & WARM IVORY (CLEAN LUXURY INDONESIA
          MAIN COMMERCIAL SPLIT-SCREEN LAYOUT
          LEFT: DESKTOP EDITORIAL COVER | RIGHT: MOBILE INVITATION STREAM
          ========================================================================= -->
-    <div class="min-h-screen w-full flex flex-col lg:flex-row justify-center bg-[#E6DEC8]/40">
+    <div class="min-h-screen w-full flex flex-col lg:flex-row bg-[#E6DEC8]/40">
 
         <!-- DESKTOP LEFT STICKY PHOTO SHOWCASE -->
-        <aside class="hidden lg:flex lg:w-7/12 xl:w-8/12 h-screen sticky top-0 relative overflow-hidden items-end p-14 select-none border-r border-gold/25">
+        <aside class="desktop-split-showcase hidden lg:flex lg:flex-1 h-screen sticky top-0 self-start relative overflow-hidden items-end p-14 select-none border-r border-gold/25">
             <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=85"
                  alt="Nadia & Arkan Prewedding"
                  class="absolute inset-0 w-full h-full object-cover object-center">
@@ -362,7 +380,7 @@ DESIGN CONCEPT BRIEF — TIMELESS BOTANICAL & WARM IVORY (CLEAN LUXURY INDONESIA
         </aside>
 
         <!-- MOBILE-FIRST INVITATION CONTAINER -->
-        <main class="w-full max-w-[460px] mx-auto lg:mx-0 paper-bg text-espresso shadow-2xl relative overflow-hidden">
+        <main class="desktop-split-stream w-full max-w-[460px] lg:w-[460px] lg:shrink-0 mx-auto lg:mx-0 paper-bg text-espresso shadow-2xl relative overflow-x-clip">
 
             <!-- TOP READING PROGRESS BAR -->
             <div class="fixed top-0 left-0 lg:left-auto w-full max-w-[460px] h-1 bg-sand z-50">
