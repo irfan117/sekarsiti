@@ -91,21 +91,29 @@ export function getSubdomain(): string | null {
 }
 
 /**
- * Menghasilkan Link Undangan pada domain utama (contoh: https://ssiti.tech/kirana-adhitya)
- * sehingga langsung aktif tanpa perlu setting Wildcard Subdomain DNS.
- * Jika VITE_ENABLE_SUBDOMAIN === 'true' dan VITE_ROOT_DOMAIN disetel, barulah menggunakan subdomain.
+ * Menghasilkan Link Undangan memakai subdomain otomatis (contoh: https://resma-angga.ssiti.tech)
+ * saat berjalan di domain produksi ssiti.tech atau ketika VITE_ENABLE_SUBDOMAIN=true disetel.
+ * Tetap fallback ke path domain utama di localhost atau preview domain (.pages.dev / .vercel.app).
  */
 export function buildInvitationUrl(slug: string, id: string): string {
   if (typeof window === 'undefined') return '';
 
   const identifier = encodeURIComponent((slug || id || '').trim());
   const protocol = window.location.protocol;
-  const hostname = window.location.hostname;
+  const hostname = window.location.hostname.toLowerCase();
 
-  const enableSubdomain = import.meta.env.VITE_ENABLE_SUBDOMAIN === 'true';
-  const rootDomain = import.meta.env.VITE_ROOT_DOMAIN?.trim();
+  const isDisabled = import.meta.env.VITE_ENABLE_SUBDOMAIN === 'false';
+  const configuredRoot = import.meta.env.VITE_ROOT_DOMAIN?.trim();
+  const rootDomain = configuredRoot || (hostname === 'ssiti.tech' || hostname.endsWith('.ssiti.tech') ? 'ssiti.tech' : '');
 
-  if (enableSubdomain && rootDomain && !hostname.includes('localhost')) {
+  if (
+    !isDisabled &&
+    rootDomain &&
+    !hostname.includes('localhost') &&
+    hostname !== '127.0.0.1' &&
+    !hostname.endsWith('.pages.dev') &&
+    !hostname.endsWith('.vercel.app')
+  ) {
     return `${protocol}//${identifier}.${rootDomain}`;
   }
 
