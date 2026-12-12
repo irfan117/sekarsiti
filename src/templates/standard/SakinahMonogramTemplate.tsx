@@ -537,8 +537,11 @@ export const SakinahMonogramTemplate: React.FC<Props> = ({
       </main>
 
       <nav aria-label="Navigasi undangan" className="fixed inset-x-0 bottom-0 z-20 flex justify-center px-2 pb-[max(.5rem,env(safe-area-inset-bottom))] pointer-events-none">
-        <div className="pointer-events-auto flex max-w-[96vw] items-center gap-0.5 overflow-x-auto border border-[#C59B5F]/45 bg-[#24131B]/95 p-1.5 shadow-[0_10px_32px_rgba(36,19,27,.32)]">
-          {chapters.map(({target,label,Icon},index)=><button key={target} type="button" onClick={()=>scrollTo(target)} aria-label={`${label} undangan`} aria-current={activeChapter===index?'location':undefined} title={label} className={`flex min-w-10 shrink-0 items-center justify-center gap-2 px-2.5 py-2 text-[8px] font-semibold uppercase tracking-[.12em] transition focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#DFC08E] sm:min-w-0 sm:px-3 sm:text-[9px] ${activeChapter===index?'bg-[#51243A] text-[#DFC08E]':'text-[#FAF7F2]/75 hover:bg-[#C59B5F] hover:text-[#24131B]'}`}><Icon size={15} strokeWidth={1.8} aria-hidden="true"/><span className="hidden sm:inline"><span className="mr-1 text-[#DFC08E]/70">0{index+1}</span>{label}</span></button>)}
+        <div
+          className="pointer-events-auto flex max-w-[96vw] items-center gap-0.5 overflow-x-auto border border-[#C59B5F]/45 p-1.5 shadow-[0_10px_32px_rgba(11,23,42,.38)]"
+          style={{ backgroundColor: isNavy ? 'rgba(11, 23, 42, 0.95)' : 'rgba(36, 19, 27, 0.95)' }}
+        >
+          {chapters.map(({target,label,Icon},index)=><button key={target} type="button" onClick={()=>scrollTo(target)} aria-label={`${label} undangan`} aria-current={activeChapter===index?'location':undefined} title={label} style={activeChapter===index ? { backgroundColor: palette.plum, color: '#DFC08E' } : undefined} className={`flex min-w-10 shrink-0 items-center justify-center gap-2 px-2.5 py-2 text-[8px] font-semibold uppercase tracking-[.12em] transition focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#DFC08E] sm:min-w-0 sm:px-3 sm:text-[9px] ${activeChapter===index?'':'text-[#FAF7F2]/75 hover:bg-[#C59B5F] hover:text-[#24131B]'}`}><Icon size={15} strokeWidth={1.8} aria-hidden="true"/><span className="hidden sm:inline"><span className="mr-1 text-[#DFC08E]/70">0{index+1}</span>{label}</span></button>)}
         </div>
       </nav>
 
@@ -566,7 +569,10 @@ export const SakinahMonogramTemplate: React.FC<Props> = ({
             </button>
             <p className="mt-5 text-[8px] font-semibold tracking-[.22em] text-[#DFC08E]">KETUK SEGEL UNTUK MEMBUKA</p>
           </div>
-          <div className="w-full max-w-xs border border-[#C59B5F]/35 bg-[#693C50]/65 px-5 py-3"><p className="text-[8px] tracking-[.2em] text-[#DFC08E]/85">KEPADA YTH.</p><p className="sakinah-display mt-1 truncate text-xl text-[#FAF7F2]">{guestDisplayName}</p></div>
+          <div
+            className="w-full max-w-xs border border-[#C59B5F]/35 px-5 py-3"
+            style={{ backgroundColor: isNavy ? 'rgba(35, 65, 107, 0.7)' : 'rgba(105, 60, 80, 0.65)' }}
+          ><p className="text-[8px] tracking-[.2em] text-[#DFC08E]/85">KEPADA YTH.</p><p className="sakinah-display mt-1 truncate text-xl text-[#FAF7F2]">{guestDisplayName}</p></div>
         </div>
       </div>}
 
