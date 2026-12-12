@@ -203,6 +203,10 @@ export const SakinahMonogramTemplate: React.FC<Props> = ({
 
   const toggleMusic = async () => {
     const audio = audioRef.current;
+    if (audio && !invitation?.audioUrl) {
+      setPlaying((prev) => !prev);
+      return;
+    }
     if (!audio || !invitation?.audioUrl) {
       setNotice('Musik latar belum tersedia untuk undangan ini.');
       return;
@@ -221,6 +225,11 @@ export const SakinahMonogramTemplate: React.FC<Props> = ({
   };
 
   const openInvitation = () => {
+    if (invitation?.audioUrl && audioRef.current && !playing) {
+      audioRef.current.play().then(() => setPlaying(true)).catch(() => {});
+    } else if (!invitation?.audioUrl) {
+      setPlaying(true);
+    }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setOpened(true);
       return;
@@ -643,7 +652,7 @@ export const SakinahMonogramTemplate: React.FC<Props> = ({
             className="group relative flex h-12 w-12 items-center justify-center rounded-full border border-[#DFC08E]/70 shadow-[0_14px_34px_rgba(0,0,0,.45)] transition duration-300 hover:scale-105 hover:border-[#DFC08E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DFC08E] lg:h-14 lg:w-14"
           >
             <span
-              className={`sakinah-vinyl-spin ${invitation?.audioUrl && !playing ? 'sakinah-vinyl-paused' : ''} absolute inset-0 rounded-full`}
+              className={`sakinah-vinyl-spin ${playing ? '' : 'sakinah-vinyl-paused'} absolute inset-0 rounded-full`}
               style={{
                 backgroundImage: isNavy
                   ? 'conic-gradient(from 40deg, transparent 0%, rgba(223,192,142,0.2) 12%, transparent 28%, rgba(255,255,255,0.09) 54%, transparent 72%), repeating-radial-gradient(circle at center, #08101F 0px, #08101F 2px, #162B47 3px, #0B172A 4px)'
@@ -661,7 +670,7 @@ export const SakinahMonogramTemplate: React.FC<Props> = ({
             <span
               aria-hidden="true"
               className={`pointer-events-none absolute -right-0.5 -top-0.5 z-20 h-4 w-0.5 origin-top rounded-full bg-[#DFC08E] shadow transition-transform duration-500 lg:h-5 ${
-                !invitation?.audioUrl || playing ? 'rotate-[26deg]' : 'rotate-[8deg]'
+                playing ? 'rotate-[26deg]' : 'rotate-[8deg]'
               }`}
             />
           </button>
