@@ -73,6 +73,7 @@ export function getSubdomain(): string | null {
     hostname === '127.0.0.1' ||
     hostname.endsWith('.localhost') ||
     hostname.endsWith('.vercel.app') ||
+    hostname.endsWith('.pages.dev') ||
     /^(\d{1,3}\.){3}\d{1,3}$/.test(hostname)
   ) {
     return null;

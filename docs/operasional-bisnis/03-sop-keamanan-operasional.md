@@ -92,3 +92,21 @@
 
 Jika satu gerbang kritis belum terpenuhi, rapikan proses itu sebelum menaikkan anggaran iklan atau menerima lebih banyak pesanan.
 
+## Kapasitas Infrastruktur & Batas Aman Tier Free (Masa Aktif 3 Bulan)
+
+Skema produksi memakai **Cloudflare Pages + Worker Wildcard (`*.ssiti.tech`)**, **Supabase**, dan **Cloudinary**:
+
+- **Pola trafik rata-rata per undangan**: 300–500 tamu (~6–8 request Worker per kunjungan awal), puncak harian sekitar **100–250 kunjungan/hari** (= ~600–1.500 request Worker/hari saat H-14 s.d. hari H).
+- **Zona Nyaman (100% aman di semua Free Tier)**:
+  - **Maksimal 30–50 undangan aktif bersamaan** (sekitar **10–17 klien baru per bulan** dengan masa aktif 3 bulan).
+  - Pada kapasitas ini, kuota Cloudflare Worker Free (100.000 req/hari), Supabase Free (5 GB egress/bln), dan Cloudinary Free (~25 GB bandwidth media/bln) masih sangat lega.
+- **Zona Maksimal Sebelum Upgrade**:
+  - **~100 undangan aktif bersamaan** (~33 klien baru per bulan).
+  - *Bottleneck* paling awal biasanya ada di **bandwidth audio/foto Cloudinary Free** (~1,5–2 GB/undangan ramai), bukan di Cloudflare Worker.
+- **Trigger Evaluasi & Upgrade**:
+  - Jika antrean klien aktif mendekati **40–50 undangan bersamaan**, atau pemakaian Cloudinary Free >75%, atau request Worker harian >70.000/hari:
+    1. Nonaktifkan/arsipkan undangan yang sudah lewat masa aktif 3 bulan.
+    2. Upgrade **Cloudflare Workers Paid (\$5/bln → 10 juta request)** atau optimalkan ukuran/caching audio MP3 di Cloudinary.
+    3. Jika diperlukan, gunakan tautan utama `https://ssiti.tech/<slug>` yang memakai CDN statis Cloudflare Pages (unlimited request) untuk mengurangi beban Worker.
+
+
