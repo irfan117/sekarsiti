@@ -12,8 +12,6 @@ import {
   Home,
   MapPin,
   MessageCircle,
-  Pause,
-  Play,
   Send,
   Sparkles,
 } from 'lucide-react';
@@ -404,7 +402,7 @@ export const SakinahMonogramTemplate: React.FC<Props> = ({
         <section id="sakinah-ayat" className="sakinah-grain relative overflow-hidden bg-[#F2ECE2] px-6 py-24 text-[var(--plum)] sm:px-12 lg:py-32">
           <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[.55fr_2fr_.65fr] lg:items-start lg:gap-12">
             <div data-sakinah-reveal className="sakinah-reveal"><p className="text-[9px] font-bold tracking-[.28em] text-[#8F6D39]">01 <span className="mx-2 text-[#C59B5F]">/</span> DOA</p><div className="mt-5 hidden h-px w-20 bg-[#C59B5F] lg:block" /></div>
-            <div data-sakinah-reveal className="sakinah-reveal sakinah-reveal-delay-1"><p className="mb-8 text-[9px] font-bold tracking-[.3em] text-[var(--muted)]">PETIKAN KITAB SUCI</p><span className="sakinah-display -mb-5 block text-7xl leading-[.6] text-[#C59B5F]">“</span><blockquote className="sakinah-display max-w-4xl text-3xl leading-[1.25] text-[var(--plum)] sm:text-5xl lg:text-[4rem]">{d.quoteText}</blockquote></div>
+            <div data-sakinah-reveal className="sakinah-reveal sakinah-reveal-delay-1"><p className="mb-8 text-[9px] font-bold tracking-[.3em] text-[var(--muted)]">AYAT KITAB SUCI</p><span className="sakinah-display -mb-5 block text-7xl leading-[.6] text-[#C59B5F]">“</span><blockquote className="sakinah-display max-w-4xl text-3xl leading-[1.25] text-[var(--plum)] sm:text-5xl lg:text-[4rem]">{d.quoteText}</blockquote></div>
             <div data-sakinah-reveal className="sakinah-reveal sakinah-reveal-delay-2 flex items-center gap-4 lg:mt-20 lg:block"><div className="h-px w-12 bg-[#C59B5F] lg:mb-4 lg:h-12 lg:w-px"/><p className="text-[10px] font-semibold tracking-[.18em] text-[#8F6D39]">{d.quoteSource}</p></div>
           </div>
         </section>
@@ -440,103 +438,45 @@ export const SakinahMonogramTemplate: React.FC<Props> = ({
 
         {storyChapters.length > 0 && (
           <section id="sakinah-story" className="sakinah-sanctuary relative overflow-hidden px-5 py-24 text-[#FAF7F2] sm:px-12 lg:px-20 lg:py-32">
-            <div className="sakinah-grain pointer-events-none absolute inset-0 opacity-35" aria-hidden="true" />
-            <div className="pointer-events-none absolute -left-24 top-1/3 h-72 w-72 rounded-full bg-[#C59B5F]/10 blur-3xl" aria-hidden="true" />
-            <div className="relative mx-auto max-w-6xl">
-              <header data-sakinah-reveal className="sakinah-reveal mb-14 flex flex-col gap-5 border-b border-[#DFC08E]/25 pb-8 md:flex-row md:items-end md:justify-between">
-                <div>
-                  <p className="flex items-center gap-3 text-[9px] font-bold tracking-[.34em] text-[#DFC08E]">
-                    <span className="h-px w-8 bg-[#C59B5F]" />PERJALANAN CINTA
-                  </p>
-                  <h2 className="sakinah-display mt-3 text-5xl leading-[.92] text-[#FAF7F2] sm:text-6xl lg:text-[4.25rem]">
-                    Kisah <em className="text-[#DFC08E]">Kami</em>
-                  </h2>
-                </div>
-                <div className="flex items-center gap-3 self-start md:self-auto">
-                  <span className="border border-[#C59B5F]/40 px-3 py-1.5 text-[9px] font-semibold tracking-[.2em] text-[#DFC08E]">
-                    {storyChapters.length} BABAK
-                  </span>
-                  <span className="text-[10px] font-semibold tracking-[.14em] text-[#FAF7F2]/75">
-                    {d.brideName} <span className="text-[#DFC08E]">&amp;</span> {d.groomName}
-                  </span>
-                </div>
+            <div className="relative mx-auto grid max-w-6xl gap-12 lg:grid-cols-[.68fr_1.32fr] lg:gap-20">
+              <header data-sakinah-reveal className="sakinah-reveal lg:sticky lg:top-24 lg:self-start">
+                <p className="text-[9px] font-bold tracking-[.32em] text-[#DFC08E]">PERJALANAN CINTA</p>
+                <h2 className="sakinah-display mt-3 text-5xl leading-[.92] text-[#FAF7F2] sm:text-6xl">
+                  Kisah <em className="text-[#DFC08E]">Kami</em>
+                </h2>
+                <div className="mt-6 h-px w-16 bg-[#C59B5F]/65" />
+                <p className="mt-5 max-w-xs text-xs leading-6 text-[#FAF7F2]/65">
+                  Setiap pertemuan dan doa yang membawa {d.brideName} &amp; {d.groomName} menuju hari bahagia.
+                </p>
               </header>
 
-              {/* Mobile vertical chronicle + Desktop staggered editorial spread */}
-              <div className="relative">
-                {/* Desktop horizontal connector hairline */}
-                <div aria-hidden="true" className="pointer-events-none absolute left-8 right-8 top-4 hidden h-px bg-gradient-to-r from-[#C59B5F]/20 via-[#DFC08E]/55 to-[#C59B5F]/20 md:block" />
-                {/* Mobile vertical connector hairline */}
-                <div aria-hidden="true" className="pointer-events-none absolute bottom-6 left-[11px] top-4 w-px bg-gradient-to-b from-[#DFC08E]/60 via-[#C59B5F]/35 to-transparent md:hidden" />
-
-                <div className="grid gap-8 md:grid-cols-3 md:gap-7 lg:gap-9">
-                  {storyChapters.map((item, idx) => (
-                    <article
-                      key={`${item.date}-${idx}`}
-                      data-sakinah-reveal
-                      className={`sakinah-reveal ${idx === 1 ? 'sakinah-reveal-delay-1 md:mt-8' : idx === 2 ? 'sakinah-reveal-delay-2 md:mt-16' : ''} relative pl-9 md:pl-0`}
-                    >
-                      {/* Mobile diamond milestone node */}
-                      <span
-                        aria-hidden="true"
-                        className="absolute left-[5px] top-5 z-10 h-3.5 w-3.5 rotate-45 border border-[#DFC08E] md:hidden"
-                        style={{ backgroundColor: palette.plum }}
-                      />
-                      {/* Desktop top diamond milestone node */}
-                      <div className="mb-5 hidden items-center gap-3 md:flex">
-                        <span
-                          aria-hidden="true"
-                          className="relative z-10 flex h-8 w-8 items-center justify-center rounded-full border border-[#DFC08E]/70 text-[10px] font-bold tracking-[.12em] text-[#DFC08E] shadow-md"
-                          style={{ backgroundColor: palette.plum }}
-                        >
-                          0{idx + 1}
-                        </span>
-                        <span className="text-[9px] font-bold uppercase tracking-[.24em] text-[#DFC08E]/85">
-                          {item.chapter || `BABAK 0${idx + 1}`}
-                        </span>
-                      </div>
-
-                      <div
-                        className="group relative overflow-hidden border border-[#C59B5F]/40 p-6 transition duration-500 hover:border-[#DFC08E]/75 sm:p-7"
-                        style={{
-                          background: `linear-gradient(155deg, ${isNavy ? 'rgba(22,43,71,0.58)' : 'rgba(81,36,58,0.52)'}, ${isNavy ? 'rgba(11,23,42,0.88)' : 'rgba(36,19,27,0.88)'})`,
-                        }}
-                      >
-                        {/* Inner double hairline frame */}
-                        <div aria-hidden="true" className="pointer-events-none absolute inset-2 border border-[#DFC08E]/15" />
-                        {/* Watermark serif numeral */}
-                        <span
-                          aria-hidden="true"
-                          className="sakinah-display pointer-events-none absolute -bottom-5 right-3 select-none text-[6.5rem] italic leading-none text-[#DFC08E]/[0.07]"
-                        >
-                          0{idx + 1}
-                        </span>
-
-                        <div className="relative">
-                          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#DFC08E]/20 pb-3">
-                            <span className="text-[8px] font-bold uppercase tracking-[.24em] text-[#DFC08E] md:hidden">
-                              {item.chapter || `BABAK 0${idx + 1}`}
-                            </span>
-                            <span className="inline-flex items-center gap-1.5 border border-[#C59B5F]/40 bg-[#C59B5F]/10 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-[#DFC08E]">
-                              <CalendarDays size={11} className="text-[#C59B5F]" />
-                              {item.date}
-                            </span>
-                          </div>
-
-                          <h3 className="sakinah-display mt-5 text-3xl leading-[1.08] text-[#FAF7F2] sm:text-[2.15rem]">
-                            {item.title}
-                          </h3>
-                          <div className="my-3.5 h-px w-10 bg-[#C59B5F]/65 transition-all duration-500 group-hover:w-16" />
-                          {item.story && (
-                            <p className="text-xs leading-6 text-[#FAF7F2]/80">
-                              {item.story}
-                            </p>
-                          )}
-                        </div>
-                      </div>
-                    </article>
-                  ))}
-                </div>
+              <div className="divide-y divide-[#DFC08E]/20 border-y border-[#DFC08E]/20">
+                {storyChapters.map((item, idx) => (
+                  <article
+                    key={`${item.date}-${idx}`}
+                    data-sakinah-reveal
+                    className={`sakinah-reveal ${idx === 1 ? 'sakinah-reveal-delay-1' : idx === 2 ? 'sakinah-reveal-delay-2' : ''} grid gap-3 py-8 sm:grid-cols-[170px_1fr] sm:gap-8 sm:py-10`}
+                  >
+                    <div>
+                      <p className="text-[9px] font-bold uppercase tracking-[.24em] text-[#DFC08E]">
+                        {item.chapter || `BABAK 0${idx + 1}`}
+                      </p>
+                      <p className="mt-1.5 text-[11px] font-medium tracking-wider text-[#FAF7F2]/65">
+                        {item.date}
+                      </p>
+                    </div>
+                    <div>
+                      <h3 className="sakinah-display text-3xl leading-[1.08] text-[#FAF7F2] sm:text-[2.25rem]">
+                        {item.title}
+                      </h3>
+                      {item.story && (
+                        <p className="mt-3 max-w-xl text-xs leading-6 text-[#FAF7F2]/75 sm:text-[13px]">
+                          {item.story}
+                        </p>
+                      )}
+                    </div>
+                  </article>
+                ))}
               </div>
             </div>
           </section>
@@ -692,49 +632,38 @@ export const SakinahMonogramTemplate: React.FC<Props> = ({
         </nav>
       )}
 
-      {/* Theme-Matched Vinyl Music Player */}
+      {/* Pure Theme-Matched Rotating Vinyl */}
       {opened && (
-        <div className="fixed bottom-[4.85rem] right-3.5 z-30 lg:bottom-6 lg:left-6 lg:right-auto">
+        <div className="fixed bottom-[4.95rem] right-3.5 z-30 lg:bottom-6 lg:left-6 lg:right-auto">
           <button
             type="button"
             onClick={toggleMusic}
             aria-label={playing ? 'Jeda musik latar' : 'Putar musik latar'}
-            className="group relative flex items-center gap-3 rounded-full border border-[#C59B5F]/55 p-1.5 pr-1.5 sm:pr-4 shadow-[0_14px_36px_rgba(0,0,0,.42)] backdrop-blur-md transition duration-300 hover:border-[#DFC08E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DFC08E]"
-            style={{ backgroundColor: isNavy ? 'rgba(11, 23, 42, 0.92)' : 'rgba(36, 19, 27, 0.92)' }}
+            title={d.songTitle}
+            className="group relative flex h-12 w-12 items-center justify-center rounded-full border border-[#DFC08E]/70 shadow-[0_14px_34px_rgba(0,0,0,.45)] transition duration-300 hover:scale-105 hover:border-[#DFC08E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DFC08E] lg:h-14 lg:w-14"
           >
-            {/* Rotating Vinyl Disc */}
-            <span className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#DFC08E]/70 shadow-inner">
-              <span
-                className={`sakinah-vinyl-spin ${playing ? '' : 'sakinah-vinyl-paused'} absolute inset-0 rounded-full`}
-                style={{
-                  backgroundImage: isNavy
-                    ? 'conic-gradient(from 40deg, transparent 0%, rgba(223,192,142,0.18) 12%, transparent 28%, rgba(255,255,255,0.08) 54%, transparent 72%), repeating-radial-gradient(circle at center, #08101F 0px, #08101F 2px, #162B47 3px, #0B172A 4px)'
-                    : 'conic-gradient(from 40deg, transparent 0%, rgba(223,192,142,0.18) 12%, transparent 28%, rgba(255,255,255,0.08) 54%, transparent 72%), repeating-radial-gradient(circle at center, #1A0D13 0px, #1A0D13 2px, #3B1B2A 3px, #24131B 4px)',
-                }}
-              />
-              {/* Inner Theme Label */}
-              <span
-                className="relative z-10 flex h-5 w-5 items-center justify-center rounded-full border border-[#DFC08E]/80 text-[#DFC08E]"
-                style={{ backgroundColor: palette.plum }}
-              >
-                {playing ? <Pause size={9} strokeWidth={2.4} /> : <Play size={9} strokeWidth={2.4} className="translate-x-[0.5px]" />}
-              </span>
-              {/* Tonearm Needle */}
-              <span
-                aria-hidden="true"
-                className={`pointer-events-none absolute -right-0.5 -top-0.5 z-20 h-4 w-0.5 origin-top rounded-full bg-[#DFC08E] shadow transition-transform duration-500 ${
-                  playing ? 'rotate-[26deg]' : 'rotate-[8deg]'
-                }`}
-              />
+            <span
+              className={`sakinah-vinyl-spin ${invitation?.audioUrl && !playing ? 'sakinah-vinyl-paused' : ''} absolute inset-0 rounded-full`}
+              style={{
+                backgroundImage: isNavy
+                  ? 'conic-gradient(from 40deg, transparent 0%, rgba(223,192,142,0.2) 12%, transparent 28%, rgba(255,255,255,0.09) 54%, transparent 72%), repeating-radial-gradient(circle at center, #08101F 0px, #08101F 2px, #162B47 3px, #0B172A 4px)'
+                  : 'conic-gradient(from 40deg, transparent 0%, rgba(223,192,142,0.2) 12%, transparent 28%, rgba(255,255,255,0.09) 54%, transparent 72%), repeating-radial-gradient(circle at center, #1A0D13 0px, #1A0D13 2px, #3B1B2A 3px, #24131B 4px)',
+              }}
+            />
+            {/* Inner Theme Record Label */}
+            <span
+              className="relative z-10 flex h-5 w-5 items-center justify-center rounded-full border border-[#DFC08E]/80 shadow-inner lg:h-6 lg:w-6"
+              style={{ backgroundColor: palette.plum }}
+            >
+              <span className="h-1.5 w-1.5 rounded-full bg-[#FAF7F2]/90" />
             </span>
-            <span className="hidden text-left sm:block">
-              <span className="block text-[8px] font-bold uppercase tracking-[.22em] text-[#DFC08E]">
-                {playing ? 'SEDANG DIPUTAR' : invitation?.audioUrl ? 'PUTAR MUSIK' : 'VINYL MUSIK'}
-              </span>
-              <span className="block max-w-[120px] truncate text-[10px] font-medium text-[#FAF7F2]/85">
-                {d.songTitle}
-              </span>
-            </span>
+            {/* Gold Tonearm Needle */}
+            <span
+              aria-hidden="true"
+              className={`pointer-events-none absolute -right-0.5 -top-0.5 z-20 h-4 w-0.5 origin-top rounded-full bg-[#DFC08E] shadow transition-transform duration-500 lg:h-5 ${
+                !invitation?.audioUrl || playing ? 'rotate-[26deg]' : 'rotate-[8deg]'
+              }`}
+            />
           </button>
         </div>
       )}
