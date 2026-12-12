@@ -658,7 +658,7 @@ export const SakinahMonogramTemplate: React.FC<Props> = ({
           className="fixed inset-x-0 bottom-0 z-30 flex justify-center px-3 pb-[max(.65rem,env(safe-area-inset-bottom))] pointer-events-none lg:hidden"
         >
           <div
-            className="pointer-events-auto flex max-w-[95vw] items-center gap-1 overflow-x-auto rounded-full border border-[#C59B5F]/50 px-2 py-1.5 shadow-[0_14px_38px_rgba(0,0,0,.45)] backdrop-blur-xl"
+            className="pointer-events-auto flex max-w-[95vw] items-center gap-1.5 overflow-x-auto rounded-full border border-[#C59B5F]/50 px-2.5 py-1.5 shadow-[0_14px_38px_rgba(0,0,0,.45)] backdrop-blur-xl"
             style={{ backgroundColor: isNavy ? 'rgba(11, 23, 42, 0.93)' : 'rgba(36, 19, 27, 0.93)' }}
           >
             {chapters.map(({ target, label, Icon }, index) => {
@@ -672,14 +672,19 @@ export const SakinahMonogramTemplate: React.FC<Props> = ({
                   aria-current={isActive ? 'location' : undefined}
                   title={label}
                   style={isActive ? { backgroundColor: palette.plum, color: '#DFC08E' } : undefined}
-                  className={`flex shrink-0 items-center justify-center gap-1.5 rounded-full transition-all duration-300 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#DFC08E] ${
+                  className={`relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#DFC08E] ${
                     isActive
-                      ? 'border border-[#DFC08E]/45 px-3.5 py-2 text-[9px] font-bold uppercase tracking-[.14em] shadow-inner'
-                      : 'h-9 w-9 text-[#FAF7F2]/70 hover:text-[#DFC08E]'
+                      ? 'border-[#DFC08E]/65 shadow-[0_0_12px_rgba(223,192,142,0.18)]'
+                      : 'border-transparent text-[#FAF7F2]/70 hover:text-[#DFC08E]'
                   }`}
                 >
-                  <Icon size={15} strokeWidth={1.8} aria-hidden="true" />
-                  {isActive && <span>{label}</span>}
+                  <Icon size={16} strokeWidth={1.8} aria-hidden="true" />
+                  {isActive && (
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-1 left-1/2 h-1 w-1 -translate-x-1/2 rounded-full bg-[#DFC08E]"
+                    />
+                  )}
                 </button>
               );
             })}
