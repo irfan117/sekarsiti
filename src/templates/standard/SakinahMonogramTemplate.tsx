@@ -15,6 +15,7 @@ import {
   Pause,
   Play,
   Send,
+  Sparkles,
 } from 'lucide-react';
 import { AdminStore } from '../../admin/adminStore';
 import { ClientInvitationData } from '../../types/clientInvitation';
@@ -51,10 +52,11 @@ const demo = {
   songTitle: 'Lagu Pernikahan',
 };
 
-const chapters = [
+const baseChapters = [
   { target: '#sakinah-home', label: 'Pembuka', Icon: Home },
   { target: '#sakinah-ayat', label: 'Doa', Icon: BookOpen },
   { target: '#sakinah-couple', label: 'Mempelai', Icon: Heart },
+  { target: '#sakinah-story', label: 'Kisah', Icon: Sparkles },
   { target: '#sakinah-event', label: 'Acara', Icon: CalendarDays },
   { target: '#sakinah-gift', label: 'Hadiah', Icon: Gift },
   { target: '#sakinah-rsvp', label: 'RSVP', Icon: MessageCircle },
@@ -75,6 +77,30 @@ export const SakinahMonogramTemplate: React.FC<Props> = ({
   const isDemo = !invitation;
   const isPublished = invitation?.status === 'published' && Boolean(invitation.id);
   const isTypographyOnly = invitation?.designMode === 'typography_pure';
+  const isNavy =
+    (invitation?.mediaSlots as Record<string, unknown> | undefined)?.__themePreset === 'navy' ||
+    invitation?.slug === 'resma-angga';
+  const storyChapters = useMemo(() => {
+    const raw = (invitation?.mediaSlots as Record<string, unknown> | undefined)?.storyChapters as
+      | Array<{ chapter?: string; title: string; date: string; story?: string }>
+      | undefined;
+    return Array.isArray(raw) ? raw.filter((item) => item && (item.title || item.date)) : [];
+  }, [invitation?.mediaSlots]);
+  const chapters = useMemo(
+    () =>
+      baseChapters.filter(
+        (ch) => ch.target !== '#sakinah-story' || storyChapters.length > 0
+      ),
+    [storyChapters.length]
+  );
+  const guestDisplayName = useMemo(() => {
+    if (typeof window !== 'undefined') {
+      const p = new URLSearchParams(window.location.search);
+      const q = p.get('to') || p.get('u');
+      if (q && q.trim()) return q.replace(/[<>]/g, '').trim().slice(0, 64);
+    }
+    return invitation?.guestLinks?.[0]?.guestName || 'Tamu Undangan';
+  }, [invitation?.guestLinks]);
   const [opened, setOpened] = useState(false);
   const [opening, setOpening] = useState(false);
   const [activeChapter, setActiveChapter] = useState(0);
@@ -170,7 +196,7 @@ export const SakinahMonogramTemplate: React.FC<Props> = ({
       revealObserver.disconnect();
       chapterObserver.disconnect();
     };
-  }, []);
+  }, [chapters]);
 
   useEffect(() => {
     if (!invitation?.audioUrl || !audioRef.current) return;
@@ -244,14 +270,60 @@ export const SakinahMonogramTemplate: React.FC<Props> = ({
   const scrollTo = (selector: string) => document.querySelector(selector)?.scrollIntoView({ behavior: 'smooth' });
   const formatRSVP = (value: string) => value === 'ragu' ? 'Ragu' : value === 'tidak_hadir' ? 'Tidak hadir' : 'Hadir';
 
+  const palette = isNavy
+    ? {
+        plum: '#162B47',
+        wine: '#0B172A',
+        rosewood: '#23416B',
+        rosewoodInk: '#26426B',
+        muted: '#536781',
+        roseGlow: 'rgba(35,65,107,.42)',
+        doorGlow: 'rgba(35,65,107,.32)',
+      }
+    : {
+        plum: '#51243A',
+        wine: '#24131B',
+        rosewood: '#693C50',
+        rosewoodInk: '#563744',
+        muted: '#806D72',
+        roseGlow: 'rgba(105,60,80,.42)',
+        doorGlow: 'rgba(105,60,80,.30)',
+      };
+
   return (
-    <div className="sakinah-app min-h-screen bg-[#FAF7F2] text-[#51243A]">
+    <div
+      className={`sakinah-app min-h-screen bg-[#FAF7F2] text-[var(--plum)] ${isNavy ? 'sakinah-navy' : ''}`}
+      style={
+        {
+          '--plum': palette.plum,
+          '--wine': palette.wine,
+          '--rosewood': palette.rosewood,
+          '--rosewood-ink': palette.rosewoodInk,
+          '--muted': palette.muted,
+        } as React.CSSProperties
+      }
+    >
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-        .sakinah-app { --plum:#51243A; --wine:#24131B; --rosewood:#693C50; --rosewood-ink:#563744; --muted:#806D72; --ivory:#FAF7F2; --paper:#F2ECE2; --gold:#C59B5F; --gold-hi:#DFC08E; font-family:'Plus Jakarta Sans',sans-serif; }
+        .sakinah-app { --ivory:#FAF7F2; --paper:#F2ECE2; --gold:#C59B5F; --gold-hi:#DFC08E; font-family:'Plus Jakarta Sans',sans-serif; }
         .sakinah-display { font-family:'Cormorant Garamond',Georgia,serif; }
-        .sakinah-grain { background-image:radial-gradient(rgba(197,155,95,.1) .7px,transparent .7px),radial-gradient(rgba(81,36,58,.025) .7px,transparent .7px); background-size:22px 22px,13px 13px; }
-        .sakinah-sanctuary { background-color:var(--wine); background-image:radial-gradient(ellipse at 50% 0%,rgba(197,155,95,.17),transparent 46%),radial-gradient(ellipse at 100% 100%,rgba(105,60,80,.24),transparent 45%); }
+        .sakinah-grain { background-image:radial-gradient(rgba(197,155,95,.1) .7px,transparent .7px),radial-gradient(rgba(22,43,71,.025) .7px,transparent .7px); background-size:22px 22px,13px 13px; }
+        .sakinah-sanctuary { background-color:var(--wine); background-image:radial-gradient(ellipse at 50% 0%,rgba(197,155,95,.17),transparent 46%),radial-gradient(ellipse at 100% 100%,${palette.roseGlow},transparent 45%); }
+        .sakinah-navy .text-\[\#51243A\] { color: var(--plum) !important; }
+        .sakinah-navy .bg-\[\#51243A\], .sakinah-navy .bg-\[\#51243A\]\/95 { background-color: var(--plum) !important; }
+        .sakinah-navy .hover\:bg-\[\#51243A\]:hover { background-color: var(--plum) !important; }
+        .sakinah-navy .border-\[\#51243A\] { border-color: var(--plum) !important; }
+        .sakinah-navy .border-\[\#51243A\]\/25 { border-color: rgba(22, 43, 71, 0.25) !important; }
+        .sakinah-navy .bg-\[\#24131B\], .sakinah-navy .bg-\[\#24131B\]\/95 { background-color: var(--wine) !important; }
+        .sakinah-navy .text-\[\#24131B\] { color: var(--wine) !important; }
+        .sakinah-navy .text-\[\#563744\] { color: var(--rosewood-ink) !important; }
+        .sakinah-navy .text-\[\#693C50\] { color: var(--rosewood) !important; }
+        .sakinah-navy .hover\:bg-\[\#693C50\]:hover { background-color: var(--rosewood) !important; }
+        .sakinah-navy .bg-\[\#693C50\]\/65 { background-color: rgba(35, 65, 107, 0.65) !important; }
+        .sakinah-navy .text-\[\#806D72\] { color: var(--muted) !important; }
+        .sakinah-navy .from-\[\#24131B\]\/65 { --tw-gradient-from: rgba(11, 23, 42, 0.65) var(--tw-gradient-from-position) !important; }
+        .sakinah-navy .to-\[\#24131B\] { --tw-gradient-to: var(--wine) var(--tw-gradient-to-position) !important; }
+        .sakinah-navy .from-\[\#24131B\]\/10 { --tw-gradient-from: rgba(11, 23, 42, 0.1) var(--tw-gradient-from-position) !important; }
         .sakinah-rule { height:1px; background:linear-gradient(90deg,transparent,rgba(197,155,95,.72),transparent); }
         .sakinah-cover-door { transition:transform 1.3s cubic-bezier(.77,0,.175,1); }
         .sakinah-cover-open .sakinah-cover-left { transform:translateX(-102%); }
@@ -289,7 +361,12 @@ export const SakinahMonogramTemplate: React.FC<Props> = ({
             <div className="absolute inset-0 bg-gradient-to-b from-[#24131B]/10 via-transparent to-[#24131B] lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-[#24131B]/20" />
             <div className="absolute inset-x-5 top-20 border-t border-[#DFC08E]/40 lg:hidden" />
           </div>
-          <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[46%] bg-[radial-gradient(ellipse_at_10%_80%,rgba(105,60,80,.42),transparent_48%),linear-gradient(135deg,#24131B,#51243A)] lg:block" />
+          <div
+            className="pointer-events-none absolute inset-y-0 left-0 hidden w-[46%] lg:block"
+            style={{
+              backgroundImage: `radial-gradient(ellipse at 10% 80%, ${palette.roseGlow}, transparent 48%), linear-gradient(135deg, ${palette.wine}, ${palette.plum})`,
+            }}
+          />
           <div data-sakinah-reveal className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1500px] flex-col justify-end px-6 pb-24 pt-[46svh] sakinah-reveal sm:px-12 sm:pb-28 lg:justify-center lg:px-[8vw] lg:pb-16 lg:pt-16">
             <div className="max-w-[690px]">
               <p className="mb-5 flex items-center gap-3 text-[9px] font-bold tracking-[.34em] text-[#DFC08E] sm:text-[10px]"><span className="h-px w-9 bg-[#C59B5F]" />UNDANGAN PERNIKAHAN</p>
@@ -327,7 +404,7 @@ export const SakinahMonogramTemplate: React.FC<Props> = ({
             <div className="relative grid items-start gap-14 md:grid-cols-12 md:gap-8">
               <article data-sakinah-reveal className="sakinah-reveal relative md:col-span-6 md:col-start-1 md:pr-10">
                 <div className="relative aspect-[.88] max-h-[620px] overflow-hidden bg-[#F2ECE2]">
-                  {brideImage ? <img src={brideImage} alt={d.brideName} className="h-full w-full object-cover"/> : <div className="flex h-full items-center justify-center bg-[linear-gradient(155deg,#D7C5BC,#A67D87_56%,#693C50)]"><span className="sakinah-display text-[12rem] italic text-[#FAF7F2]/85">{d.brideName.charAt(0)}</span></div>}
+                  {brideImage ? <img src={brideImage} alt={d.brideName} className="h-full w-full object-cover object-top"/> : <div className="flex h-full items-center justify-center bg-[linear-gradient(155deg,#D7C5BC,#A67D87_56%,#693C50)]"><span className="sakinah-display text-[12rem] italic text-[#FAF7F2]/85">{d.brideName.charAt(0)}</span></div>}
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#24131B]/65 to-transparent px-5 pb-5 pt-20"><p className="text-[8px] font-bold tracking-[.25em] text-[#DFC08E]">01 <span className="mx-2">/</span> MEMPELAI WANITA</p></div>
                 </div>
                 <div className="relative z-10 -mt-3 ml-4 border-l border-[#C59B5F] bg-[#FAF7F2] py-4 pl-5 sm:ml-10 sm:pl-7">
@@ -337,7 +414,7 @@ export const SakinahMonogramTemplate: React.FC<Props> = ({
               <div aria-hidden="true" className="absolute left-1/2 top-[39%] z-20 hidden h-24 w-24 -translate-x-1/2 items-center justify-center rounded-full border border-[#C59B5F] bg-[#24131B] shadow-[0_10px_38px_rgba(36,19,27,.2)] md:flex"><span className="absolute inset-2 rounded-full border border-[#DFC08E]/40"/><span className="sakinah-display text-xl italic text-[#DFC08E]">{d.brideName.charAt(0)}&amp;{d.groomName.charAt(0)}</span></div>
               <article data-sakinah-reveal className="sakinah-reveal sakinah-reveal-delay-1 relative md:col-span-5 md:col-start-8 md:mt-36">
                 <div className="relative aspect-[.78] max-h-[560px] overflow-hidden bg-[#F2ECE2]">
-                  {groomImage ? <img src={groomImage} alt={d.groomName} className="h-full w-full object-cover"/> : <div className="flex h-full items-center justify-center bg-[linear-gradient(25deg,#693C50,#9E727D_48%,#D9C3B6)]"><span className="sakinah-display text-[11rem] italic text-[#FAF7F2]/85">{d.groomName.charAt(0)}</span></div>}
+                  {groomImage ? <img src={groomImage} alt={d.groomName} className="h-full w-full object-cover object-top"/> : <div className="flex h-full items-center justify-center bg-[linear-gradient(25deg,#693C50,#9E727D_48%,#D9C3B6)]"><span className="sakinah-display text-[11rem] italic text-[#FAF7F2]/85">{d.groomName.charAt(0)}</span></div>}
                   <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#24131B]/65 to-transparent px-5 pb-5 pt-20"><p className="text-[8px] font-bold tracking-[.25em] text-[#DFC08E]">02 <span className="mx-2">/</span> MEMPELAI PRIA</p></div>
                 </div>
                 <div className="relative z-10 -mt-3 mr-4 border-r border-[#C59B5F] bg-[#FAF7F2] py-4 pr-5 text-right sm:mr-10 sm:pr-7">
@@ -348,6 +425,49 @@ export const SakinahMonogramTemplate: React.FC<Props> = ({
             <div className="mt-12 flex items-center justify-center gap-3 text-[9px] font-semibold tracking-[.2em] text-[#8F6D39]"><span className="h-px w-10 bg-[#C59B5F]/60"/>{d.brideName.toLocaleUpperCase('id-ID')} &amp; {d.groomName.toLocaleUpperCase('id-ID')}<span className="h-px w-10 bg-[#C59B5F]/60"/></div>
           </div>
         </section>
+
+        {storyChapters.length > 0 && (
+          <section id="sakinah-story" className="sakinah-sanctuary relative overflow-hidden px-5 py-24 text-[#FAF7F2] sm:px-12 lg:px-20 lg:py-32">
+            <div className="mx-auto max-w-5xl">
+              <header data-sakinah-reveal className="sakinah-reveal mb-14 flex flex-col gap-3 border-b border-[#DFC08E]/30 pb-7 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <p className="text-[9px] font-bold tracking-[.32em] text-[#DFC08E]">PERJALANAN CINTA</p>
+                  <h2 className="sakinah-display mt-2 text-5xl leading-none text-[#FAF7F2] sm:text-6xl">Kisah Kami</h2>
+                </div>
+                <p className="text-[10px] font-semibold tracking-[.14em] text-[#FAF7F2]/70">
+                  {d.brideName} <span className="text-[#DFC08E]">&amp;</span> {d.groomName}
+                </p>
+              </header>
+
+              <div className="grid gap-6 md:grid-cols-3 md:gap-8">
+                {storyChapters.map((item, idx) => (
+                  <article
+                    key={`${item.date}-${idx}`}
+                    data-sakinah-reveal
+                    className={`sakinah-reveal ${idx === 1 ? 'sakinah-reveal-delay-1' : idx === 2 ? 'sakinah-reveal-delay-2' : ''} relative border border-[#C59B5F]/40 bg-white/[0.04] p-6 sm:p-7 backdrop-blur-xs`}
+                  >
+                    <div className="flex items-center justify-between border-b border-[#DFC08E]/25 pb-3">
+                      <span className="text-[9px] font-bold tracking-[.24em] text-[#DFC08E]">
+                        {item.chapter || `BABAK 0${idx + 1}`}
+                      </span>
+                      <span className="text-[10px] font-medium tracking-wider text-[#FAF7F2]/70">
+                        {item.date}
+                      </span>
+                    </div>
+                    <h3 className="sakinah-display mt-4 text-3xl leading-tight text-[#FAF7F2]">
+                      {item.title}
+                    </h3>
+                    {item.story && (
+                      <p className="mt-3 text-xs leading-6 text-[#FAF7F2]/75">
+                        {item.story}
+                      </p>
+                    )}
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         <section id="sakinah-event" className="relative overflow-hidden bg-[#F2ECE2] px-5 py-24 sm:px-12 lg:px-20 lg:py-32">
           <div className="mx-auto max-w-5xl">
@@ -423,8 +543,18 @@ export const SakinahMonogramTemplate: React.FC<Props> = ({
       </nav>
 
       {!opened && <div className={`fixed inset-0 z-40 overflow-hidden bg-[#24131B] ${opening ? 'sakinah-cover-open' : ''}`} role="dialog" aria-modal="true" aria-label="Sampul undangan">
-        <div className="sakinah-cover-door sakinah-cover-left absolute inset-y-0 left-0 w-1/2 border-r border-[#C59B5F]/40 bg-[radial-gradient(ellipse_at_75%_42%,rgba(197,155,95,.14),transparent_50%),radial-gradient(ellipse_at_bottom,rgba(105,60,80,.30),transparent_55%),linear-gradient(135deg,#51243A,#24131B)]"><div className="absolute inset-3 border-y border-l border-[#C59B5F]/25 sm:inset-6" /></div>
-        <div className="sakinah-cover-door sakinah-cover-right absolute inset-y-0 right-0 w-1/2 border-l border-[#C59B5F]/40 bg-[radial-gradient(ellipse_at_25%_42%,rgba(197,155,95,.14),transparent_50%),radial-gradient(ellipse_at_bottom,rgba(105,60,80,.30),transparent_55%),linear-gradient(225deg,#51243A,#24131B)]"><div className="absolute inset-3 border-y border-r border-[#C59B5F]/25 sm:inset-6" /></div>
+        <div
+          className="sakinah-cover-door sakinah-cover-left absolute inset-y-0 left-0 w-1/2 border-r border-[#C59B5F]/40"
+          style={{
+            backgroundImage: `radial-gradient(ellipse at 75% 42%, rgba(197,155,95,.14), transparent 50%), radial-gradient(ellipse at bottom, ${palette.doorGlow}, transparent 55%), linear-gradient(135deg, ${palette.plum}, ${palette.wine})`,
+          }}
+        ><div className="absolute inset-3 border-y border-l border-[#C59B5F]/25 sm:inset-6" /></div>
+        <div
+          className="sakinah-cover-door sakinah-cover-right absolute inset-y-0 right-0 w-1/2 border-l border-[#C59B5F]/40"
+          style={{
+            backgroundImage: `radial-gradient(ellipse at 25% 42%, rgba(197,155,95,.14), transparent 50%), radial-gradient(ellipse at bottom, ${palette.doorGlow}, transparent 55%), linear-gradient(225deg, ${palette.plum}, ${palette.wine})`,
+          }}
+        ><div className="absolute inset-3 border-y border-r border-[#C59B5F]/25 sm:inset-6" /></div>
         <div className="sakinah-cover-content absolute inset-0 z-10 flex flex-col items-center justify-between px-6 py-10 text-center text-[#FAF7F2] sm:py-12">
           <div><p className="text-[9px] font-semibold tracking-[.35em] text-[#DFC08E] sm:text-[10px]">UNDANGAN PERNIKAHAN</p><div className="mx-auto mt-3 flex items-center justify-center gap-3"><span className="h-px w-7 bg-[#C59B5F]/55"/><p className="text-[9px] tracking-[.18em] text-[#FAF7F2]/75">{formatDate(d.eventDateFormatted).toLocaleUpperCase('id-ID')}</p><span className="h-px w-7 bg-[#C59B5F]/55"/></div></div>
           <div className="flex flex-col items-center">
@@ -436,7 +566,7 @@ export const SakinahMonogramTemplate: React.FC<Props> = ({
             </button>
             <p className="mt-5 text-[8px] font-semibold tracking-[.22em] text-[#DFC08E]">KETUK SEGEL UNTUK MEMBUKA</p>
           </div>
-          <div className="w-full max-w-xs border border-[#C59B5F]/35 bg-[#693C50]/65 px-5 py-3"><p className="text-[8px] tracking-[.2em] text-[#DFC08E]/85">KEPADA YTH.</p><p className="sakinah-display mt-1 truncate text-xl text-[#FAF7F2]">{invitation?.guestLinks?.[0]?.guestName || 'Tamu Undangan'}</p></div>
+          <div className="w-full max-w-xs border border-[#C59B5F]/35 bg-[#693C50]/65 px-5 py-3"><p className="text-[8px] tracking-[.2em] text-[#DFC08E]/85">KEPADA YTH.</p><p className="sakinah-display mt-1 truncate text-xl text-[#FAF7F2]">{guestDisplayName}</p></div>
         </div>
       </div>}
 
