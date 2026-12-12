@@ -63,6 +63,12 @@ var OFFICIAL_PACKAGES = {
     tier: "standar",
     officialPrice: 69e3
   },
+  "standar-modern-ivova": {
+    id: "standar-modern-ivova",
+    title: "Seri Standar - Modern Ivova",
+    tier: "standar",
+    officialPrice: 69e3
+  },
   "standar-kraton-heritage": {
     id: "standar-kraton-heritage",
     title: "Seri Standar - Kraton Heritage",

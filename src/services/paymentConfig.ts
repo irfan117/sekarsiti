@@ -66,6 +66,12 @@ export const OFFICIAL_PACKAGES: Record<string, PackagePricingItem> = {
     tier: 'standar',
     officialPrice: 69000,
   },
+  'standar-modern-ivova': {
+    id: 'standar-modern-ivova',
+    title: 'Seri Standar - Modern Ivova',
+    tier: 'standar',
+    officialPrice: 69000,
+  },
   'standar-kraton-heritage': {
     id: 'standar-kraton-heritage',
     title: 'Seri Standar - Kraton Heritage',

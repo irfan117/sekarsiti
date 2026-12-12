@@ -59,6 +59,7 @@ import { SerenadeCameliaTemplate } from '../templates/standard/SerenadeCameliaTe
 import { GrandPelaminanTemplate } from '../templates/standard/GrandPelaminanTemplate';
 import { TimelessBotanicalTemplate } from '../templates/standard/TimelessBotanicalTemplate';
 import { VoilierDeSoieTemplate } from '../templates/standard/VoilierDeSoieTemplate';
+import { ModernIvovaTemplate } from '../templates/standard/ModernIvovaTemplate';
 
 interface OrderDataFormPageProps {
   initialTemplate?: InvitationItem | null;
@@ -80,6 +81,7 @@ const STANDARD_COMPONENTS_MAP: Record<string, React.FC<any>> = {
   'standar-grand-pelaminan': GrandPelaminanTemplate,
   'standar-timeless-botanical': TimelessBotanicalTemplate,
   'standar-voilier-de-soie': VoilierDeSoieTemplate,
+  'standar-modern-ivova': ModernIvovaTemplate,
 };
 
 function formatEventDate(dateValue: string): string {

@@ -396,5 +396,44 @@ export const STANDARD_TEMPLATES: InvitationItem[] = [
       accountHolder: 'Nadia Putri',
       loveQuote: '“Setiap lipatan menyimpan cerita, setiap langkah mendekatkan dua hati.”'
     }
+  },
+  {
+    id: 'standar-modern-ivova',
+    title: 'Modern Ivova',
+    category: 'web',
+    categoryLabel: 'Edisi Sahaja',
+    style: 'minimalist',
+    styleLabel: 'Modern Editorial · Terracotta & Cream',
+    price: 69000,
+    originalPrice: 129000,
+    isBestSeller: false,
+    isNew: true,
+    hasDedicatedDemo: true,
+    dedicatedDemoLabel: 'Lihat Contoh Undangan (Modern Ivova)',
+    completionTime: 'Siap Disebar Hari Ini',
+    image: '/images/editorial_couple_portrait_1790838636662.jpg',
+    description: 'Undangan editorial yang hangat dengan bidang warna krem, tipografi ekspresif, foto berbingkai lengkung, dan aksen terracotta serta burgundy.',
+    features: [
+      'Sampul editorial dengan komposisi foto asimetris',
+      'Palet kertas krem, terracotta, burgundy, dan aksen perunggu',
+      'Profil mempelai dan rangkaian acara dengan tautan peta',
+      'Countdown, galeri foto, RSVP, dan buku ucapan',
+      'Amplop digital, QRIS, serta responsif untuk ponsel'
+    ],
+    demoData: {
+      groomName: 'Andi Pratama',
+      brideName: 'Sinta Maharani',
+      eventDate: 'Minggu, 18 April 2027',
+      countdownDate: '2027-04-18T08:00:00',
+      location: 'Gedung Serba Guna Melati',
+      city: 'Bandung',
+      songTitle: 'Warm Piano — Wedding Edit',
+      audioUrl: '',
+      themeColor: '#B4553A',
+      bankName: 'Mandiri',
+      accountNumber: '1300 0123 4567 8',
+      accountHolder: 'Andi Pratama',
+      loveQuote: '“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan hidup dari jenismu sendiri, supaya kamu mendapatkan ketenangan hati dan kasih sayang di antara kamu.”'
+    }
   }
 ];

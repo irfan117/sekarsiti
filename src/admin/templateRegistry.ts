@@ -50,9 +50,10 @@ const standardTemplateRegistry = Object.fromEntries(
       hasStoryChapters: false,
       hasWaxSeal: false,
       mediaSlots: [
-        ...(id === 'standar-grand-pelaminan' || id === 'standar-serenade-camelia' || id === 'standar-timeless-botanical' || id === 'standar-voilier-de-soie' ? [
+        ...(id === 'standar-grand-pelaminan' || id === 'standar-serenade-camelia' || id === 'standar-timeless-botanical' || id === 'standar-voilier-de-soie' || id === 'standar-modern-ivova' ? [
         imageSlot('heroImage', 'Foto sampul dan pembuka', 'Foto utama untuk sampul atau bagian pembuka template.', '16:9 atau 4:5'),
-        imageSlot('bridePortrait', 'Potret utama pasangan', 'Foto potret pasangan yang ditampilkan pada bagian profil kedua mempelai.', '3:4'),
+        imageSlot('bridePortrait', id === 'standar-modern-ivova' ? 'Potret mempelai wanita' : 'Potret utama pasangan', id === 'standar-modern-ivova' ? 'Foto potret untuk profil mempelai wanita.' : 'Foto potret pasangan yang ditampilkan pada bagian profil kedua mempelai.', '3:4'),
+        ...(id === 'standar-modern-ivova' ? [imageSlot('groomPortrait', 'Potret mempelai pria', 'Foto potret untuk profil mempelai pria.', '3:4')] : []),
         imageSlot('galleryImages', 'Galeri momen', 'Koleksi foto untuk bagian galeri template.', 'Bebas', true),
         ] : []),
       ],

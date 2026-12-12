@@ -2,12 +2,16 @@ import React, { FormEvent, useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowDown,
   ArrowLeft,
+  BookOpen,
   CalendarDays,
   Check,
   ChevronRight,
   Copy,
   Gift,
+  Heart,
+  Home,
   MapPin,
+  MessageCircle,
   Pause,
   Play,
   Send,
@@ -48,12 +52,12 @@ const demo = {
 };
 
 const chapters = [
-  ['#sakinah-home', 'Pembuka'],
-  ['#sakinah-ayat', 'Doa'],
-  ['#sakinah-couple', 'Mempelai'],
-  ['#sakinah-event', 'Acara'],
-  ['#sakinah-gift', 'Hadiah'],
-  ['#sakinah-rsvp', 'RSVP'],
+  { target: '#sakinah-home', label: 'Pembuka', Icon: Home },
+  { target: '#sakinah-ayat', label: 'Doa', Icon: BookOpen },
+  { target: '#sakinah-couple', label: 'Mempelai', Icon: Heart },
+  { target: '#sakinah-event', label: 'Acara', Icon: CalendarDays },
+  { target: '#sakinah-gift', label: 'Hadiah', Icon: Gift },
+  { target: '#sakinah-rsvp', label: 'RSVP', Icon: MessageCircle },
 ] as const;
 
 const formatDate = (value: string) => value || demo.eventDateFormatted;
@@ -73,6 +77,7 @@ export const SakinahMonogramTemplate: React.FC<Props> = ({
   const isTypographyOnly = invitation?.designMode === 'typography_pure';
   const [opened, setOpened] = useState(false);
   const [opening, setOpening] = useState(false);
+  const [activeChapter, setActiveChapter] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [copied, setCopied] = useState('');
   const [notice, setNotice] = useState('');
@@ -131,6 +136,41 @@ export const SakinahMonogramTemplate: React.FC<Props> = ({
   useEffect(() => {
     setEntries(invitation?.guestbookEntries || []);
   }, [invitation?.guestbookEntries]);
+
+  useEffect(() => {
+    const revealNodes = Array.from(document.querySelectorAll<HTMLElement>('[data-sakinah-reveal]'));
+    const sections = chapters
+      .map(({ target }, index) => ({ node: document.querySelector<HTMLElement>(target), index }))
+      .filter((item): item is { node: HTMLElement; index: number } => Boolean(item.node));
+
+    if (!('IntersectionObserver' in window)) {
+      revealNodes.forEach((node) => node.classList.add('is-visible'));
+      return undefined;
+    }
+
+    const revealObserver = new IntersectionObserver((observations, observer) => {
+      observations.forEach((observation) => {
+        if (!observation.isIntersecting) return;
+        observation.target.classList.add('is-visible');
+        observer.unobserve(observation.target);
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    revealNodes.forEach((node) => revealObserver.observe(node));
+
+    const chapterObserver = new IntersectionObserver((observations) => {
+      observations.forEach((observation) => {
+        if (!observation.isIntersecting) return;
+        const section = sections.find((item) => item.node === observation.target);
+        if (section) setActiveChapter(section.index);
+      });
+    }, { threshold: 0, rootMargin: '-32% 0px -52% 0px' });
+    sections.forEach(({ node }) => chapterObserver.observe(node));
+
+    return () => {
+      revealObserver.disconnect();
+      chapterObserver.disconnect();
+    };
+  }, []);
 
   useEffect(() => {
     if (!invitation?.audioUrl || !audioRef.current) return;
@@ -205,172 +245,202 @@ export const SakinahMonogramTemplate: React.FC<Props> = ({
   const formatRSVP = (value: string) => value === 'ragu' ? 'Ragu' : value === 'tidak_hadir' ? 'Tidak hadir' : 'Hadir';
 
   return (
-    <div className="sakinah-app min-h-screen bg-[#FAF7F2] text-[#0B2B24]">
+    <div className="sakinah-app min-h-screen bg-[#FAF7F2] text-[#51243A]">
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
-        .sakinah-app { --forest:#0B2B24; --deep:#061A16; --leaf:#174438; --ink:#244238; --muted:#63756C; --ivory:#FAF7F2; --paper:#F2ECE2; --gold:#C59B5F; --gold-hi:#DFC08E; font-family:'Plus Jakarta Sans',sans-serif; }
+        .sakinah-app { --plum:#51243A; --wine:#24131B; --rosewood:#693C50; --rosewood-ink:#563744; --muted:#806D72; --ivory:#FAF7F2; --paper:#F2ECE2; --gold:#C59B5F; --gold-hi:#DFC08E; font-family:'Plus Jakarta Sans',sans-serif; }
         .sakinah-display { font-family:'Cormorant Garamond',Georgia,serif; }
-        .sakinah-grain { background-image:radial-gradient(rgba(197,155,95,.1) .7px,transparent .7px),radial-gradient(rgba(11,43,36,.025) .7px,transparent .7px); background-size:22px 22px,13px 13px; }
-        .sakinah-sanctuary { background-color:var(--deep); background-image:radial-gradient(ellipse at 50% 0%,rgba(197,155,95,.17),transparent 46%),radial-gradient(ellipse at 100% 100%,rgba(42,105,82,.23),transparent 45%); }
+        .sakinah-grain { background-image:radial-gradient(rgba(197,155,95,.1) .7px,transparent .7px),radial-gradient(rgba(81,36,58,.025) .7px,transparent .7px); background-size:22px 22px,13px 13px; }
+        .sakinah-sanctuary { background-color:var(--wine); background-image:radial-gradient(ellipse at 50% 0%,rgba(197,155,95,.17),transparent 46%),radial-gradient(ellipse at 100% 100%,rgba(105,60,80,.24),transparent 45%); }
         .sakinah-rule { height:1px; background:linear-gradient(90deg,transparent,rgba(197,155,95,.72),transparent); }
         .sakinah-cover-door { transition:transform 1.3s cubic-bezier(.77,0,.175,1); }
         .sakinah-cover-open .sakinah-cover-left { transform:translateX(-102%); }
         .sakinah-cover-open .sakinah-cover-right { transform:translateX(102%); }
         .sakinah-cover-open .sakinah-cover-content { opacity:0; transform:scale(.96); transition:opacity .4s ease,transform .65s ease; }
         .sakinah-arch { border-radius:999px 999px 0 0; }
-        .sakinah-reveal { animation:sakinahRise .8s cubic-bezier(.22,1,.36,1) both; }
-        @keyframes sakinahRise { from {opacity:0;transform:translateY(18px)} to {opacity:1;transform:translateY(0)} }
-        @media(prefers-reduced-motion:reduce){.sakinah-app *, .sakinah-app *::before,.sakinah-app *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+        .sakinah-reveal { opacity:0; transform:translate3d(0,24px,0); transition:opacity .8s cubic-bezier(.22,1,.36,1),transform .8s cubic-bezier(.22,1,.36,1); will-change:opacity,transform; }
+        .sakinah-reveal.is-visible { opacity:1; transform:translate3d(0,0,0); }
+        .sakinah-reveal-delay-1 { transition-delay:120ms; }
+        .sakinah-reveal-delay-2 { transition-delay:220ms; }
+        .sakinah-reveal-delay-3 { transition-delay:320ms; }
+        .sakinah-arch img { transition:transform 1.4s cubic-bezier(.22,1,.36,1),filter 1.4s ease; filter:saturate(.92) contrast(1.025); }
+        .sakinah-arch:hover img { transform:scale(1.045); }
+        .sakinah-seal-orbit { animation:sakinahOrbit 32s linear infinite; }
+        @keyframes sakinahOrbit { to { transform:rotate(360deg); } }
+        @media(prefers-reduced-motion:reduce){.sakinah-app *, .sakinah-app *::before,.sakinah-app *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.sakinah-reveal{opacity:1;transform:none;will-change:auto}}
       `}</style>
 
       <audio ref={audioRef} loop preload="none" />
 
       <header className="fixed inset-x-0 top-0 z-30 flex items-start justify-between p-3 sm:p-5 pointer-events-none">
         <div className="pointer-events-auto flex gap-2">
-          {onBackToLanding && <button type="button" onClick={onBackToLanding} className="inline-flex items-center gap-2 border border-[#C59B5F]/50 bg-[#FAF7F2]/95 px-3 py-2 text-[11px] font-semibold tracking-wide text-[#0B2B24] shadow-sm transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B5F]"><ArrowLeft size={14} /> Kembali</button>}
+          {onBackToLanding && <button type="button" onClick={onBackToLanding} className="inline-flex items-center gap-2 border border-[#C59B5F]/50 bg-[#FAF7F2]/95 px-3 py-2 text-[11px] font-semibold tracking-wide text-[#51243A] shadow-sm transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B5F]"><ArrowLeft size={14} /> Kembali</button>}
         </div>
         <div className="pointer-events-auto flex gap-2">
-          {invitation?.audioUrl && <button type="button" onClick={toggleMusic} aria-label={playing ? 'Jeda musik' : 'Putar musik'} className="inline-flex items-center gap-2 border border-[#C59B5F]/50 bg-[#0B2B24]/95 px-3 py-2 text-[10px] font-semibold tracking-[.12em] text-[#DFC08E] shadow-sm transition hover:bg-[#174438] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B5F]">{playing ? <Pause size={14} /> : <Play size={14} />}<span className="hidden sm:inline">{playing ? 'JEDA' : 'MUSIK'}</span></button>}
-          {onOrderViaWhatsApp && !invitation && <button type="button" onClick={onOrderViaWhatsApp} className="inline-flex items-center gap-2 border border-[#C59B5F] bg-[#C59B5F] px-3 py-2 text-[10px] font-bold tracking-[.1em] text-[#061A16] shadow-md transition hover:bg-[#DFC08E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">PESAN TEMPLATE <span className="hidden sm:inline">· Rp69.000</span></button>}
+          {invitation?.audioUrl && <button type="button" onClick={toggleMusic} aria-label={playing ? 'Jeda musik' : 'Putar musik'} className="inline-flex items-center gap-2 border border-[#C59B5F]/50 bg-[#51243A]/95 px-3 py-2 text-[10px] font-semibold tracking-[.12em] text-[#DFC08E] shadow-sm transition hover:bg-[#693C50] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B5F]">{playing ? <Pause size={14} /> : <Play size={14} />}<span className="hidden sm:inline">{playing ? 'JEDA' : 'MUSIK'}</span></button>}
+          {onOrderViaWhatsApp && !invitation && <button type="button" onClick={onOrderViaWhatsApp} className="inline-flex items-center gap-2 border border-[#C59B5F] bg-[#C59B5F] px-3 py-2 text-[10px] font-bold tracking-[.1em] text-[#24131B] shadow-md transition hover:bg-[#DFC08E] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">PESAN TEMPLATE <span className="hidden sm:inline">· Rp69.000</span></button>}
         </div>
       </header>
 
       <main className="overflow-x-hidden">
-        <section id="sakinah-home" className="relative flex min-h-[100svh] items-center overflow-hidden bg-[#FAF7F2] px-5 pb-20 pt-24 sm:px-12 lg:px-20">
-          <div className="absolute inset-4 border border-[#C59B5F]/25 sm:inset-8" aria-hidden="true" />
-          <div className="sakinah-grain absolute inset-0 opacity-80" aria-hidden="true" />
-          <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1.04fr_.96fr] lg:gap-16">
-            <div className="order-2 text-center lg:order-1 lg:text-left sakinah-reveal">
-              <p className="mb-5 flex items-center justify-center gap-3 text-[9px] font-bold tracking-[.32em] text-[#8F6D39] lg:justify-start sm:text-[10px]"><span className="h-px w-9 bg-[#C59B5F]" />UNDANGAN PERNIKAHAN<span className="h-px w-9 bg-[#C59B5F] lg:hidden" /></p>
-              <h1 className="sakinah-display text-[3.5rem] font-medium leading-[.82] tracking-[-.04em] text-[#0B2B24] sm:text-[5.5rem] lg:text-[clamp(5rem,8vw,8rem)]">
-                <span className="block">{d.brideName}</span><span className="my-1 block text-[2.4rem] italic font-normal text-[#C59B5F] sm:text-[3.4rem] lg:text-[4rem]">&amp;</span><span className="block">{d.groomName}</span>
+        <section id="sakinah-home" className="relative min-h-[100svh] overflow-hidden bg-[#24131B] text-[#FAF7F2]">
+          <div className="absolute inset-x-0 top-0 h-[59svh] overflow-hidden lg:inset-y-0 lg:left-[46%] lg:h-auto">
+            {heroImage ? <img src={heroImage} alt="Rangkaian bunga dan detail undangan" className="h-full w-full object-cover object-center" /> : <div className="flex h-full items-center justify-center bg-[radial-gradient(ellipse_at_center,#693C50,#24131B)]"><span className="sakinah-display text-8xl italic text-[#DFC08E]">{d.brideName.charAt(0)}&amp;{d.groomName.charAt(0)}</span></div>}
+            <div className="absolute inset-0 bg-gradient-to-b from-[#24131B]/10 via-transparent to-[#24131B] lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-[#24131B]/20" />
+            <div className="absolute inset-x-5 top-20 border-t border-[#DFC08E]/40 lg:hidden" />
+          </div>
+          <div className="pointer-events-none absolute inset-y-0 left-0 hidden w-[46%] bg-[radial-gradient(ellipse_at_10%_80%,rgba(105,60,80,.42),transparent_48%),linear-gradient(135deg,#24131B,#51243A)] lg:block" />
+          <div data-sakinah-reveal className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1500px] flex-col justify-end px-6 pb-24 pt-[46svh] sakinah-reveal sm:px-12 sm:pb-28 lg:justify-center lg:px-[8vw] lg:pb-16 lg:pt-16">
+            <div className="max-w-[690px]">
+              <p className="mb-5 flex items-center gap-3 text-[9px] font-bold tracking-[.34em] text-[#DFC08E] sm:text-[10px]"><span className="h-px w-9 bg-[#C59B5F]" />UNDANGAN PERNIKAHAN</p>
+              <h1 className="sakinah-display text-[clamp(3.5rem,13vw,7rem)] font-medium leading-[.76] tracking-[-.045em] text-[#FAF7F2] lg:text-[clamp(5rem,8vw,8.5rem)]">
+                <span className="block">{d.brideName}</span><span className="my-1 block text-[2.1rem] italic font-normal leading-none text-[#DFC08E] sm:text-[3rem]">&amp;</span><span className="block">{d.groomName}</span>
               </h1>
-              <p className="mt-6 text-[10px] font-semibold uppercase tracking-[.2em] text-[#244238] sm:text-xs">{formatDate(d.eventDateFormatted)} <span className="mx-1 text-[#C59B5F]">·</span> {d.city}</p>
-              <div className="sakinah-rule my-6 max-w-sm lg:mx-0 mx-auto" />
-              <p className="mx-auto max-w-md text-xs leading-7 text-[#63756C] sm:text-sm lg:mx-0">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menjadi bagian dari hari penuh syukur kami.</p>
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-5 lg:justify-start">
-                <div className="flex items-center gap-2 text-[9px] font-semibold uppercase tracking-[.18em] text-[#63756C]"><CalendarDays size={15} className="text-[#8F6D39]" />{formatDate(d.eventDateFormatted)}</div>
-                <button type="button" onClick={() => scrollTo('#sakinah-event')} className="inline-flex items-center gap-2 border-b border-[#C59B5F] pb-1 text-[9px] font-bold uppercase tracking-[.2em] text-[#0B2B24] hover:text-[#8F6D39] focus-visible:outline-2 focus-visible:outline-[#C59B5F]">Lihat detail <ChevronRight size={13} /></button>
+              <p className="mt-6 text-[9px] font-semibold uppercase tracking-[.19em] text-[#FAF7F2]/75 sm:text-[10px]">{formatDate(d.eventDateFormatted)} <span className="mx-1 text-[#DFC08E]">·</span> {d.city}</p>
+              <div className="mt-6 flex max-w-lg flex-col gap-5 border-t border-[#C59B5F]/40 pt-5 sm:flex-row sm:items-end sm:justify-between">
+                <p className="max-w-xs text-[11px] leading-6 text-[#FAF7F2]/65 sm:text-xs">Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk menjadi bagian dari hari penuh syukur kami.</p>
+                <button type="button" onClick={() => scrollTo('#sakinah-event')} className="inline-flex shrink-0 items-center gap-2 text-[9px] font-bold uppercase tracking-[.19em] text-[#DFC08E] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DFC08E]">LIHAT RANGKAIAN <ChevronRight size={14} /></button>
               </div>
-              <div className="mt-8 grid max-w-sm grid-cols-4 divide-x divide-[#C59B5F]/30 border-y border-[#C59B5F]/35 py-3 mx-auto lg:mx-0">
-                {[[countdown.days,'Hari'],[countdown.hours,'Jam'],[countdown.mins,'Menit'],[countdown.secs,'Detik']].map(([value,label])=><div key={label} className="text-center"><span className="sakinah-display text-2xl font-semibold text-[#0B2B24] sm:text-3xl">{value}</span><span className="mt-1 block text-[8px] font-bold uppercase tracking-[.15em] text-[#8F6D39]">{label}</span></div>)}
-              </div>
-            </div>
-            <div className="order-1 mx-auto w-full max-w-[300px] sakinah-reveal sm:max-w-[400px] lg:order-2 lg:max-w-[440px]">
-              <div className="sakinah-arch relative aspect-[.78] overflow-hidden border border-[#C59B5F]/55 bg-[#F2ECE2] p-2 shadow-[0_28px_70px_rgba(11,43,36,.16)]">
-                {heroImage ? <img src={heroImage} alt="Rangkaian bunga dan detail undangan" className="sakinah-arch h-full w-full object-cover" /> : <div className="sakinah-arch flex h-full items-center justify-center bg-[radial-gradient(ellipse_at_center,#174438,#061A16)]"><div className="sakinah-display text-7xl italic text-[#DFC08E]">{d.brideName.charAt(0)}<span className="text-4xl">&amp;</span>{d.groomName.charAt(0)}</div></div>}
-                <div className="pointer-events-none absolute inset-4 border border-[#DFC08E]/55" />
-                <div className="absolute inset-x-0 bottom-4 flex justify-center"><span className="border border-[#C59B5F]/60 bg-[#FAF7F2]/95 px-4 py-2 text-[10px] font-semibold tracking-[.2em] text-[#0B2B24]">{d.brideName.charAt(0)} <span className="text-[#C59B5F]">·</span> {d.groomName.charAt(0)} <span className="mx-1 text-[#C59B5F]">/</span> {compactEventDate}</span></div>
+              <div className="mt-7 grid max-w-sm grid-cols-4 divide-x divide-[#DFC08E]/25">
+                {[[countdown.days,'Hari'],[countdown.hours,'Jam'],[countdown.mins,'Menit'],[countdown.secs,'Detik']].map(([value,label])=><div key={label} className="text-left first:pl-0 px-3"><span className="sakinah-display text-2xl font-semibold text-[#FAF7F2] sm:text-3xl">{value}</span><span className="mt-1 block text-[8px] font-bold uppercase tracking-[.15em] text-[#DFC08E]">{label}</span></div>)}
               </div>
             </div>
           </div>
-          <button type="button" onClick={() => scrollTo('#sakinah-ayat')} aria-label="Gulir ke bagian berikutnya" className="absolute bottom-5 left-1/2 z-10 -translate-x-1/2 text-[#8F6D39] transition hover:translate-y-1 focus-visible:outline-2 focus-visible:outline-[#C59B5F]"><ArrowDown size={18} /></button>
+          <div aria-hidden="true" className="absolute right-5 top-[calc(59svh-2.6rem)] z-10 flex h-[5.2rem] w-[5.2rem] items-center justify-center rounded-full border border-[#DFC08E]/75 bg-[#24131B] shadow-[0_10px_35px_rgba(36,19,27,.35)] lg:right-[calc(54%-2.6rem)] lg:top-1/2 lg:h-24 lg:w-24 lg:-translate-y-1/2">
+            <span className="absolute inset-1.5 rounded-full border border-[#C59B5F]/40" /><span className="sakinah-display text-lg italic text-[#DFC08E] sm:text-xl">{d.brideName.charAt(0)}&amp;{d.groomName.charAt(0)}</span>
+          </div>
+          <button type="button" onClick={() => scrollTo('#sakinah-ayat')} aria-label="Gulir ke bagian berikutnya" className="absolute bottom-5 right-6 z-10 flex items-center gap-2 text-[8px] font-semibold tracking-[.18em] text-[#DFC08E] transition hover:translate-y-1 focus-visible:outline-2 focus-visible:outline-[#C59B5F] lg:right-12"><ArrowDown size={16} /> GULIR</button>
         </section>
 
-        <section id="sakinah-ayat" className="sakinah-sanctuary relative flex min-h-[76svh] items-center px-6 py-24 text-center text-[#FAF7F2] sm:px-12">
-          <div className="absolute inset-5 border border-[#C59B5F]/25 sm:inset-8" aria-hidden="true" />
-          <div className="relative mx-auto max-w-3xl">
-            <p className="mb-7 text-[9px] font-bold tracking-[.35em] text-[#DFC08E]">DOA &amp; HARAPAN</p>
-            <span className="sakinah-display block text-5xl leading-none text-[#C59B5F]/70">“</span>
-            <blockquote className="sakinah-display text-3xl leading-[1.35] text-[#FAF7F2] sm:text-5xl">{d.quoteText}</blockquote>
-            <div className="sakinah-rule mx-auto my-8 max-w-[100px]" />
-            <p className="text-[10px] font-semibold tracking-[.25em] text-[#DFC08E]">{d.quoteSource}</p>
+        <section id="sakinah-ayat" className="sakinah-grain relative overflow-hidden bg-[#F2ECE2] px-6 py-24 text-[#51243A] sm:px-12 lg:py-32">
+          <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[.55fr_2fr_.65fr] lg:items-start lg:gap-12">
+            <div data-sakinah-reveal className="sakinah-reveal"><p className="text-[9px] font-bold tracking-[.28em] text-[#8F6D39]">01 <span className="mx-2 text-[#C59B5F]">/</span> DOA</p><div className="mt-5 hidden h-px w-20 bg-[#C59B5F] lg:block" /></div>
+            <div data-sakinah-reveal className="sakinah-reveal sakinah-reveal-delay-1"><p className="mb-8 text-[9px] font-bold tracking-[.3em] text-[#806D72]">PETIKAN KITAB SUCI</p><span className="sakinah-display -mb-5 block text-7xl leading-[.6] text-[#C59B5F]">“</span><blockquote className="sakinah-display max-w-4xl text-3xl leading-[1.25] text-[#51243A] sm:text-5xl lg:text-[4rem]">{d.quoteText}</blockquote></div>
+            <div data-sakinah-reveal className="sakinah-reveal sakinah-reveal-delay-2 flex items-center gap-4 lg:mt-20 lg:block"><div className="h-px w-12 bg-[#C59B5F] lg:mb-4 lg:h-12 lg:w-px"/><p className="text-[10px] font-semibold tracking-[.18em] text-[#8F6D39]">{d.quoteSource}</p></div>
           </div>
         </section>
 
-        <section id="sakinah-couple" className="sakinah-grain relative overflow-hidden bg-[#F2ECE2] px-5 py-24 sm:px-12 lg:px-20">
-          <div className="mx-auto max-w-6xl">
-            <header className="mb-12 text-center"><p className="text-[9px] font-bold tracking-[.32em] text-[#8F6D39]">DUA HATI, SATU TUJUAN</p><h2 className="sakinah-display mt-2 text-5xl text-[#0B2B24] sm:text-6xl">Saling Menyempurnakan</h2></header>
-            <div className="grid gap-12 md:grid-cols-2 md:gap-16">
-              {[
-                { name:d.brideName, full:d.brideFullName, parents:d.brideParents, image:brideImage, role:'Mempelai Wanita' },
-                { name:d.groomName, full:d.groomFullName, parents:d.groomParents, image:groomImage, role:'Mempelai Pria' },
-              ].map((person,index)=><article key={person.role} className={`grid items-center gap-6 sm:grid-cols-[.85fr_1.15fr] ${index===1?'sm:[&>div:first-child]:order-2':''}`}>
-                <div className="relative mx-auto aspect-[.82] w-full max-w-[260px] overflow-hidden rounded-t-full border border-[#C59B5F]/50 bg-[#0B2B24] p-1.5">
-                  {person.image ? <img src={person.image} alt={person.name} className="h-full w-full rounded-t-full object-cover" /> : <div className="flex h-full items-center justify-center rounded-t-full bg-[radial-gradient(ellipse_at_bottom,#174438,#061A16)]"><span className="sakinah-display text-8xl italic text-[#DFC08E]">{person.name.charAt(0)}</span></div>}
-                  <span className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap border border-[#C59B5F]/50 bg-[#FAF7F2] px-3 py-1 text-[8px] font-bold uppercase tracking-[.18em] text-[#0B2B24]">{person.role}</span>
-                </div>
-                <div className={`text-center ${index===1?'sm:text-right':'sm:text-left'}`}><p className="text-[9px] font-bold tracking-[.24em] text-[#8F6D39]">{person.role.toUpperCase()}</p><h3 className="sakinah-display mt-2 text-4xl leading-none text-[#0B2B24] sm:text-5xl">{person.name}</h3><p className="mt-2 text-[11px] font-semibold text-[#244238]">{person.full}</p><div className="sakinah-rule my-4 mx-auto max-w-[80px] sm:mx-0" /><p className="text-xs leading-6 text-[#63756C]">{person.parents}</p></div>
-              </article>)}
-            </div>
-          </div>
-        </section>
-
-        <section id="sakinah-event" className="relative overflow-hidden bg-[#FAF7F2] px-5 py-24 sm:px-12 lg:px-20">
+        <section id="sakinah-couple" className="relative overflow-hidden bg-[#FAF7F2] px-5 py-24 sm:px-12 lg:px-20 lg:py-32">
           <div className="sakinah-grain absolute inset-0 opacity-60" aria-hidden="true" />
-          <div className="relative mx-auto max-w-5xl">
-            <header className="mb-12 text-center"><p className="text-[9px] font-bold tracking-[.32em] text-[#8F6D39]">CATAT TANGGALNYA</p><h2 className="sakinah-display mt-2 text-5xl text-[#0B2B24] sm:text-6xl">Hari yang Kami Nantikan</h2><p className="mt-3 text-xs tracking-wide text-[#63756C]">{formatDate(d.eventDateFormatted)} <span className="text-[#C59B5F]">·</span> {d.city}</p></header>
-            <div className="grid border-y border-[#C59B5F]/35 md:grid-cols-2 md:divide-x md:divide-[#C59B5F]/30">
+          <div className="relative mx-auto max-w-6xl">
+            <header data-sakinah-reveal className="sakinah-reveal mb-12 max-w-xl"><p className="text-[9px] font-bold tracking-[.32em] text-[#8F6D39]">DUA KISAH, SATU PERJALANAN</p><h2 className="sakinah-display mt-3 text-5xl leading-[.92] text-[#51243A] sm:text-7xl">Dipertemukan untuk<br/><em className="text-[#8F6D39]">bertumbuh bersama.</em></h2></header>
+            <div className="relative grid items-start gap-14 md:grid-cols-12 md:gap-8">
+              <article data-sakinah-reveal className="sakinah-reveal relative md:col-span-6 md:col-start-1 md:pr-10">
+                <div className="relative aspect-[.88] max-h-[620px] overflow-hidden bg-[#F2ECE2]">
+                  {brideImage ? <img src={brideImage} alt={d.brideName} className="h-full w-full object-cover"/> : <div className="flex h-full items-center justify-center bg-[linear-gradient(155deg,#D7C5BC,#A67D87_56%,#693C50)]"><span className="sakinah-display text-[12rem] italic text-[#FAF7F2]/85">{d.brideName.charAt(0)}</span></div>}
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#24131B]/65 to-transparent px-5 pb-5 pt-20"><p className="text-[8px] font-bold tracking-[.25em] text-[#DFC08E]">01 <span className="mx-2">/</span> MEMPELAI WANITA</p></div>
+                </div>
+                <div className="relative z-10 -mt-3 ml-4 border-l border-[#C59B5F] bg-[#FAF7F2] py-4 pl-5 sm:ml-10 sm:pl-7">
+                  <h3 className="sakinah-display text-4xl leading-none text-[#51243A] sm:text-5xl">{d.brideName}</h3><p className="mt-2 text-[10px] font-semibold text-[#563744]">{d.brideFullName}</p><p className="mt-3 max-w-sm text-[11px] leading-5 text-[#806D72]">{d.brideParents}</p>
+                </div>
+              </article>
+              <div aria-hidden="true" className="absolute left-1/2 top-[39%] z-20 hidden h-24 w-24 -translate-x-1/2 items-center justify-center rounded-full border border-[#C59B5F] bg-[#24131B] shadow-[0_10px_38px_rgba(36,19,27,.2)] md:flex"><span className="absolute inset-2 rounded-full border border-[#DFC08E]/40"/><span className="sakinah-display text-xl italic text-[#DFC08E]">{d.brideName.charAt(0)}&amp;{d.groomName.charAt(0)}</span></div>
+              <article data-sakinah-reveal className="sakinah-reveal sakinah-reveal-delay-1 relative md:col-span-5 md:col-start-8 md:mt-36">
+                <div className="relative aspect-[.78] max-h-[560px] overflow-hidden bg-[#F2ECE2]">
+                  {groomImage ? <img src={groomImage} alt={d.groomName} className="h-full w-full object-cover"/> : <div className="flex h-full items-center justify-center bg-[linear-gradient(25deg,#693C50,#9E727D_48%,#D9C3B6)]"><span className="sakinah-display text-[11rem] italic text-[#FAF7F2]/85">{d.groomName.charAt(0)}</span></div>}
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#24131B]/65 to-transparent px-5 pb-5 pt-20"><p className="text-[8px] font-bold tracking-[.25em] text-[#DFC08E]">02 <span className="mx-2">/</span> MEMPELAI PRIA</p></div>
+                </div>
+                <div className="relative z-10 -mt-3 mr-4 border-r border-[#C59B5F] bg-[#FAF7F2] py-4 pr-5 text-right sm:mr-10 sm:pr-7">
+                  <h3 className="sakinah-display text-4xl leading-none text-[#51243A] sm:text-5xl">{d.groomName}</h3><p className="mt-2 text-[10px] font-semibold text-[#563744]">{d.groomFullName}</p><p className="mt-3 ml-auto max-w-sm text-[11px] leading-5 text-[#806D72]">{d.groomParents}</p>
+                </div>
+              </article>
+            </div>
+            <div className="mt-12 flex items-center justify-center gap-3 text-[9px] font-semibold tracking-[.2em] text-[#8F6D39]"><span className="h-px w-10 bg-[#C59B5F]/60"/>{d.brideName.toLocaleUpperCase('id-ID')} &amp; {d.groomName.toLocaleUpperCase('id-ID')}<span className="h-px w-10 bg-[#C59B5F]/60"/></div>
+          </div>
+        </section>
+
+        <section id="sakinah-event" className="relative overflow-hidden bg-[#F2ECE2] px-5 py-24 sm:px-12 lg:px-20 lg:py-32">
+          <div className="mx-auto max-w-5xl">
+            <header data-sakinah-reveal className="sakinah-reveal mb-14 flex flex-col gap-3 border-b border-[#C59B5F]/45 pb-7 sm:flex-row sm:items-end sm:justify-between"><div><p className="text-[9px] font-bold tracking-[.32em] text-[#8F6D39]">WAKTU UNTUK MERAYAKAN</p><h2 className="sakinah-display mt-2 text-5xl leading-none text-[#51243A] sm:text-6xl">Rangkaian Acara</h2></div><p className="text-[10px] font-semibold tracking-[.14em] text-[#806D72]">{formatDate(d.eventDateFormatted)} <span className="text-[#C59B5F]">·</span> {d.city}</p></header>
+            <div className="relative">
+              <div aria-hidden="true" className="absolute bottom-8 left-[7px] top-8 w-px bg-[#C59B5F]/70 md:left-1/2 md:-translate-x-1/2" />
               {[
                 { title:'Akad Nikah', time:d.akadTime, venue:d.akadVenue },
                 { title:'Resepsi', time:d.resepsiTime, venue:d.resepsiVenue },
-              ].map((event,index)=><article key={event.title} className={`px-5 py-9 text-center sm:px-10 ${index?'border-t border-[#C59B5F]/30 md:border-t-0':''}`}>
-                <p className="text-[9px] font-bold tracking-[.28em] text-[#8F6D39]">0{index+1} <span className="mx-2 text-[#C59B5F]/60">/</span> RANGKAIAN ACARA</p><h3 className="sakinah-display mt-3 text-4xl text-[#0B2B24]">{event.title}</h3><p className="mt-3 text-xs font-semibold text-[#244238]">{event.time}</p><p className="mt-4 flex items-center justify-center gap-2 text-xs text-[#63756C]"><MapPin size={14} className="shrink-0 text-[#8F6D39]" />{event.venue}</p><a href={mapHref(d.mapsUrl,event.venue)} target="_blank" rel="noreferrer" className="mt-6 inline-flex items-center gap-2 border border-[#0B2B24] px-4 py-2.5 text-[9px] font-bold tracking-[.17em] text-[#0B2B24] transition hover:bg-[#0B2B24] hover:text-[#FAF7F2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B5F]">BUKA PETA <ChevronRight size={13} /></a>
-              </article>)}
+              ].map((event,index)=><div key={event.title} data-sakinah-reveal className={`sakinah-reveal ${index ? 'sakinah-reveal-delay-1' : ''} relative grid grid-cols-[1fr] md:grid-cols-2 md:gap-16`}>
+                <div aria-hidden="true" className="absolute left-0 top-10 z-10 flex h-4 w-4 items-center justify-center rounded-full border border-[#8F6D39] bg-[#F2ECE2] md:left-1/2 md:-translate-x-1/2"><span className="h-1.5 w-1.5 rounded-full bg-[#8F6D39]"/></div>
+                <article className={`pb-12 pl-9 md:pl-0 ${index===0?'md:col-start-1 md:pr-8 md:text-right':'md:col-start-2 md:row-start-2 md:pl-8 md:text-left'}`}>
+                  <p className="text-[9px] font-bold tracking-[.25em] text-[#8F6D39]">0{index+1} <span className="mx-2 text-[#C59B5F]/70">/</span> {index===0?'JANJI SUCI':'SYUKURAN'}</p><h3 className="sakinah-display mt-2 text-4xl text-[#51243A] sm:text-5xl">{event.title}</h3><p className={`mt-3 inline-flex items-center gap-2 border-y border-[#C59B5F]/40 py-2 text-[10px] font-semibold tracking-[.08em] text-[#563744] ${index===0?'md:flex-row-reverse':''}`}><CalendarDays size={14} className="text-[#8F6D39]"/>{event.time}</p><p className={`mt-3 flex items-center gap-2 text-xs text-[#806D72] ${index===0?'md:justify-end':''}`}><MapPin size={14} className="shrink-0 text-[#8F6D39]"/>{event.venue}</p><a href={mapHref(d.mapsUrl,event.venue)} target="_blank" rel="noreferrer" className="mt-4 inline-flex items-center gap-2 border-b border-[#8F6D39]/60 pb-1 text-[9px] font-bold tracking-[.15em] text-[#51243A] hover:text-[#8F6D39] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B5F]">BUKA PETUNJUK ARAH <ChevronRight size={13}/></a>
+                </article>
+                {index===0 && <div aria-hidden="true" className="hidden md:col-start-2 md:row-start-1 md:block"/>}
+              </div>)}
             </div>
           </div>
         </section>
 
-        <section id="sakinah-gift" className="sakinah-sanctuary px-5 py-24 text-[#FAF7F2] sm:px-12 lg:px-20">
-          <div className="mx-auto max-w-5xl">
-            <header className="mb-10 text-center"><Gift size={20} className="mx-auto text-[#DFC08E]" /><p className="mt-4 text-[9px] font-bold tracking-[.32em] text-[#DFC08E]">TANDA KASIH</p><h2 className="sakinah-display mt-1 text-5xl sm:text-6xl">Doa adalah Hadiah Terindah</h2><p className="mt-3 text-xs text-[#FAF7F2]/70">Bagi keluarga dan sahabat yang ingin berbagi kebahagiaan.</p></header>
-            <div className="grid gap-0 border-y border-[#C59B5F]/45 md:grid-cols-2 md:divide-x md:divide-[#C59B5F]/35">
+        <section id="sakinah-gift" className="sakinah-grain relative overflow-hidden bg-[#FAF7F2] px-5 py-24 text-[#51243A] sm:px-12 lg:px-20 lg:py-32">
+          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[.72fr_1.28fr] lg:gap-20">
+            <header data-sakinah-reveal className="sakinah-reveal lg:sticky lg:top-24 lg:self-start"><Gift size={21} className="text-[#8F6D39]"/><p className="mt-5 text-[9px] font-bold tracking-[.32em] text-[#8F6D39]">TANDA KASIH</p><h2 className="sakinah-display mt-2 text-5xl leading-[.92] sm:text-6xl">Berbagi dalam doa.</h2><p className="mt-5 max-w-sm text-xs leading-6 text-[#806D72]">Doa restu Anda adalah hadiah yang paling berarti. Bagi yang berkenan, tanda kasih dapat disampaikan melalui rekening berikut.</p>
+              {qrisImage && <div className="mt-8 inline-block border border-[#C59B5F]/55 bg-[#F2ECE2] p-3"><p className="mb-3 text-[8px] font-bold tracking-[.18em] text-[#8F6D39]">ATAU PINDAI QRIS</p><img src={qrisImage} alt="Kode QRIS" className="max-h-44"/></div>}
+            </header>
+            <div className="space-y-5">
               {[
                 { bank:d.bankName, account:d.accountNumber, holder:d.accountHolder },
                 { bank:d.secondaryBankName, account:d.secondaryAccountNumber, holder:d.secondaryAccountHolder },
-              ].filter((account,index)=>index===0||Boolean(account.bank||account.account)).map((account,index)=><article key={`${account.bank}-${index}`} className={`px-6 py-8 text-center sm:px-10 ${index?'border-t border-[#C59B5F]/35 md:border-t-0':''}`}>
-                <p className="text-[9px] font-bold tracking-[.25em] text-[#DFC08E]">{account.bank}</p><p className="sakinah-display mt-4 text-3xl tracking-[.08em] text-[#FAF7F2] sm:text-4xl">{account.account || '—'}</p><p className="mt-2 text-[10px] text-[#FAF7F2]/65">a.n. {account.holder || '—'}</p>{account.account && <button type="button" onClick={() => copyAccount(account.account,`${account.bank}-${index}`)} className="mt-6 inline-flex items-center gap-2 border border-[#C59B5F]/70 px-4 py-2 text-[9px] font-bold tracking-[.16em] text-[#DFC08E] transition hover:bg-[#C59B5F] hover:text-[#061A16] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#DFC08E]">{copied===`${account.bank}-${index}`?<Check size={13}/>:<Copy size={13}/>} {copied===`${account.bank}-${index}`?'TERSALIN':'SALIN NOMOR'}</button>}
+              ].filter((account,index)=>index===0||Boolean(account.bank||account.account)).map((account,index)=><article data-sakinah-reveal key={`${account.bank}-${index}`} className={`sakinah-reveal ${index ? 'sakinah-reveal-delay-1' : ''} relative border border-[#C59B5F]/55 bg-[#F2ECE2] p-5 sm:p-8`}>
+                <div aria-hidden="true" className="pointer-events-none absolute inset-1.5 border border-[#C59B5F]/20"/><div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between"><div><p className="text-[9px] font-bold tracking-[.24em] text-[#8F6D39]">0{index+1} <span className="mx-2 text-[#C59B5F]/70">/</span> {account.bank || 'REKENING'}</p><p className="sakinah-display mt-3 break-all text-3xl tracking-[.07em] text-[#51243A] sm:text-4xl">{account.account || '—'}</p><p className="mt-2 text-[10px] text-[#806D72]">Atas nama <span className="font-semibold text-[#563744]">{account.holder || '—'}</span></p></div>{account.account && <button type="button" onClick={() => copyAccount(account.account,`${account.bank}-${index}`)} className="inline-flex shrink-0 items-center justify-center gap-2 self-start border border-[#51243A] px-4 py-2.5 text-[9px] font-bold tracking-[.15em] text-[#51243A] transition hover:bg-[#51243A] hover:text-[#FAF7F2] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B5F] sm:self-center">{copied===`${account.bank}-${index}`?<Check size={13}/>:<Copy size={13}/>} {copied===`${account.bank}-${index}`?'TERSALIN':'SALIN'}</button>}</div>
               </article>)}
             </div>
-            {qrisImage && <div className="mt-8 text-center"><p className="mb-3 text-[9px] font-bold tracking-[.2em] text-[#DFC08E]">ATAU PINDAI QRIS</p><img src={qrisImage} alt="Kode QRIS" className="mx-auto max-h-48 border border-[#C59B5F]/45 bg-white p-2" /></div>}
           </div>
         </section>
 
-        <section id="sakinah-rsvp" className="sakinah-grain bg-[#F2ECE2] px-5 py-24 sm:px-12 lg:px-20">
-          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[.9fr_1.1fr]">
-            <div><p className="text-[9px] font-bold tracking-[.32em] text-[#8F6D39]">KABAR KEHADIRAN</p><h2 className="sakinah-display mt-2 text-5xl leading-[.95] text-[#0B2B24] sm:text-6xl">Sampai Jumpa di Hari Bahagia</h2><p className="mt-4 max-w-md text-xs leading-6 text-[#63756C]">Kehadiran dan doa restu Anda akan menjadi kebahagiaan bagi kami. Silakan sampaikan konfirmasi dan ucapan.</p>
-              <div className="mt-7 grid max-w-sm grid-cols-3 border-y border-[#C59B5F]/35 py-3">{[[visibleRsvpCounts.hadir,'Hadir'],[visibleRsvpCounts.ragu,'Ragu'],[visibleRsvpCounts.tidak,'Berhalangan']].map(([value,label])=><div key={label} className="text-center"><strong className="sakinah-display text-2xl text-[#0B2B24]">{value}</strong><span className="mt-1 block text-[8px] font-bold uppercase tracking-[.13em] text-[#63756C]">{label}</span></div>)}</div>
-              <div className="mt-8 border-l-2 border-[#C59B5F] pl-4"><p className="text-[9px] font-bold tracking-[.2em] text-[#8F6D39]">UCAPAN &amp; DOA</p><p className="sakinah-display mt-1 text-2xl text-[#0B2B24]">{entries.length} pesan tersampaikan</p></div>
-            </div>
-            <div className="border border-[#C59B5F]/45 bg-[#FAF7F2] p-5 shadow-[0_18px_50px_rgba(11,43,36,.07)] sm:p-8">
+        <section id="sakinah-rsvp" className="sakinah-sanctuary relative overflow-hidden px-5 py-24 text-[#FAF7F2] sm:px-12 lg:px-20 lg:py-32">
+          <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-[38%] bg-[radial-gradient(ellipse_at_80%_25%,rgba(197,155,95,.1),transparent_50%)] lg:block" aria-hidden="true"/>
+          <div data-sakinah-reveal className="sakinah-reveal relative mx-auto grid max-w-6xl gap-12 lg:grid-cols-[.82fr_1.18fr] lg:gap-20">
+            <aside className="py-2">
+              <p className="text-[9px] font-bold tracking-[.32em] text-[#DFC08E]">KABAR KEHADIRAN</p><h2 className="sakinah-display mt-3 max-w-lg text-5xl leading-[.9] text-[#FAF7F2] sm:text-6xl">Sampai jumpa di hari bahagia.</h2><p className="mt-5 max-w-md text-xs leading-6 text-[#FAF7F2]/65">Kehadiran dan doa restu Anda akan menjadi kebahagiaan bagi kami.</p>
+              <div className="mt-8 grid max-w-sm grid-cols-3 border-y border-[#DFC08E]/30 py-4">{[[visibleRsvpCounts.hadir,'Hadir'],[visibleRsvpCounts.ragu,'Ragu'],[visibleRsvpCounts.tidak,'Berhalangan']].map(([value,label])=><div key={label} className="text-left"><strong className="sakinah-display text-3xl text-[#DFC08E]">{value}</strong><span className="mt-1 block text-[8px] font-bold uppercase tracking-[.13em] text-[#FAF7F2]/60">{label}</span></div>)}</div>
+              <div className="mt-9"><div className="mb-4 flex items-baseline justify-between border-b border-[#DFC08E]/30 pb-2"><p className="text-[9px] font-bold tracking-[.2em] text-[#DFC08E]">UCAPAN TERBARU</p><span className="text-[9px] text-[#FAF7F2]/50">{entries.length}</span></div><div className="space-y-4">{entries.length ? entries.slice(0,2).map((entry,index)=><article key={`${entry.name}-${entry.time}-${index}`} className="border-l border-[#C59B5F] pl-3"><div className="flex items-baseline justify-between gap-3"><h3 className="sakinah-display text-xl font-semibold text-[#FAF7F2]">{entry.name}</h3><span className="shrink-0 text-[8px] text-[#FAF7F2]/50">{entry.time}</span></div><p className="mt-1 line-clamp-2 text-[10px] leading-5 text-[#FAF7F2]/65">{entry.message}</p></article>) : <p className="text-[11px] text-[#FAF7F2]/55">Doa pertama akan hadir di sini.</p>}</div></div>
+            </aside>
+            <div className="border border-[#C59B5F]/55 bg-[#FAF7F2] p-5 text-[#51243A] shadow-[0_22px_70px_rgba(36,19,27,.25)] sm:p-8 lg:p-10">
+              <div className="mb-7 flex items-center justify-between border-b border-[#C59B5F]/35 pb-4"><div><p className="text-[9px] font-bold tracking-[.2em] text-[#8F6D39]">FORMULIR KEHADIRAN</p><p className="sakinah-display mt-1 text-2xl text-[#51243A]">Kirim salam dan doa</p></div><MessageCircle size={19} className="text-[#8F6D39]"/></div>
               <form onSubmit={submitFeedback} className="space-y-5">
-                <label className="block"><span className="text-[9px] font-bold uppercase tracking-[.16em] text-[#63756C]">Nama</span><input value={formName} onChange={(event)=>setFormName(event.target.value)} maxLength={100} required placeholder="Nama Anda" className="mt-1 w-full border-0 border-b border-[#0B2B24]/25 bg-transparent py-2 text-sm text-[#0B2B24] outline-none placeholder:text-[#63756C]/60 focus:border-[#C59B5F] focus:ring-0" /></label>
-                <div className="grid gap-5 sm:grid-cols-2"><label className="block"><span className="text-[9px] font-bold uppercase tracking-[.16em] text-[#63756C]">Konfirmasi</span><select value={attendance} onChange={(event)=>setAttendance(event.target.value)} className="mt-1 w-full border-0 border-b border-[#0B2B24]/25 bg-transparent py-2 text-sm text-[#0B2B24] outline-none focus:border-[#C59B5F] focus:ring-0"><option>Hadir</option><option>Ragu</option><option>Tidak Hadir</option></select></label><label className="block"><span className="text-[9px] font-bold uppercase tracking-[.16em] text-[#63756C]">Jumlah tamu</span><select value={guestCount} onChange={(event)=>setGuestCount(event.target.value)} className="mt-1 w-full border-0 border-b border-[#0B2B24]/25 bg-transparent py-2 text-sm text-[#0B2B24] outline-none focus:border-[#C59B5F] focus:ring-0"><option value="1">1 orang</option><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option><option value="5">Keluarga</option></select></label></div>
-                <label className="block"><span className="text-[9px] font-bold uppercase tracking-[.16em] text-[#63756C]">Ucapan &amp; doa</span><textarea value={wish} onChange={(event)=>setWish(event.target.value)} maxLength={600} required rows={3} placeholder="Tuliskan doa terbaik untuk kedua mempelai…" className="mt-1 w-full resize-y border-0 border-b border-[#0B2B24]/25 bg-transparent py-2 text-sm leading-6 text-[#0B2B24] outline-none placeholder:text-[#63756C]/60 focus:border-[#C59B5F] focus:ring-0" /></label>
-                {notice && <p role="status" className="text-xs leading-5 text-[#527067]">{notice}</p>}
-                <button type="submit" className="inline-flex w-full items-center justify-center gap-2 bg-[#0B2B24] px-5 py-3 text-[9px] font-bold tracking-[.2em] text-[#FAF7F2] transition hover:bg-[#174438] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B5F]"><Send size={13}/> KIRIM KONFIRMASI &amp; UCAPAN</button>
-                {isDemo && <p className="text-center text-[9px] leading-4 text-[#63756C]">Pratinjau katalog · formulir aktif setelah undangan diterbitkan</p>}
-                {!isDemo && !isPublished && <p className="text-center text-[9px] leading-4 text-[#63756C]">Formulir akan aktif ketika undangan dipublikasikan.</p>}
+                <label className="block"><span className="text-[9px] font-bold uppercase tracking-[.16em] text-[#806D72]">Nama</span><input value={formName} onChange={(event)=>setFormName(event.target.value)} maxLength={100} required placeholder="Nama Anda" className="mt-1 w-full border-0 border-b border-[#51243A]/25 bg-transparent py-2 text-sm text-[#51243A] outline-none placeholder:text-[#806D72]/60 focus:border-[#C59B5F] focus:ring-0" /></label>
+                <div className="grid gap-5 sm:grid-cols-2"><label className="block"><span className="text-[9px] font-bold uppercase tracking-[.16em] text-[#806D72]">Konfirmasi</span><select value={attendance} onChange={(event)=>setAttendance(event.target.value)} className="mt-1 w-full border-0 border-b border-[#51243A]/25 bg-transparent py-2 text-sm text-[#51243A] outline-none focus:border-[#C59B5F] focus:ring-0"><option>Hadir</option><option>Ragu</option><option>Tidak Hadir</option></select></label><label className="block"><span className="text-[9px] font-bold uppercase tracking-[.16em] text-[#806D72]">Jumlah tamu</span><select value={guestCount} onChange={(event)=>setGuestCount(event.target.value)} className="mt-1 w-full border-0 border-b border-[#51243A]/25 bg-transparent py-2 text-sm text-[#51243A] outline-none focus:border-[#C59B5F] focus:ring-0"><option value="1">1 orang</option><option value="2">2 orang</option><option value="3">3 orang</option><option value="4">4 orang</option><option value="5">Keluarga</option></select></label></div>
+                <label className="block"><span className="text-[9px] font-bold uppercase tracking-[.16em] text-[#806D72]">Ucapan &amp; doa</span><textarea value={wish} onChange={(event)=>setWish(event.target.value)} maxLength={600} required rows={3} placeholder="Tuliskan doa terbaik untuk kedua mempelai…" className="mt-1 w-full resize-y border-0 border-b border-[#51243A]/25 bg-transparent py-2 text-sm leading-6 text-[#51243A] outline-none placeholder:text-[#806D72]/60 focus:border-[#C59B5F] focus:ring-0" /></label>
+                {notice && <p role="status" className="text-xs leading-5 text-[#806D72]">{notice}</p>}
+                <button type="submit" className="inline-flex w-full items-center justify-center gap-2 bg-[#51243A] px-5 py-3 text-[9px] font-bold tracking-[.2em] text-[#FAF7F2] transition hover:bg-[#693C50] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B5F]"><Send size={13}/> KIRIM KONFIRMASI &amp; UCAPAN</button>
+                {isDemo && <p className="text-center text-[9px] leading-4 text-[#806D72]">Pratinjau katalog · formulir aktif setelah undangan diterbitkan</p>}
+                {!isDemo && !isPublished && <p className="text-center text-[9px] leading-4 text-[#806D72]">Formulir akan aktif ketika undangan dipublikasikan.</p>}
               </form>
-              <div className="mt-8 border-t border-[#C59B5F]/30 pt-5"><div className="mb-4 flex items-center justify-between"><p className="text-[9px] font-bold tracking-[.2em] text-[#8F6D39]">DOA DARI KELUARGA &amp; SAHABAT</p><span className="text-[9px] text-[#63756C]">{entries.length}</span></div><div className="max-h-72 space-y-4 overflow-y-auto pr-2">
-                {entries.length ? entries.map((entry,index)=><article key={`${entry.name}-${entry.time}-${index}`} className="border-l border-[#C59B5F]/70 pl-3"><div className="flex items-baseline justify-between gap-3"><h3 className="sakinah-display text-xl font-semibold text-[#0B2B24]">{entry.name}</h3><span className="shrink-0 text-[8px] text-[#63756C]">{entry.time}</span></div><p className="mt-1 whitespace-pre-line text-[11px] leading-5 text-[#527067]">{entry.message}</p></article>) : <p className="py-3 text-center text-xs text-[#63756C]">Jadilah yang pertama menyampaikan doa.</p>}
-              </div></div>
             </div>
           </div>
         </section>
 
-        <footer className="sakinah-sanctuary relative overflow-hidden px-5 py-20 text-center text-[#FAF7F2] sm:px-10">
-          <p className="text-[9px] font-bold tracking-[.32em] text-[#DFC08E]">DENGAN PENUH SYUKUR</p><h2 className="sakinah-display mt-4 text-5xl sm:text-7xl">{d.brideName} <span className="italic text-[#C59B5F]">&amp;</span> {d.groomName}</h2><p className="mx-auto mt-5 max-w-lg text-xs leading-6 text-[#FAF7F2]/70">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p><p className="sakinah-display mt-8 text-3xl italic text-[#DFC08E]">Wassalamu’alaikum warahmatullahi wabarakatuh</p><div className="sakinah-rule mx-auto my-8 max-w-28" /><p className="text-[9px] tracking-[.22em] text-[#FAF7F2]/55">{d.city.toLocaleUpperCase('id-ID')} · {formatDate(d.eventDateFormatted).toLocaleUpperCase('id-ID')}</p>
+        <footer className="sakinah-grain relative overflow-hidden bg-[#FAF7F2] px-5 py-24 text-[#51243A] sm:px-10 lg:py-32">
+          <div className="pointer-events-none absolute -right-16 -top-20 sakinah-display text-[18rem] leading-none text-[#693C50]/[.035] sm:right-0 sm:text-[28rem]" aria-hidden="true">&amp;</div>
+          <div data-sakinah-reveal className="sakinah-reveal relative mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[.7fr_1.3fr] md:gap-20">
+            <div className="mx-auto flex h-48 w-48 items-center justify-center border border-[#C59B5F]/65 p-2 sm:h-60 sm:w-60 md:mx-0"><div className="flex h-full w-full items-center justify-center border border-[#C59B5F]/35 bg-[#F2ECE2]"><span className="sakinah-display text-6xl italic tracking-[-.08em] text-[#51243A] sm:text-7xl">{d.brideName.charAt(0)}<span className="text-4xl text-[#8F6D39]">&amp;</span>{d.groomName.charAt(0)}</span></div></div>
+            <div className="text-center md:text-left"><p className="text-[9px] font-bold tracking-[.32em] text-[#8F6D39]">DENGAN PENUH SYUKUR</p><h2 className="sakinah-display mt-3 text-5xl leading-[.92] sm:text-7xl">{d.brideName}<br/><em className="text-[#8F6D39]">&amp; {d.groomName}</em></h2><p className="mt-5 max-w-lg text-xs leading-6 text-[#806D72] md:text-sm">Merupakan kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir serta menyampaikan doa restu.</p><p className="sakinah-display mt-7 text-2xl italic text-[#693C50] sm:text-3xl">Wassalamu’alaikum warahmatullahi wabarakatuh</p><div className="my-7 h-px max-w-sm bg-gradient-to-r from-[#C59B5F]/70 to-transparent"/><p className="text-[9px] font-semibold tracking-[.2em] text-[#8F6D39]">{d.city.toLocaleUpperCase('id-ID')} <span className="mx-2 text-[#C59B5F]">·</span> {formatDate(d.eventDateFormatted).toLocaleUpperCase('id-ID')}</p></div>
+          </div>
         </footer>
       </main>
 
       <nav aria-label="Navigasi undangan" className="fixed inset-x-0 bottom-0 z-20 flex justify-center px-2 pb-[max(.5rem,env(safe-area-inset-bottom))] pointer-events-none">
-        <div className="pointer-events-auto flex max-w-[96vw] items-center gap-0.5 overflow-x-auto border border-[#C59B5F]/45 bg-[#061A16]/95 p-1.5 shadow-[0_10px_32px_rgba(6,26,22,.28)]">
-          {chapters.map(([target,label],index)=><button key={target} type="button" onClick={()=>scrollTo(target)} className="shrink-0 px-2.5 py-2 text-[8px] font-semibold uppercase tracking-[.12em] text-[#FAF7F2]/75 transition hover:bg-[#C59B5F] hover:text-[#061A16] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#DFC08E] sm:px-3 sm:text-[9px]"><span className="mr-1 text-[#DFC08E]/70">0{index+1}</span>{label}</button>)}
+        <div className="pointer-events-auto flex max-w-[96vw] items-center gap-0.5 overflow-x-auto border border-[#C59B5F]/45 bg-[#24131B]/95 p-1.5 shadow-[0_10px_32px_rgba(36,19,27,.32)]">
+          {chapters.map(({target,label,Icon},index)=><button key={target} type="button" onClick={()=>scrollTo(target)} aria-label={`${label} undangan`} aria-current={activeChapter===index?'location':undefined} title={label} className={`flex min-w-10 shrink-0 items-center justify-center gap-2 px-2.5 py-2 text-[8px] font-semibold uppercase tracking-[.12em] transition focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#DFC08E] sm:min-w-0 sm:px-3 sm:text-[9px] ${activeChapter===index?'bg-[#51243A] text-[#DFC08E]':'text-[#FAF7F2]/75 hover:bg-[#C59B5F] hover:text-[#24131B]'}`}><Icon size={15} strokeWidth={1.8} aria-hidden="true"/><span className="hidden sm:inline"><span className="mr-1 text-[#DFC08E]/70">0{index+1}</span>{label}</span></button>)}
         </div>
       </nav>
 
-      {!opened && <div className={`fixed inset-0 z-40 overflow-hidden bg-[#061A16] ${opening ? 'sakinah-cover-open' : ''}`} role="dialog" aria-modal="true" aria-label="Sampul undangan">
-        <div className="sakinah-cover-door sakinah-cover-left absolute inset-y-0 left-0 w-1/2 border-r border-[#C59B5F]/40 bg-[radial-gradient(ellipse_at_75%_42%,rgba(197,155,95,.14),transparent_50%),radial-gradient(ellipse_at_bottom,rgba(42,105,82,.3),transparent_55%),linear-gradient(135deg,#0B2B24,#061A16)]"><div className="absolute inset-3 border-y border-l border-[#C59B5F]/25 sm:inset-6" /></div>
-        <div className="sakinah-cover-door sakinah-cover-right absolute inset-y-0 right-0 w-1/2 border-l border-[#C59B5F]/40 bg-[radial-gradient(ellipse_at_25%_42%,rgba(197,155,95,.14),transparent_50%),radial-gradient(ellipse_at_bottom,rgba(42,105,82,.3),transparent_55%),linear-gradient(225deg,#0B2B24,#061A16)]"><div className="absolute inset-3 border-y border-r border-[#C59B5F]/25 sm:inset-6" /></div>
+      {!opened && <div className={`fixed inset-0 z-40 overflow-hidden bg-[#24131B] ${opening ? 'sakinah-cover-open' : ''}`} role="dialog" aria-modal="true" aria-label="Sampul undangan">
+        <div className="sakinah-cover-door sakinah-cover-left absolute inset-y-0 left-0 w-1/2 border-r border-[#C59B5F]/40 bg-[radial-gradient(ellipse_at_75%_42%,rgba(197,155,95,.14),transparent_50%),radial-gradient(ellipse_at_bottom,rgba(105,60,80,.30),transparent_55%),linear-gradient(135deg,#51243A,#24131B)]"><div className="absolute inset-3 border-y border-l border-[#C59B5F]/25 sm:inset-6" /></div>
+        <div className="sakinah-cover-door sakinah-cover-right absolute inset-y-0 right-0 w-1/2 border-l border-[#C59B5F]/40 bg-[radial-gradient(ellipse_at_25%_42%,rgba(197,155,95,.14),transparent_50%),radial-gradient(ellipse_at_bottom,rgba(105,60,80,.30),transparent_55%),linear-gradient(225deg,#51243A,#24131B)]"><div className="absolute inset-3 border-y border-r border-[#C59B5F]/25 sm:inset-6" /></div>
         <div className="sakinah-cover-content absolute inset-0 z-10 flex flex-col items-center justify-between px-6 py-10 text-center text-[#FAF7F2] sm:py-12">
           <div><p className="text-[9px] font-semibold tracking-[.35em] text-[#DFC08E] sm:text-[10px]">UNDANGAN PERNIKAHAN</p><div className="mx-auto mt-3 flex items-center justify-center gap-3"><span className="h-px w-7 bg-[#C59B5F]/55"/><p className="text-[9px] tracking-[.18em] text-[#FAF7F2]/75">{formatDate(d.eventDateFormatted).toLocaleUpperCase('id-ID')}</p><span className="h-px w-7 bg-[#C59B5F]/55"/></div></div>
-          <div className="flex flex-col items-center"><p className="sakinah-display text-[2.8rem] leading-[.9] sm:text-6xl">{d.brideName}<span className="block py-1 text-[2rem] italic text-[#DFC08E] sm:text-4xl">&amp;</span>{d.groomName}</p><button type="button" onClick={openInvitation} disabled={opening} aria-label="Buka undangan" className="group relative mt-7 flex h-24 w-24 items-center justify-center rounded-full border border-[#DFC08E]/85 bg-[radial-gradient(circle_at_35%_28%,#EED6AC,#C59B5F_56%,#8F6D39)] text-[#061A16] shadow-[0_12px_40px_rgba(197,155,95,.3),inset_0_2px_3px_rgba(255,250,240,.6)] transition duration-300 hover:scale-105 hover:shadow-[0_18px_48px_rgba(197,155,95,.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DFC08E]"><span className="absolute inset-2 rounded-full border border-[#061A16]/35"/><span className="sakinah-display text-2xl font-semibold">{d.brideName.charAt(0)}<span className="px-0.5 italic">&amp;</span>{d.groomName.charAt(0)}</span></button><p className="mt-5 text-[8px] font-semibold tracking-[.22em] text-[#DFC08E]">KETUK SEGEL UNTUK MEMBUKA</p></div>
-          <div className="w-full max-w-xs border border-[#C59B5F]/35 bg-[#174438]/65 px-5 py-3"><p className="text-[8px] tracking-[.2em] text-[#DFC08E]/85">KEPADA YTH.</p><p className="sakinah-display mt-1 truncate text-xl text-[#FAF7F2]">{invitation?.guestLinks?.[0]?.guestName || 'Tamu Undangan'}</p></div>
+          <div className="flex flex-col items-center">
+            <p className="sakinah-display text-[2.8rem] leading-[.9] sm:text-6xl">{d.brideName}<span className="block py-1 text-[2rem] italic text-[#DFC08E] sm:text-4xl">&amp;</span>{d.groomName}</p>
+            <button type="button" onClick={openInvitation} disabled={opening} aria-label="Buka undangan" className="group relative mt-7 flex h-24 w-24 items-center justify-center rounded-full border border-[#DFC08E]/85 bg-[radial-gradient(circle_at_35%_28%,#EED6AC,#C59B5F_56%,#8F6D39)] text-[#24131B] shadow-[0_12px_40px_rgba(197,155,95,.3),inset_0_2px_3px_rgba(255,250,240,.6)] transition duration-300 hover:scale-105 hover:shadow-[0_18px_48px_rgba(197,155,95,.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#DFC08E]">
+              <span className="sakinah-seal-orbit pointer-events-none absolute -inset-3 rounded-full border border-dashed border-[#DFC08E]/50" aria-hidden="true" />
+              <span className="absolute inset-2 rounded-full border border-[#24131B]/35" aria-hidden="true" />
+              <span className="sakinah-display text-2xl font-semibold">{d.brideName.charAt(0)}<span className="px-0.5 italic">&amp;</span>{d.groomName.charAt(0)}</span>
+            </button>
+            <p className="mt-5 text-[8px] font-semibold tracking-[.22em] text-[#DFC08E]">KETUK SEGEL UNTUK MEMBUKA</p>
+          </div>
+          <div className="w-full max-w-xs border border-[#C59B5F]/35 bg-[#693C50]/65 px-5 py-3"><p className="text-[8px] tracking-[.2em] text-[#DFC08E]/85">KEPADA YTH.</p><p className="sakinah-display mt-1 truncate text-xl text-[#FAF7F2]">{invitation?.guestLinks?.[0]?.guestName || 'Tamu Undangan'}</p></div>
         </div>
       </div>}
 
-      {notice && <div role="status" className="fixed bottom-20 left-1/2 z-50 max-w-[90vw] -translate-x-1/2 border border-[#C59B5F]/60 bg-[#061A16] px-4 py-2 text-center text-[11px] text-[#FAF7F2] shadow-xl">{notice}<button type="button" aria-label="Tutup pemberitahuan" onClick={()=>setNotice('')} className="ml-3 text-[#DFC08E]">×</button></div>}
+      {notice && <div role="status" className="fixed bottom-20 left-1/2 z-50 max-w-[90vw] -translate-x-1/2 border border-[#C59B5F]/60 bg-[#24131B] px-4 py-2 text-center text-[11px] text-[#FAF7F2] shadow-xl">{notice}<button type="button" aria-label="Tutup pemberitahuan" onClick={()=>setNotice('')} className="ml-3 text-[#DFC08E]">×</button></div>}
     </div>
   );
 };

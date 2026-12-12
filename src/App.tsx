@@ -37,6 +37,7 @@ import { GrandPelaminanTemplate } from './templates/standard/GrandPelaminanTempl
 import { TimelessBotanicalTemplate } from './templates/standard/TimelessBotanicalTemplate';
 import { VoilierDeSoieTemplate } from './templates/standard/VoilierDeSoieTemplate';
 import { SakinahMonogramTemplate } from './templates/standard/SakinahMonogramTemplate';
+import { ModernIvovaTemplate } from './templates/standard/ModernIvovaTemplate';
 import { AdminDashboard } from './components/admin/AdminDashboard';
 import { AdminLoginView } from './components/admin/AdminLoginView';
 import { ClientPortal } from './components/portal/ClientPortal';
@@ -72,7 +73,8 @@ type DemoView =
   | 'demo-standar-grand-pelaminan'
   | 'demo-standar-timeless-botanical'
   | 'demo-standar-voilier-de-soie'
-  | 'demo-standar-sakinah-monogram';
+  | 'demo-standar-sakinah-monogram'
+  | 'demo-standar-modern-ivova';
 
 type AppView = 'landing' | 'admin' | 'portal' | 'order-form' | DemoView;
 
@@ -89,6 +91,7 @@ function resolveDemoViewFromId(key?: string | null): DemoView {
   if (normalized === 'standar-timeless-botanical') return 'demo-standar-timeless-botanical';
   if (normalized === 'standar-voilier-de-soie') return 'demo-standar-voilier-de-soie';
   if (normalized === 'standar-sakinah-monogram') return 'demo-standar-sakinah-monogram';
+  if (normalized === 'standar-modern-ivova') return 'demo-standar-modern-ivova';
   if (normalized === 'malam-zamrud') return 'demo-malam-zamrud';
   if (normalized === 'setangkai' || normalized === 'damar-alya' || normalized === 'sage') {
     return 'demo-damar-alya';
@@ -321,6 +324,12 @@ const DEMO_VIEW_CONFIG: Record<
     fallbackIdx: 0,
     querySlug: 'standar-sakinah-monogram',
     Component: SakinahMonogramTemplate,
+  },
+  'demo-standar-modern-ivova': {
+    catalogId: 'standar-modern-ivova',
+    fallbackIdx: 0,
+    querySlug: 'standar-modern-ivova',
+    Component: ModernIvovaTemplate,
   },
 };
 
