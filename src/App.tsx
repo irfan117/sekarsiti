@@ -657,7 +657,7 @@ export default function App() {
         )}
 
         <ActiveDemoComponent
-          onBackToLanding={handleBackFromDemo}
+          onBackToLanding={(!clientPreviewData || isAdminPreviewMode ? handleBackFromDemo : undefined) as () => void}
           customData={clientPreviewData || undefined}
           onOrderViaWhatsApp={() => {
             const isStandard =
