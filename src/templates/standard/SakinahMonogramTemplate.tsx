@@ -549,11 +549,29 @@ export const SakinahMonogramTemplate: React.FC<Props> = ({
           </div>
         </section>
 
-        <footer className="sakinah-grain relative overflow-hidden bg-[#FAF7F2] px-5 py-24 text-[var(--plum)] sm:px-10 lg:py-32">
+        <footer className="sakinah-grain relative overflow-hidden bg-[#FAF7F2] px-5 pb-28 pt-24 text-[var(--plum)] sm:px-10 lg:py-32">
           <div className="pointer-events-none absolute -right-16 -top-20 sakinah-display text-[18rem] leading-none text-[var(--rose-04)] sm:right-0 sm:text-[28rem]" aria-hidden="true">&amp;</div>
           <div data-sakinah-reveal className="sakinah-reveal relative mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[.7fr_1.3fr] md:gap-20">
             <div className="mx-auto flex h-48 w-48 items-center justify-center border border-[#C59B5F]/65 p-2 sm:h-60 sm:w-60 md:mx-0"><div className="flex h-full w-full items-center justify-center border border-[#C59B5F]/35 bg-[#F2ECE2]"><span className="sakinah-display text-6xl italic tracking-[-.08em] text-[var(--plum)] sm:text-7xl">{d.brideName.charAt(0)}<span className="text-4xl text-[#8F6D39]">&amp;</span>{d.groomName.charAt(0)}</span></div></div>
-            <div className="text-center md:text-left"><p className="text-[9px] font-bold tracking-[.32em] text-[#8F6D39]">DENGAN PENUH SYUKUR</p><h2 className="sakinah-display mt-3 text-5xl leading-[.92] sm:text-7xl">{d.brideName}<br/><em className="text-[#8F6D39]">&amp; {d.groomName}</em></h2><p className="mt-5 max-w-lg text-xs leading-6 text-[var(--muted)] md:text-sm">Merupakan kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir serta menyampaikan doa restu.</p><p className="sakinah-display mt-7 text-2xl italic text-[var(--rosewood)] sm:text-3xl">Wassalamu’alaikum warahmatullahi wabarakatuh</p><div className="my-7 h-px max-w-sm bg-gradient-to-r from-[#C59B5F]/70 to-transparent"/><p className="text-[9px] font-semibold tracking-[.2em] text-[#8F6D39]">{d.city.toLocaleUpperCase('id-ID')} <span className="mx-2 text-[#C59B5F]">·</span> {formatDate(d.eventDateFormatted).toLocaleUpperCase('id-ID')}</p></div>
+            <div className="text-center md:text-left">
+              <p className="text-[9px] font-bold tracking-[.32em] text-[#8F6D39]">DENGAN PENUH SYUKUR</p>
+              <h2 className="sakinah-display mt-3 text-5xl leading-[.92] sm:text-7xl">{d.brideName}<br/><em className="text-[#8F6D39]">&amp; {d.groomName}</em></h2>
+              <p className="mt-5 max-w-lg text-xs leading-6 text-[var(--muted)] md:text-sm">Merupakan kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir serta menyampaikan doa restu.</p>
+              <p className="sakinah-display mt-7 text-2xl italic text-[var(--rosewood)] sm:text-3xl">Wassalamu’alaikum warahmatullahi wabarakatuh</p>
+              <div className="my-7 h-px max-w-sm bg-gradient-to-r from-[#C59B5F]/70 to-transparent"/>
+              <p className="text-[9px] font-semibold tracking-[.2em] text-[#8F6D39]">{d.city.toLocaleUpperCase('id-ID')} <span className="mx-2 text-[#C59B5F]">·</span> {formatDate(d.eventDateFormatted).toLocaleUpperCase('id-ID')}</p>
+              <p className="mt-6 text-[9px] tracking-[.18em] text-[var(--muted)]">
+                UNDANGAN DIGITAL OLEH{' '}
+                <a
+                  href="https://ssiti.tech"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="border-b border-[#C59B5F]/50 pb-0.5 font-semibold text-[var(--plum)] transition hover:border-[#8F6D39] hover:text-[#8F6D39] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C59B5F]"
+                >
+                  SEKARSITI
+                </a>
+              </p>
+            </div>
           </div>
         </footer>
       </main>
