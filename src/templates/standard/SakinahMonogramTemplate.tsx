@@ -119,6 +119,9 @@ export const SakinahMonogramTemplate: React.FC<Props> = ({
   const heroImage = !isTypographyOnly
     ? invitation?.mediaSlots.heroImage || invitation?.mediaSlots.spotlightImage || '/images/standard_editorial_floral_arch.jpg'
     : undefined;
+  const closingImage = !isTypographyOnly
+    ? ((invitation?.mediaSlots as Record<string, unknown> | undefined)?.closingImage as string | undefined)
+    : undefined;
   const qrisImage = invitation?.qrisImageUrl || invitation?.mediaSlots.qrisImageUrl;
   const rsvpCounts = useMemo(() => (invitation?.rsvpList || []).reduce(
     (counts, item) => {
@@ -552,7 +555,23 @@ export const SakinahMonogramTemplate: React.FC<Props> = ({
         <footer className="sakinah-grain relative overflow-hidden bg-[#FAF7F2] px-5 pb-28 pt-24 text-[var(--plum)] sm:px-10 lg:py-32">
           <div className="pointer-events-none absolute -right-16 -top-20 sakinah-display text-[18rem] leading-none text-[var(--rose-04)] sm:right-0 sm:text-[28rem]" aria-hidden="true">&amp;</div>
           <div data-sakinah-reveal className="sakinah-reveal relative mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-[.7fr_1.3fr] md:gap-20">
-            <div className="mx-auto flex h-48 w-48 items-center justify-center border border-[#C59B5F]/65 p-2 sm:h-60 sm:w-60 md:mx-0"><div className="flex h-full w-full items-center justify-center border border-[#C59B5F]/35 bg-[#F2ECE2]"><span className="sakinah-display text-6xl italic tracking-[-.08em] text-[var(--plum)] sm:text-7xl">{d.brideName.charAt(0)}<span className="text-4xl text-[#8F6D39]">&amp;</span>{d.groomName.charAt(0)}</span></div></div>
+            <div className="mx-auto flex h-48 w-48 items-center justify-center border border-[#C59B5F]/65 p-2 sm:h-60 sm:w-60 md:mx-0">
+              <div className="flex h-full w-full items-center justify-center overflow-hidden border border-[#C59B5F]/35 bg-[#F2ECE2]">
+                {closingImage ? (
+                  <img
+                    src={closingImage}
+                    alt={`${d.brideName} & ${d.groomName}`}
+                    className="h-full w-full object-cover object-top"
+                  />
+                ) : (
+                  <span className="sakinah-display text-6xl italic tracking-[-.08em] text-[var(--plum)] sm:text-7xl">
+                    {d.brideName.charAt(0)}
+                    <span className="text-4xl text-[#8F6D39]">&amp;</span>
+                    {d.groomName.charAt(0)}
+                  </span>
+                )}
+              </div>
+            </div>
             <div className="text-center md:text-left">
               <p className="text-[9px] font-bold tracking-[.32em] text-[#8F6D39]">DENGAN PENUH SYUKUR</p>
               <h2 className="sakinah-display mt-3 text-5xl leading-[.92] sm:text-7xl">{d.brideName}<br/><em className="text-[#8F6D39]">&amp; {d.groomName}</em></h2>

@@ -15,6 +15,7 @@ type PagesFunction<T = Record<string, unknown>> = (context: {
 interface HTMLRewriterElement {
   setInnerContent(content: string): void;
   setAttribute(name: string, value: string): void;
+  after(content: string, options?: { html?: boolean }): void;
 }
 
 declare class HTMLRewriter {
@@ -33,6 +34,9 @@ interface InvitationPreviewRow {
   resepsi_venue?: string | null;
   city?: string | null;
   media_slots?: {
+    shareImage?: string;
+    ogImage?: string;
+    closingImage?: string;
     heroImage?: string;
     spotlightImage?: string;
     bridePortrait?: string;
@@ -222,6 +226,9 @@ export const onRequest: PagesFunction<Env> = async (context) => {
   const publicOrigin = 'https://ssiti.tech';
   const slots = invitation.media_slots || {};
   const rawPreviewImage =
+    slots.shareImage ||
+    slots.ogImage ||
+    slots.closingImage ||
     slots.heroImage ||
     slots.spotlightImage ||
     slots.bridePortrait ||
@@ -275,6 +282,10 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     .on('meta[property="og:image"]', {
       element(el) {
         el.setAttribute('content', ogImage);
+        el.after(
+          `\n    <meta property="og:image:secure_url" content="${ogImage}" />\n    <meta property="og:image:type" content="image/jpeg" />\n    <meta property="og:image:width" content="900" />\n    <meta property="og:image:height" content="900" />`,
+          { html: true }
+        );
       },
     })
     .on('meta[property="og:image:alt"]', {
