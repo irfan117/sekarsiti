@@ -267,6 +267,22 @@ export class AdminStore {
     }
   }
 
+  /** Sinkronisasi khusus RSVP / Buku Tamu dari tamu agar tidak menimpa client_email, client_phone, atau kolom lain. */
+  private static async syncGuestFeedbackToSupabase(
+    id: string,
+    patch: { rsvp_list?: ClientInvitationData['rsvpList']; guestbook_entries?: ClientInvitationData['guestbookEntries']; updated_at: string }
+  ): Promise<void> {
+    if (!isSupabaseConfigured) return;
+    try {
+      const { error } = await supabase.from('invitations').update(patch).eq('id', id);
+      if (error) {
+        console.warn('Update guest feedback notice:', error.message || error);
+      }
+    } catch (err) {
+      console.error('Failed to sync guest feedback to Supabase:', err);
+    }
+  }
+
   // Mengambil order secara asynchronous dari Supabase dengan fallback sinkron
   static async loadAllAsync(): Promise<ClientInvitationData[]> {
     return this.initFromSupabase();
@@ -663,7 +679,10 @@ export class AdminStore {
       updatedAt: new Date().toISOString()
     };
     this.saveStore(orders);
-    this.syncToSupabase(orders[index]);
+    this.syncGuestFeedbackToSupabase(orders[index].id, {
+      rsvp_list: orders[index].rsvpList,
+      updated_at: orders[index].updatedAt,
+    });
   }
 
   static addGuestbook(
@@ -688,7 +707,10 @@ export class AdminStore {
       updatedAt: new Date().toISOString()
     };
     this.saveStore(orders);
-    this.syncToSupabase(orders[index]);
+    this.syncGuestFeedbackToSupabase(orders[index].id, {
+      guestbook_entries: orders[index].guestbookEntries,
+      updated_at: orders[index].updatedAt,
+    });
   }
 
   static update(id: string, updates: Partial<ClientInvitationData>): ClientInvitationData {

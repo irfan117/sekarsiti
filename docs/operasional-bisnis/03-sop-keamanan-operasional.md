@@ -29,6 +29,10 @@
 
 ### Saat selesai
 
+- [ ] **Preview link chat (WhatsApp) diuji sebelum diserahkan ke client**:
+  - Pastikan `media_slots.shareImage` (atau foto utama undangan) berukuran ringan (**idealnya di bawah 200 KB**, format `.jpg` / `.webp`) agar WhatsApp tidak gagal memuat thumbnail dan jatuh ke logo/ikon situs.
+  - Uji link final (misal dengan `?to=Tes+Preview`) untuk memastikan **judul**, **deskripsi acara**, dan **foto pasangan** tampil di kartu preview chat — bukan preview bisnis Sekarsiti.
+  - Jangan kirim link yang belum siap ke WhatsApp lebih dulu agar tidak tersimpan di cache preview WhatsApp.
 - [ ] Pelunasan diverifikasi sesuai kesepakatan.
 - [ ] Tautan final dan instruksi penggunaan dikirim privat.
 - [ ] Masa aktif, dukungan, dan cara melaporkan masalah dijelaskan.
