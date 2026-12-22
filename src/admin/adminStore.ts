@@ -204,12 +204,12 @@ export class AdminStore {
   private static async syncToSupabase(order: ClientInvitationData): Promise<void> {
     if (!isSupabaseConfigured) return;
     try {
-      const payload = {
+      const payload: Record<string, any> = {
         id: order.id,
         slug: order.slug,
         client_name: order.clientName,
-        client_phone: order.clientPhone,
-        client_email: order.clientEmail,
+        ...(order.clientPhone ? { client_phone: order.clientPhone } : {}),
+        ...(order.clientEmail ? { client_email: order.clientEmail } : {}),
         template_id: order.templateId,
         status: order.status,
         bride_name: order.brideName,
