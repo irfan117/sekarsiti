@@ -835,7 +835,7 @@ export const LangitPorselenTemplate: React.FC<Props> = ({
           />
 
           {/* Centered Chamfered Porcelain Gate */}
-          <div className="langit-chamfer relative z-10 flex w-full max-w-[460px] flex-col items-center bg-[#F7F8FC]/95 px-6 pb-8 pt-10 text-center text-[#162244] shadow-[0_32px_90px_-18px_rgba(12,20,46,0.65)] backdrop-blur-md sm:px-10 sm:pb-10 sm:pt-12">
+          <div className="langit-chamfer relative z-10 flex max-h-[calc(100svh-5rem)] w-full max-w-[460px] flex-col items-center overflow-y-auto bg-[#F7F8FC]/95 px-[clamp(1.25rem,4vw,2.5rem)] py-[clamp(1.75rem,4vh,2.75rem)] text-center text-[#162244] shadow-[0_32px_90px_-18px_rgba(12,20,46,0.65)] backdrop-blur-md">
             <div
               aria-hidden="true"
               className="langit-chamfer-sm pointer-events-none absolute inset-3 border border-[#2146B8]/25"
@@ -849,7 +849,7 @@ export const LangitPorselenTemplate: React.FC<Props> = ({
 
             <DelftCrestDivider className="my-3.5" />
 
-            <h1 className="langit-serif mt-1 text-[clamp(2.85rem,11vw,4.5rem)] font-normal leading-[0.86] tracking-[-0.03em] text-[#162244]">
+            <h1 className="langit-serif mt-1 text-[clamp(2.45rem,9.5vw,4.35rem)] font-normal leading-[0.86] tracking-[-0.03em] text-[#162244]">
               <span className="block">{d.brideName}</span>
               <span className="my-1 block text-[0.46em] italic text-[#D43B28]">&amp;</span>
               <span className="block">{d.groomName}</span>
@@ -1027,7 +1027,7 @@ export const LangitPorselenTemplate: React.FC<Props> = ({
            =================================================================== */}
         <section
           id="langit-home"
-          className="relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#F7F8FC] px-4 pb-12 pt-16 sm:px-10 sm:pb-16 sm:pt-20 lg:px-16"
+          className="relative isolate flex min-h-[100svh] flex-col justify-between overflow-hidden bg-[#F7F8FC] px-4 pb-[clamp(2.25rem,5vh,4rem)] pt-[clamp(4.25rem,8vh,5.5rem)] sm:px-10 lg:px-16 lg:pr-24"
         >
           {/* Upper Celestial Sky Wash bleeding gently into porcelain alabaster */}
           <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-20 h-[62svh]">
@@ -1062,14 +1062,14 @@ export const LangitPorselenTemplate: React.FC<Props> = ({
             </div>
 
             {/* Center Composition: Editorial Typography + Dual-Layer Chamfered Porcelain Plates */}
-            <div className="my-auto grid items-center gap-10 py-8 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-14 lg:py-10">
+            <div className="my-auto grid items-center gap-[clamp(1.75rem,4vh,3.25rem)] py-[clamp(1rem,3vh,2.25rem)] lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)] lg:gap-12">
               <div className="min-w-0">
                 <p className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.3em] text-[#D43B28]">
                   <span className="h-1.5 w-1.5 rotate-45 bg-[#D43B28]" />
                   <span>Walimatul Ursy</span>
                 </p>
 
-                <h2 className="langit-serif mt-4 text-[clamp(3.3rem,12vw,6.4rem)] font-normal leading-[0.84] tracking-[-0.035em] text-[#162244]">
+                <h2 className="langit-serif mt-3 text-[clamp(2.85rem,9.5vw,5.75rem)] font-normal leading-[0.84] tracking-[-0.035em] text-[#162244]">
                   <span className="block">{d.brideName}</span>
                   <span className="my-1.5 block pl-4 text-[0.46em] italic text-[#D43B28]">
                     &amp; {d.groomName}
@@ -1118,10 +1118,10 @@ export const LangitPorselenTemplate: React.FC<Props> = ({
               </div>
 
               {/* Signature Dual-Layer Delft Porcelain Art Composition (NO single arch card!) */}
-              <div className="relative mx-auto w-full max-w-[430px] pb-6 pr-3 sm:pb-8 sm:pr-6">
+              <div className="relative mx-auto w-full max-w-[min(86vw,380px)] pb-5 pr-3 sm:pb-7 sm:pr-5 lg:max-w-[min(34vw,420px)]">
                 {/* Primary Chamfered Octagonal Ceramic Plate */}
                 <div className="langit-chamfer relative bg-white p-2.5 shadow-[0_28px_70px_-24px_rgba(22,34,68,0.28)] ring-1 ring-[#2146B8]/25">
-                  <div className="langit-chamfer-sm relative aspect-[4/5] overflow-hidden bg-[#EEF1F8]">
+                  <div className="langit-chamfer-sm relative aspect-[4/5] max-h-[54svh] overflow-hidden bg-[#EEF1F8]">
                     {customHeroImage ? (
                       <img
                         src={customHeroImage}
@@ -1184,7 +1184,7 @@ export const LangitPorselenTemplate: React.FC<Props> = ({
            =================================================================== */}
         <section
           id="langit-ayat"
-          className="relative isolate overflow-hidden border-y border-[#2146B8]/18 bg-[#EEF1F8] px-5 py-24 sm:px-10 sm:py-36 lg:px-16"
+          className="relative isolate flex min-h-[72svh] items-center justify-center overflow-hidden border-y border-[#2146B8]/18 bg-[#EEF1F8] px-5 py-[clamp(4.5rem,10vh,8rem)] sm:min-h-[82svh] sm:px-10 lg:px-16 lg:pr-24"
         >
           <video
             src="/videos/langit-porselen-silk.mp4"
@@ -1228,14 +1228,14 @@ export const LangitPorselenTemplate: React.FC<Props> = ({
            =================================================================== */}
         <section
           id="langit-couple"
-          className="langit-porcelain-grain bg-[#F7F8FC] px-5 py-20 sm:px-10 sm:py-28 lg:px-16"
+          className="langit-porcelain-grain flex min-h-[100svh] flex-col justify-center bg-[#F7F8FC] px-5 py-[clamp(4rem,8vh,7rem)] sm:px-10 lg:px-16 lg:pr-24"
         >
           <div className="mx-auto max-w-6xl">
             <div data-langit-reveal className="langit-reveal text-center">
               <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#D43B28]">
                 Mempelai Berbahagia
               </p>
-              <h2 className="langit-serif mt-3 text-4xl font-normal text-[#162244] sm:text-5xl">
+              <h2 className="langit-serif mt-3 text-[clamp(2.1rem,5vw,3.35rem)] font-normal text-[#162244]">
                 Dua Nama dalam Satu Doa
               </h2>
               <DelftCrestDivider className="mt-5" />
@@ -1351,7 +1351,7 @@ export const LangitPorselenTemplate: React.FC<Props> = ({
         {storyChapters.length > 0 && (
           <section
             id="langit-story"
-            className="border-t border-[#2146B8]/15 bg-[#EEF1F8] px-5 py-20 sm:px-10 sm:py-28 lg:px-16"
+            className="flex min-h-[85svh] flex-col justify-center border-t border-[#2146B8]/15 bg-[#EEF1F8] px-5 py-[clamp(4rem,8vh,6.75rem)] sm:px-10 lg:px-16 lg:pr-24"
           >
             <div className="mx-auto max-w-4xl">
               <div data-langit-reveal className="langit-reveal text-center">
@@ -1404,7 +1404,7 @@ export const LangitPorselenTemplate: React.FC<Props> = ({
         {galleryImages.length > 0 && (
           <section
             id="langit-gallery"
-            className="border-t border-[#2146B8]/15 bg-[#F7F8FC] px-5 py-20 sm:px-10 sm:py-24 lg:px-16"
+            className="flex min-h-[85svh] flex-col justify-center border-t border-[#2146B8]/15 bg-[#F7F8FC] px-5 py-[clamp(4rem,8vh,6.5rem)] sm:px-10 lg:px-16 lg:pr-24"
           >
             <div className="mx-auto max-w-6xl">
               <div
@@ -1457,7 +1457,7 @@ export const LangitPorselenTemplate: React.FC<Props> = ({
            =================================================================== */}
         <section
           id="langit-event"
-          className="langit-window-fixed bg-[#162244] px-5 py-24 text-[#F7F8FC] sm:px-10 sm:py-32 lg:px-16"
+          className="langit-window-fixed flex min-h-[100svh] flex-col justify-center bg-[#162244] px-5 py-[clamp(4.5rem,9vh,7.5rem)] text-[#F7F8FC] sm:px-10 lg:px-16 lg:pr-24"
         >
           <img
             src={`${ASSET_BASE}/orchid-conservatory.webp`}
@@ -1582,12 +1582,12 @@ export const LangitPorselenTemplate: React.FC<Props> = ({
            =================================================================== */}
         <section
           id="langit-gift"
-          className="langit-porcelain-grain bg-[#F7F8FC] px-5 py-20 sm:px-10 sm:py-28 lg:px-16"
+          className="langit-porcelain-grain flex min-h-[90svh] flex-col justify-center bg-[#F7F8FC] px-5 py-[clamp(4rem,8vh,7rem)] sm:px-10 lg:px-16 lg:pr-24"
         >
-          <div className="mx-auto max-w-6xl">
-            <div className="grid items-center gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14">
+          <div className="mx-auto w-full max-w-6xl">
+            <div className="grid items-center gap-10 lg:grid-cols-[0.82fr_1.18fr] lg:gap-14">
               {/* Left Ceramic Vessel Still-Life Wing */}
-              <div data-langit-reveal className="langit-reveal">
+              <div data-langit-reveal className="langit-reveal mx-auto w-full max-w-[min(84vw,360px)] lg:max-w-none">
                 <div className="langit-chamfer bg-white p-2.5 shadow-[0_24px_60px_-26px_rgba(22,34,68,0.25)] ring-1 ring-[#B99156]/45">
                   <div className="langit-chamfer-sm aspect-[4/5] overflow-hidden bg-[#EEF1F8]">
                     <img
@@ -1704,7 +1704,7 @@ export const LangitPorselenTemplate: React.FC<Props> = ({
            =================================================================== */}
         <section
           id="langit-rsvp"
-          className="relative overflow-hidden bg-[#EEF2FA] px-5 py-20 text-[#162244] sm:px-10 sm:py-28 lg:px-16"
+          className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden bg-[#EEF2FA] px-5 py-[clamp(4.5rem,8vh,7rem)] text-[#162244] sm:px-10 lg:px-16 lg:pr-24"
         >
           {/* Decorative Cyanotype Botanical Margin Plates */}
           <img
@@ -1945,7 +1945,7 @@ export const LangitPorselenTemplate: React.FC<Props> = ({
       {/* =====================================================================
           08. PIRINGAN PENUTUP LANGIT PORSELEN — Celestial Sky & Medallion Finale
          ===================================================================== */}
-      <footer className="relative isolate overflow-hidden border-t border-[#B99156]/40 bg-[#162244] px-5 py-24 pb-40 text-center text-[#F7F8FC] sm:px-10 sm:py-28 lg:px-16 lg:pb-20">
+      <footer className="relative isolate flex min-h-[75svh] flex-col justify-center overflow-hidden border-t border-[#B99156]/40 bg-[#162244] px-5 py-[clamp(4.5rem,9vh,7rem)] pb-40 text-center text-[#F7F8FC] sm:px-10 lg:px-16 lg:pb-20 lg:pr-24">
         <img
           src={`${ASSET_BASE}/sky-porcelain-clouds.webp`}
           alt=""

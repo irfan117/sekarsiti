@@ -47,13 +47,13 @@ const standardTemplateRegistry = Object.fromEntries(
       description: template.description,
       hasDresscode: false,
       hasFilmstrip: false,
-      hasStoryChapters: id === 'standar-royal-classic' || id === 'standar-sakinah-monogram' || id === 'standar-langit-porselen',
+      hasStoryChapters: id === 'standar-royal-classic' || id === 'standar-sakinah-monogram' || id === 'standar-langit-porselen' || id === 'standar-eclipse-amour' || id === 'standar-simpul-sutra' || id === 'standar-serenade-camelia' || id === 'standar-grand-pelaminan',
       hasWaxSeal: false,
       mediaSlots: [
-        ...(id === 'standar-royal-classic' || id === 'standar-langit-porselen' || id === 'standar-grand-pelaminan' || id === 'standar-serenade-camelia' || id === 'standar-timeless-botanical' || id === 'standar-voilier-de-soie' || id === 'standar-modern-ivova' ? [
+        ...(id === 'standar-royal-classic' || id === 'standar-langit-porselen' || id === 'standar-eclipse-amour' || id === 'standar-simpul-sutra' || id === 'standar-grand-pelaminan' || id === 'standar-serenade-camelia' || id === 'standar-timeless-botanical' || id === 'standar-voilier-de-soie' || id === 'standar-modern-ivova' ? [
         imageSlot('heroImage', 'Foto sampul dan pembuka', 'Foto utama untuk sampul atau bagian pembuka template.', '16:9 atau 4:5'),
-        imageSlot('bridePortrait', id === 'standar-modern-ivova' || id === 'standar-royal-classic' || id === 'standar-langit-porselen' ? 'Potret mempelai wanita' : 'Potret utama pasangan', id === 'standar-modern-ivova' || id === 'standar-royal-classic' || id === 'standar-langit-porselen' ? 'Foto potret untuk profil mempelai wanita.' : 'Foto potret pasangan yang ditampilkan pada bagian profil kedua mempelai.', '3:4'),
-        ...(id === 'standar-modern-ivova' || id === 'standar-royal-classic' || id === 'standar-langit-porselen' ? [imageSlot('groomPortrait', 'Potret mempelai pria', 'Foto potret untuk profil mempelai pria.', '3:4')] : []),
+        imageSlot('bridePortrait', id === 'standar-modern-ivova' || id === 'standar-royal-classic' || id === 'standar-langit-porselen' || id === 'standar-eclipse-amour' || id === 'standar-simpul-sutra' || id === 'standar-serenade-camelia' || id === 'standar-grand-pelaminan' ? 'Potret mempelai wanita' : 'Potret utama pasangan', id === 'standar-modern-ivova' || id === 'standar-royal-classic' || id === 'standar-langit-porselen' || id === 'standar-eclipse-amour' || id === 'standar-simpul-sutra' || id === 'standar-serenade-camelia' || id === 'standar-grand-pelaminan' ? 'Foto potret untuk profil mempelai wanita.' : 'Foto potret pasangan yang ditampilkan pada bagian profil kedua mempelai.', '3:4'),
+        ...(id === 'standar-modern-ivova' || id === 'standar-royal-classic' || id === 'standar-langit-porselen' || id === 'standar-eclipse-amour' || id === 'standar-simpul-sutra' || id === 'standar-serenade-camelia' || id === 'standar-grand-pelaminan' ? [imageSlot('groomPortrait', 'Potret mempelai pria', 'Foto potret untuk profil mempelai pria.', '3:4')] : []),
         imageSlot('galleryImages', 'Galeri momen', 'Koleksi foto untuk bagian galeri template.', 'Bebas', true),
         ] : []),
       ],
