@@ -1228,12 +1228,20 @@ export const GrandPelaminanTemplate: React.FC<Props> = ({
             muted
             playsInline
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 h-full w-full object-cover"
+            className="pointer-events-none absolute inset-0 h-full w-full scale-[1.03] object-cover"
           />
-          {/* Light translucent twilight-cypress veil so flickering candlelight stays vividly visible */}
+          {/* Full-bleed frosted conservatory glass pane diffusing the candlelight softly */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(19,32,27,0.46)_0%,rgba(19,32,27,0.22)_50%,rgba(19,32,27,0.52)_100%)]"
+            className="pointer-events-none absolute inset-0 bg-[linear-gradient(135deg,rgba(246,244,238,0.12)_0%,rgba(19,32,27,0.38)_52%,rgba(223,194,140,0.10)_100%)] backdrop-blur-[6px] backdrop-saturate-[1.15]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_left,rgba(255,255,255,0.16)_0%,transparent_55%,rgba(19,32,27,0.42)_100%)]"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-4 border border-[#F6F4EE]/18 sm:inset-7"
           />
 
           <div
