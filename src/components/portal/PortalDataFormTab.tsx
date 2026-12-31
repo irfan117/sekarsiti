@@ -14,7 +14,7 @@ import {
   Music,
   Users
 } from 'lucide-react';
-import { ClientInvitationData, TemplateId } from '../../types/clientInvitation';
+import { ClientInvitationData } from '../../types/clientInvitation';
 import { TEMPLATE_REGISTRY } from '../../admin/templateRegistry';
 import { AdminStore } from '../../admin/adminStore';
 import { MediaUploadSection } from '../admin/editor/MediaUploadSection';

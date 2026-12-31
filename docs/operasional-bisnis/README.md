@@ -7,6 +7,7 @@ Panduan ini menerjemahkan katalog dan alur pemesanan Sekarsiti menjadi cara kerj
 1. [Strategi pemasaran dan validasi pasar](01-strategi-pemasaran.md)
 2. [Alur penjualan dan closing melalui WhatsApp](02-alur-penjualan-closing.md)
 3. [SOP pengerjaan, keamanan, dan kontrol operasional](03-sop-keamanan-operasional.md)
+4. [Evaluasi klien pertama dan roadmap penyempurnaan self-service](04-evaluasi-client-pertama-dan-roadmap-self-service.md)
 
 ## Cara memakai
 

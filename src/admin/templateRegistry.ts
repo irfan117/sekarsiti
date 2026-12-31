@@ -50,12 +50,12 @@ const standardTemplateRegistry = Object.fromEntries(
       hasStoryChapters: id === 'standar-royal-classic' || id === 'standar-sakinah-monogram' || id === 'standar-langit-porselen' || id === 'standar-eclipse-amour' || id === 'standar-simpul-sutra' || id === 'standar-serenade-camelia' || id === 'standar-grand-pelaminan',
       hasWaxSeal: false,
       mediaSlots: [
-        ...(id === 'standar-royal-classic' || id === 'standar-langit-porselen' || id === 'standar-eclipse-amour' || id === 'standar-simpul-sutra' || id === 'standar-grand-pelaminan' || id === 'standar-serenade-camelia' || id === 'standar-timeless-botanical' || id === 'standar-voilier-de-soie' || id === 'standar-modern-ivova' ? [
-        imageSlot('heroImage', 'Foto sampul dan pembuka', 'Foto utama untuk sampul atau bagian pembuka template.', '16:9 atau 4:5'),
-        imageSlot('bridePortrait', id === 'standar-modern-ivova' || id === 'standar-royal-classic' || id === 'standar-langit-porselen' || id === 'standar-eclipse-amour' || id === 'standar-simpul-sutra' || id === 'standar-serenade-camelia' || id === 'standar-grand-pelaminan' ? 'Potret mempelai wanita' : 'Potret utama pasangan', id === 'standar-modern-ivova' || id === 'standar-royal-classic' || id === 'standar-langit-porselen' || id === 'standar-eclipse-amour' || id === 'standar-simpul-sutra' || id === 'standar-serenade-camelia' || id === 'standar-grand-pelaminan' ? 'Foto potret untuk profil mempelai wanita.' : 'Foto potret pasangan yang ditampilkan pada bagian profil kedua mempelai.', '3:4'),
-        ...(id === 'standar-modern-ivova' || id === 'standar-royal-classic' || id === 'standar-langit-porselen' || id === 'standar-eclipse-amour' || id === 'standar-simpul-sutra' || id === 'standar-serenade-camelia' || id === 'standar-grand-pelaminan' ? [imageSlot('groomPortrait', 'Potret mempelai pria', 'Foto potret untuk profil mempelai pria.', '3:4')] : []),
-        imageSlot('galleryImages', 'Galeri momen', 'Koleksi foto untuk bagian galeri template.', 'Bebas', true),
-        ] : []),
+        imageSlot('shareImage', 'Foto Preview Chat WA / Link', 'Foto khusus (disarankan 1:1 persegi) yang muncul saat tautan undangan dibagikan di WhatsApp/Telegram.', '1:1'),
+        imageSlot('heroImage', 'Foto sampul dan pembuka', 'Foto utama pasangan untuk bagian pembuka undangan (opsional).', '16:9 atau 4:5'),
+        imageSlot('bridePortrait', 'Potret mempelai wanita', 'Foto potret untuk profil mempelai wanita.', '3:4'),
+        imageSlot('groomPortrait', 'Potret mempelai pria', 'Foto potret untuk profil mempelai pria.', '3:4'),
+        ...(id === 'standar-sakinah-monogram' ? [imageSlot('closingImage', 'Foto penutup undangan', 'Foto pasangan untuk bingkai kotak penutup sebelum ucapan terima kasih (opsional).', '1:1 atau 3:4')] : []),
+        imageSlot('galleryImages', 'Galeri momen pasangan', 'Koleksi foto pasangan untuk bagian galeri (opsional — jika kosong, bagian galeri otomatis disembunyikan).', 'Bebas', true),
       ],
       defaultData: {
         brideName: template.demoData.brideName,

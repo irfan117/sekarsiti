@@ -11,7 +11,10 @@ import {
   ChevronRight,
   PlusCircle,
   RefreshCw,
-  FolderOpen
+  FolderOpen,
+  CheckCircle2,
+  Circle,
+  BookOpen
 } from 'lucide-react';
 import { ClientInvitationData } from '../../types/clientInvitation';
 import { AdminStore } from '../../admin/adminStore';
@@ -401,6 +404,92 @@ export const ClientPortal: React.FC<ClientPortalProps> = ({
 
       {/* Main Content Area */}
       <main className="max-w-6xl mx-auto px-4 sm:px-8 py-4 sm:py-6 space-y-6 pb-20 md:pb-6">
+        {/* 3-Step Quick Onboarding Checklist (Menggantikan panduan manual) */}
+        {(() => {
+          const hasShareOrHero = Boolean(
+            currentClient.mediaSlots?.shareImage || currentClient.mediaSlots?.heroImage
+          );
+          const hasGuests = (currentClient.guestLinks || []).length > 0;
+          const isLive = currentClient.status === 'published';
+          const doneCount = [hasShareOrHero, hasGuests, isLive].filter(Boolean).length;
+          return (
+            <section
+              aria-label="Panduan singkat 3 langkah"
+              className="rounded-2xl border border-[#E5DEC9] bg-white/90 p-4 sm:p-5 shadow-2xs"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-stone-100">
+                <div className="flex items-center gap-2">
+                  <BookOpen className="w-4 h-4 text-[#8C6D3F]" />
+                  <h3 className="text-xs sm:text-sm font-bold text-stone-900">
+                    Panduan Cepat Portal Mempelai ({doneCount}/3 selesai)
+                  </h3>
+                </div>
+                <span className="text-[11px] text-stone-500">
+                  Link publik:{' '}
+                  <strong className="font-mono text-stone-800">
+                    {currentClient.slug}.ssiti.tech
+                  </strong>
+                </span>
+              </div>
+              <div className="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('edit')}
+                  className="flex items-start gap-2.5 rounded-xl border border-stone-200/80 bg-[#FAF8F4] px-3 py-2.5 text-left hover:border-[#C5A880] transition-colors cursor-pointer"
+                >
+                  {hasShareOrHero ? (
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  ) : (
+                    <Circle className="w-4 h-4 text-stone-400 shrink-0 mt-0.5" />
+                  )}
+                  <div>
+                    <p className="text-xs font-semibold text-stone-900">1. Foto &amp; Preview Chat WA</p>
+                    <p className="text-[11px] text-stone-500 leading-snug">
+                      Unggah foto mempelai &amp; foto preview WA agar link tampil rapi.
+                    </p>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('share')}
+                  className="flex items-start gap-2.5 rounded-xl border border-stone-200/80 bg-[#FAF8F4] px-3 py-2.5 text-left hover:border-[#C5A880] transition-colors cursor-pointer"
+                >
+                  {hasGuests ? (
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  ) : (
+                    <Circle className="w-4 h-4 text-stone-400 shrink-0 mt-0.5" />
+                  )}
+                  <div>
+                    <p className="text-xs font-semibold text-stone-900">2. Tambah Daftar Tamu</p>
+                    <p className="text-[11px] text-stone-500 leading-snug">
+                      Buat link personal per nama tamu atau impor dari Excel.
+                    </p>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenInvitation(currentClient)}
+                  className="flex items-start gap-2.5 rounded-xl border border-stone-200/80 bg-[#FAF8F4] px-3 py-2.5 text-left hover:border-[#C5A880] transition-colors cursor-pointer"
+                >
+                  {isLive ? (
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                  ) : (
+                    <Circle className="w-4 h-4 text-stone-400 shrink-0 mt-0.5" />
+                  )}
+                  <div>
+                    <p className="text-xs font-semibold text-stone-900">3. Cek &amp; Sebar Undangan</p>
+                    <p className="text-[11px] text-stone-500 leading-snug">
+                      {isLive
+                        ? 'Undangan aktif & siap dibagikan ke WhatsApp tamu.'
+                        : 'Selesaikan pembayaran agar undangan aktif publik.'}
+                    </p>
+                  </div>
+                </button>
+              </div>
+            </section>
+          );
+        })()}
+
         {/* Desktop Tab Selector */}
         <div className="hidden md:flex border-b border-stone-200 overflow-x-auto no-scrollbar gap-2 sm:gap-4">
           <button

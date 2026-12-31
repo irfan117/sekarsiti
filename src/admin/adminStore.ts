@@ -268,19 +268,31 @@ export class AdminStore {
         updated_at: new Date().toISOString()
       };
 
-      const { error: upsertErr } = await supabase.from('invitations').upsert(payload, { onConflict: 'id' });
-      if (upsertErr) {
+      // Gunakan UPDATE terlebih dahulu agar baris `published` milik klien tidak terbentur policy INSERT `pending/draft`
+      const { data: updatedRows, error: updateErr } = await supabase
+        .from('invitations')
+        .update(payload)
+        .eq('id', order.id)
+        .select('id');
+
+      if (!updateErr && Array.isArray(updatedRows) && updatedRows.length > 0) {
+        return;
+      }
+
+      // Jika baris belum ada di database (draf/pesanan baru), lakukan INSERT
+      const { error: insertErr } = await supabase.from('invitations').insert(payload);
+      if (insertErr) {
         // Jika terjadi error 409 (misal konflik unique constraint slug karena ada duplikat slug),
         // otomatis buat slug unik dan coba simpan sekali lagi
-        if (upsertErr.code === '23505' || upsertErr.message?.includes('duplicate key')) {
+        if (insertErr.code === '23505' || insertErr.message?.includes('duplicate key')) {
           const uniqueSlug = `${payload.slug}-${Date.now().toString().slice(-4)}`;
           payload.slug = uniqueSlug;
           payload.access_code = uniqueSlug;
           order.slug = uniqueSlug;
           order.accessCode = uniqueSlug;
-          await supabase.from('invitations').upsert(payload, { onConflict: 'id' });
+          await supabase.from('invitations').insert(payload);
         } else {
-          console.warn('Upsert invitation notice:', upsertErr.message || upsertErr);
+          console.warn('Sync invitation notice:', insertErr.message || insertErr);
         }
       }
     } catch (err) {

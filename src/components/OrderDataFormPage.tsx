@@ -97,10 +97,14 @@ function formatEventDate(dateValue: string): string {
 
 function buildSlug(brideName: string, groomName: string): string {
   const base = `${brideName || 'mempelai'}-${groomName || 'pasangan'}`;
-  return base
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-+|-+$/g, '');
+  return (
+    base
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 60)
+      .replace(/-+$/, '') || 'undangan-mempelai'
+  );
 }
 
 export const OrderDataFormPage: React.FC<OrderDataFormPageProps> = ({
@@ -523,6 +527,7 @@ export const OrderDataFormPage: React.FC<OrderDataFormPageProps> = ({
       audioUrl: finalAudioUrl,
       mediaSlots: {
         ...placedMedia,
+        shareImage: uploadedPhotos[0] || '',
         heroImage: placedMedia.heroImage || uploadedPhotos[0] || '',
         bridePortrait: placedMedia.bridePortrait || uploadedPhotos[1] || '',
         groomPortrait: placedMedia.groomPortrait || uploadedPhotos[2] || '',

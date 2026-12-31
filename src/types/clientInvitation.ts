@@ -107,6 +107,7 @@ export interface ClientInvitationData {
 
   // Template-Specific Media Slots (Bebas tanpa batasan kaku umum)
   mediaSlots: {
+    shareImage?: string; // Foto khusus thumbnail preview link WhatsApp / Telegram (rasio 1:1)
     heroImage?: string;
     heroVideo?: string;
     bridePortrait?: string;

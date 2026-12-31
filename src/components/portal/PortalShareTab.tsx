@@ -71,7 +71,7 @@ Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i un
 Tautan undangan digital personal Anda:
 ${link}
 
-Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.
+Mohon berkenan mengisi *Konfirmasi Kehadiran (RSVP)* & *Ucapan Doa Restu* di bagian bawah undangan. Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir.
 
 Terima kasih,
 *${client.brideName} & ${client.groomName}*`;
