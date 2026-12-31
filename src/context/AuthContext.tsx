@@ -96,6 +96,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (!user) {
       setIsAdmin(false);
       AdminStore.setAdminRole(false);
+      AdminStore.initFromSupabase(true).catch(() => {});
       return;
     }
     setRoleLoading(true);
@@ -103,6 +104,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (!active) return;
       setIsAdmin(admin);
       AdminStore.setAdminRole(admin);
+      // Muat ulang data terotentikasi (baik admin maupun pemilik undangan di Portal Mempelai)
+      AdminStore.initFromSupabase(true).catch(() => {});
       setRoleLoading(false);
     });
     return () => {

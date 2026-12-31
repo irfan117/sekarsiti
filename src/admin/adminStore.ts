@@ -97,86 +97,107 @@ export class AdminStore {
 
     if (isSupabaseConfigured) {
       try {
-        const { data, error } = await supabase
-          .from('invitations')
-          .select('*')
-          .order('created_at', { ascending: false });
+        const isAdmin = this.isAdminAuthenticatedSync();
+        const portalSession = getPortalSession();
+        const sessionEmail = getSupabaseSessionEmailSync();
+        const { data: sessionData } = await supabase.auth.getSession();
+        const hasAuthSession = Boolean(sessionData?.session);
 
-        if (!error && data) {
-          const isAdmin = this.isAdminAuthenticatedSync();
-          const portalSession = getPortalSession();
-          const sessionEmail = getSupabaseSessionEmailSync();
+        // 1. Ambil undangan publik (published, tanpa PII) melalui RPC aman
+        const { data: publicRpcData } = await supabase.rpc('get_public_invitations');
+        const publicRows: any[] = Array.isArray(publicRpcData) ? publicRpcData : [];
 
-          if (data.length > 0) {
-            const mapped = data.map((item: any) => {
-              const isOwner =
-                (sessionEmail && (item.client_email || '').trim().toLowerCase() === sessionEmail) ||
-                (portalSession &&
-                (portalSession.clientId === item.id ||
-                  (item.slug && portalSession.code.toLowerCase() === item.slug.toLowerCase()) ||
-                  (item.access_code && portalSession.code.toLowerCase() === item.access_code.toLowerCase())));
-
-              return {
-                id: item.id,
-                clientName: item.client_name,
-                clientPhone: isAdmin || isOwner ? item.client_phone || '' : '',
-                clientEmail: isAdmin || isOwner ? item.client_email || '' : '',
-                templateId: item.template_id || 'ruang-rasa',
-                status: item.status || 'pending',
-                createdAt: item.created_at,
-                updatedAt: item.updated_at,
-                slug: item.slug,
-                brideName: item.bride_name || '',
-                brideFullName: item.bride_full_name || '',
-                brideParents: item.bride_parents || '',
-                brideInstagram: item.bride_instagram || '',
-                groomName: item.groom_name || '',
-                groomFullName: item.groom_full_name || '',
-                groomParents: item.groom_parents || '',
-                groomInstagram: item.groom_instagram || '',
-                eventDateFormatted: item.event_date_formatted || '',
-                countdownIsoDate: item.countdown_iso_date || '',
-                akadTime: item.akad_time || '',
-                akadVenue: item.akad_venue || '',
-                resepsiTime: item.resepsi_time || '',
-                resepsiVenue: item.resepsi_venue || '',
-                city: item.city || '',
-                mapsUrl: item.maps_url || '',
-                quoteText: item.quote_text || '',
-                quoteSource: item.quote_source || '',
-                bankName: item.bank_name || '',
-                accountNumber: item.account_number || '',
-                accountHolder: item.account_holder || '',
-                secondaryBankName: item.secondary_bank_name || '',
-                secondaryAccountNumber: item.secondary_account_number || '',
-                secondaryAccountHolder: item.secondary_account_holder || '',
-                songTitle: item.song_title || '',
-                audioUrl: sanitizeAudioUrl(item.audio_url),
-                mediaSlots: item.media_slots || {},
-                accessCode: item.access_code || item.slug || item.id,
-                // IDOR & Privacy: PIN hanya diisi jika pemanggil adalah admin atau pemilik sah portal
-                pinCode: isAdmin || isOwner ? item.pin_code || '' : '',
-                guestLinks: item.guest_links || [],
-                guestbookEntries: item.guestbook_entries || [],
-                rsvpList: item.rsvp_list || []
-              };
-            });
-            memoryOrders = mapped;
-            // Hanya simpan order master ke localStorage jika pengguna adalah admin
-            if (isAdmin) {
-              writePersistedJson(ADMIN_ORDERS_STORAGE_KEY, mapped);
-            }
-            isLoadedFromSupabase = true;
-            this.notify();
-            return mapped;
-          } else {
-            // Jika tabel di database masih kosong, lakukan inisialisasi awal (seed)
-            for (const seed of INITIAL_SEED_ORDERS) {
-              await this.syncToSupabase(seed);
-            }
-            isLoadedFromSupabase = true;
-            return memoryOrders;
+        // 2. Jika terotentikasi (admin atau klien di Portal Mempelai), ambil baris yang diizinkan RLS
+        let authRows: any[] = [];
+        if (hasAuthSession) {
+          const { data: ownOrAdminRows, error: authErr } = await supabase
+            .from('invitations')
+            .select('*')
+            .order('created_at', { ascending: false });
+          if (!authErr && Array.isArray(ownOrAdminRows)) {
+            authRows = ownOrAdminRows;
           }
+        }
+
+        // Gabungkan: data terotentikasi (lengkap dengan guest_links/email milik sendiri) menimpa data publik
+        const mergedById = new Map<string, any>();
+        for (const item of publicRows) {
+          if (item?.id) mergedById.set(item.id, item);
+        }
+        for (const item of authRows) {
+          if (item?.id) mergedById.set(item.id, item);
+        }
+        const data = Array.from(mergedById.values());
+
+        if (data.length > 0) {
+          const mapped = data.map((item: any) => {
+            const isOwner =
+              (sessionEmail && (item.client_email || '').trim().toLowerCase() === sessionEmail) ||
+              (portalSession &&
+              (portalSession.clientId === item.id ||
+                (item.slug && portalSession.code.toLowerCase() === item.slug.toLowerCase()) ||
+                (item.access_code && portalSession.code.toLowerCase() === item.access_code.toLowerCase())));
+
+            return {
+              id: item.id,
+              clientName: item.client_name,
+              clientPhone: isAdmin || isOwner ? item.client_phone || '' : '',
+              clientEmail: isAdmin || isOwner ? item.client_email || '' : '',
+              templateId: item.template_id || 'ruang-rasa',
+              status: item.status || 'pending',
+              createdAt: item.created_at,
+              updatedAt: item.updated_at,
+              slug: item.slug,
+              brideName: item.bride_name || '',
+              brideFullName: item.bride_full_name || '',
+              brideParents: item.bride_parents || '',
+              brideInstagram: item.bride_instagram || '',
+              groomName: item.groom_name || '',
+              groomFullName: item.groom_full_name || '',
+              groomParents: item.groom_parents || '',
+              groomInstagram: item.groom_instagram || '',
+              eventDateFormatted: item.event_date_formatted || '',
+              countdownIsoDate: item.countdown_iso_date || '',
+              akadTime: item.akad_time || '',
+              akadVenue: item.akad_venue || '',
+              resepsiTime: item.resepsi_time || '',
+              resepsiVenue: item.resepsi_venue || '',
+              city: item.city || '',
+              mapsUrl: item.maps_url || '',
+              quoteText: item.quote_text || '',
+              quoteSource: item.quote_source || '',
+              bankName: item.bank_name || '',
+              accountNumber: item.account_number || '',
+              accountHolder: item.account_holder || '',
+              secondaryBankName: item.secondary_bank_name || '',
+              secondaryAccountNumber: item.secondary_account_number || '',
+              secondaryAccountHolder: item.secondary_account_holder || '',
+              songTitle: item.song_title || '',
+              audioUrl: sanitizeAudioUrl(item.audio_url),
+              mediaSlots: item.media_slots || {},
+              accessCode: item.access_code || item.slug || item.id,
+              // IDOR & Privacy: PIN hanya diisi jika pemanggil adalah admin atau pemilik sah portal
+              pinCode: isAdmin || isOwner ? item.pin_code || '' : '',
+              guestLinks: item.guest_links || [],
+              guestbookEntries: item.guestbook_entries || [],
+              rsvpList: item.rsvp_list || []
+            };
+          });
+          memoryOrders = mapped;
+          // Hanya simpan order master ke localStorage jika pengguna adalah admin
+          if (isAdmin) {
+            writePersistedJson(ADMIN_ORDERS_STORAGE_KEY, mapped);
+          }
+          isLoadedFromSupabase = true;
+          this.notify();
+          return mapped;
+        } else if (isAdmin) {
+          // Hanya admin yang boleh menginisialisasi seed jika database benar-benar kosong
+          for (const seed of INITIAL_SEED_ORDERS) {
+            await this.syncToSupabase(seed);
+          }
+          isLoadedFromSupabase = true;
+          return memoryOrders;
         }
       } catch (err) {
         console.warn('Supabase fetch error, fallback to memory dummy:', err);
@@ -267,19 +288,44 @@ export class AdminStore {
     }
   }
 
-  /** Sinkronisasi khusus RSVP / Buku Tamu dari tamu agar tidak menimpa client_email, client_phone, atau kolom lain. */
-  private static async syncGuestFeedbackToSupabase(
-    id: string,
-    patch: { rsvp_list?: ClientInvitationData['rsvpList']; guestbook_entries?: ClientInvitationData['guestbookEntries']; updated_at: string }
+  /** Kirim RSVP tamu melalui RPC SECURITY DEFINER (tidak pernah menyentuh client_email/status). */
+  private static async submitGuestRsvpToSupabase(
+    invitationId: string,
+    rsvp: { name: string; attendance: string; count: number }
   ): Promise<void> {
     if (!isSupabaseConfigured) return;
     try {
-      const { error } = await supabase.from('invitations').update(patch).eq('id', id);
+      const { error } = await supabase.rpc('submit_guest_rsvp', {
+        p_invitation_id: invitationId,
+        p_name: rsvp.name,
+        p_attendance: rsvp.attendance,
+        p_count: rsvp.count,
+      });
       if (error) {
-        console.warn('Update guest feedback notice:', error.message || error);
+        console.warn('Submit guest RSVP notice:', error.message || error);
       }
     } catch (err) {
-      console.error('Failed to sync guest feedback to Supabase:', err);
+      console.error('Failed to submit guest RSVP to Supabase:', err);
+    }
+  }
+
+  /** Kirim ucapan tamu melalui RPC SECURITY DEFINER (tidak pernah menyentuh client_email/status). */
+  private static async submitGuestWishToSupabase(
+    invitationId: string,
+    entry: { name: string; message: string }
+  ): Promise<void> {
+    if (!isSupabaseConfigured) return;
+    try {
+      const { error } = await supabase.rpc('submit_guest_wish', {
+        p_invitation_id: invitationId,
+        p_name: entry.name,
+        p_message: entry.message,
+      });
+      if (error) {
+        console.warn('Submit guest wish notice:', error.message || error);
+      }
+    } catch (err) {
+      console.error('Failed to submit guest wish to Supabase:', err);
     }
   }
 
@@ -679,10 +725,7 @@ export class AdminStore {
       updatedAt: new Date().toISOString()
     };
     this.saveStore(orders);
-    this.syncGuestFeedbackToSupabase(orders[index].id, {
-      rsvp_list: orders[index].rsvpList,
-      updated_at: orders[index].updatedAt,
-    });
+    this.submitGuestRsvpToSupabase(orders[index].id, rsvp);
   }
 
   static addGuestbook(
@@ -707,10 +750,7 @@ export class AdminStore {
       updatedAt: new Date().toISOString()
     };
     this.saveStore(orders);
-    this.syncGuestFeedbackToSupabase(orders[index].id, {
-      guestbook_entries: orders[index].guestbookEntries,
-      updated_at: orders[index].updatedAt,
-    });
+    this.submitGuestWishToSupabase(orders[index].id, entry);
   }
 
   static update(id: string, updates: Partial<ClientInvitationData>): ClientInvitationData {

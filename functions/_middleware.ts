@@ -181,23 +181,23 @@ export const onRequest: PagesFunction<Env> = async (context) => {
 
   let invitation: InvitationPreviewRow | null = null;
   try {
-    const encoded = encodeURIComponent(slug);
-    const select =
-      'id,slug,bride_name,groom_name,client_name,event_date_formatted,akad_venue,resepsi_venue,city,media_slots';
-    const queryUrl = `${supabaseUrl.replace(/\/+$/, '')}/rest/v1/invitations?or=(slug.eq.${encoded},id.eq.${encoded})&select=${select}&limit=1`;
+    const rpcUrl = `${supabaseUrl.replace(/\/+$/, '')}/rest/v1/rpc/get_public_invitation_by_slug`;
 
-    const dbRes = await fetch(queryUrl, {
+    const dbRes = await fetch(rpcUrl, {
+      method: 'POST',
       headers: {
+        'Content-Type': 'application/json',
         apikey: supabaseKey,
         Authorization: `Bearer ${supabaseKey}`,
       },
+      body: JSON.stringify({ p_identifier: slug }),
       signal: AbortSignal.timeout(2000),
     });
 
     if (dbRes.ok) {
-      const rows = (await dbRes.json()) as InvitationPreviewRow[];
-      if (Array.isArray(rows) && rows.length > 0) {
-        invitation = rows[0];
+      const row = (await dbRes.json()) as InvitationPreviewRow | null;
+      if (row && typeof row === 'object' && row.id) {
+        invitation = row;
       }
     }
   } catch {
