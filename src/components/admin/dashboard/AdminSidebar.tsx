@@ -213,10 +213,10 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
           <button
             onClick={onResetData}
             className="w-full flex items-center gap-2 px-3 py-1.5 rounded text-stone-500 hover:text-stone-300 hover:bg-[#1A1918] transition-colors cursor-pointer text-[11px]"
-            title="Reset ke template contoh bawaan"
+            title="Muat ulang daftar pesanan terbaru dari database Supabase"
           >
             <RefreshCw className="w-3.5 h-3.5" />
-            <span>Reset Data Contoh</span>
+            <span>Segarkan dari Database</span>
           </button>
         </div>
       </nav>

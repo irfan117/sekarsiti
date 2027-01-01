@@ -47,7 +47,7 @@ const standardTemplateRegistry = Object.fromEntries(
       description: template.description,
       hasDresscode: false,
       hasFilmstrip: false,
-      hasStoryChapters: id === 'standar-royal-classic' || id === 'standar-sakinah-monogram' || id === 'standar-langit-porselen' || id === 'standar-eclipse-amour' || id === 'standar-simpul-sutra' || id === 'standar-serenade-camelia' || id === 'standar-grand-pelaminan',
+      hasStoryChapters: id === 'standar-royal-classic' || id === 'standar-sakinah-monogram' || id === 'standar-langit-porselen' || id === 'standar-eclipse-amour' || id === 'standar-simpul-sutra' || id === 'standar-serenade-camelia' || id === 'standar-grand-pelaminan' || id === 'standar-timeless-botanical' || id === 'standar-voilier-de-soie',
       hasWaxSeal: false,
       mediaSlots: [
         imageSlot('shareImage', 'Foto Preview Chat WA / Link', 'Foto khusus (disarankan 1:1 persegi) yang muncul saat tautan undangan dibagikan di WhatsApp/Telegram.', '1:1'),

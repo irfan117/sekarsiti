@@ -59,23 +59,22 @@ export const AdminDashboard: React.FC<AdminDashboardProps> = ({
   };
 
   const handleCopyClientAccess = (order: ClientInvitationData) => {
-    const code = order.accessCode || order.slug || order.id;
-    const pin = order.pinCode || '7429';
-    const origin = typeof window !== 'undefined' ? window.location.origin : '';
-    const portalUrl = `${origin}/?portal=${encodeURIComponent(code)}&pin=${encodeURIComponent(pin)}`;
     const universalNoNameUrl = AdminStore.generateUniversalShareLink(order, { hideGuestName: true });
+    const portalUrl = 'https://ssiti.tech/?view=portal';
+    const emailInfo = order.clientEmail
+      ? `• Email Login: ${order.clientEmail}`
+      : `• Email Login: (gunakan email yang didaftarkan saat pemesanan)`;
 
-    const message = `Halo ${order.clientName}, pesanan undangan pernikahan digital Anda di Sekarsiti Studio telah disiapkan! ✨
+    const message = `Halo ${order.clientName}, pesanan undangan pernikahan digital Anda di Sekarsiti Studio telah siap! ✨
 
 1️⃣ *Tautan Undangan Digital Anda:*
 🔗 ${universalNoNameUrl}
 
-2️⃣ *Portal Mempelai (Untuk Lengkapi Data, Unggah Foto & Lagu, serta Sebar WA & RSVP):*
+2️⃣ *Portal Mempelai (Lengkapi Foto, Preview Chat WA, Kisah Cinta, Sebar WA & RSVP):*
 🔗 ${portalUrl}
-• Kode Akses: ${code}
-• Sandi PIN: ${pin}
+${emailInfo}
 
-Di dalam Portal Mempelai, Anda dapat langsung mengunggah foto prewedding/galeri, melengkapi detail acara, mengatur musik latar, serta membuat tautan nama tamu & memantau konfirmasi RSVP. Semoga persiapan hari bahagia Anda berjalan lancar!`;
+Silakan masuk ke Portal Mempelai dengan akun Anda untuk menambahkan daftar nama tamu, memantau RSVP/ucapan, dan menyebarkan tautan undangan. Semoga persiapan hari bahagia Anda berjalan lancar!`;
 
     safeCopyToClipboard(message);
     showToast(`Pesan akses & tautan undangan untuk ${order.clientName} berhasil disalin!`);
@@ -179,10 +178,10 @@ Di dalam Portal Mempelai, Anda dapat langsung mengunggah foto prewedding/galeri,
     }
   };
 
-  const handleResetData = () => {
-    if (window.confirm('Reset seluruh data undangan ke kondisi contoh awal Sekarsiti? Perubahan kustom saat ini akan diganti.')) {
-      AdminStore.resetToDefaultSeed();
-      showToast('Data berhasil di-reset ke kondisi awal');
+  const handleResetData = async () => {
+    if (window.confirm('Muat ulang seluruh daftar pesanan terbaru dari database Supabase?')) {
+      await AdminStore.initFromSupabase(true);
+      showToast('Daftar pesanan berhasil disegarkan dari database');
     }
   };
 

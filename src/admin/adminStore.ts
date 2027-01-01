@@ -26,11 +26,10 @@ export interface AdminStoreStats {
 
 type StoreListener = () => void;
 
-// In-memory cache for fast UI updates, with browser persistence as fallback.
-let memoryOrders: ClientInvitationData[] = readPersistedJson<ClientInvitationData[]>(
-  ADMIN_ORDERS_STORAGE_KEY,
-  [...INITIAL_SEED_ORDERS]
-);
+// In-memory cache for fast UI updates. Start empty when Supabase is configured so dummy seeds never pollute real Admin lists.
+let memoryOrders: ClientInvitationData[] = isSupabaseConfigured
+  ? []
+  : readPersistedJson<ClientInvitationData[]>(ADMIN_ORDERS_STORAGE_KEY, [...INITIAL_SEED_ORDERS]);
 let isLoadedFromSupabase = false;
 
 export class AdminStore {
@@ -191,13 +190,11 @@ export class AdminStore {
           isLoadedFromSupabase = true;
           this.notify();
           return mapped;
-        } else if (isAdmin) {
-          // Hanya admin yang boleh menginisialisasi seed jika database benar-benar kosong
-          for (const seed of INITIAL_SEED_ORDERS) {
-            await this.syncToSupabase(seed);
-          }
+        } else {
+          memoryOrders = [];
           isLoadedFromSupabase = true;
-          return memoryOrders;
+          this.notify();
+          return [];
         }
       } catch (err) {
         console.warn('Supabase fetch error, fallback to memory dummy:', err);
@@ -916,7 +913,7 @@ Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i se
 Informasi lengkap acara & tautan undangan digital dapat diakses melalui:
 ${link}
 
-Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk berbagi kebahagiaan bersama kami.
+Mohon berkenan mengisi *Konfirmasi Kehadiran (RSVP)* & *Ucapan Doa Restu* di bagian bawah undangan. Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk berbagi kebahagiaan bersama kami.
 
 Terima kasih,
 *${invitation.brideName} & ${invitation.groomName}*`;
@@ -938,7 +935,7 @@ Tempat: ${invitation.resepsiVenue}, ${invitation.city}
 Tautan Undangan Resmi Digital Anda:
 ${link}
 
-Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir dan memberikan doa restu.
+Mohon berkenan mengisi Konfirmasi Kehadiran (RSVP) & Ucapan Doa Restu di dalam undangan. Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir dan memberikan doa restu.
 
 Hormat kami yang berbahagia,
 ${invitation.brideName} & ${invitation.groomName}`;

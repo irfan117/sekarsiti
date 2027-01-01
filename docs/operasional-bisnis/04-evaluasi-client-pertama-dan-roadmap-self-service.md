@@ -113,8 +113,8 @@ Dalam model jasa manual, empati manusia menutupi kerumitan; dalam *self-service*
   - Tambahkan editor opsional **`storyChapters` (Kisah Cinta)** di Portal Mempelai (`PortalDataFormTab.tsx`).
   - Pastikan `buildSlug()` menghasilkan slug aman DNS (maks. 60 karakter) agar subdomain otomatis (`https://<slug>.ssiti.tech`) langsung aktif lewat Worker wildcard saat pembayaran terverifikasi.
 - [x] **Tanamkan Panduan & Checklist 3 Langkah di Portal Mempelai (`ClientPortal.tsx`)** serta perbarui ajakan RSVP/doa pada template pesan WA (`PortalShareTab.tsx`).
-- [ ] **Rapikan Admin Dashboard**: Hapus ketergantungan *dummy seed* yang membingungkan dan ringkas modal admin yang jarang dipakai.
-- [ ] **Selesaikan 2 Template Standar Terakhir**: Konversi `Timeless Botanical` & `Voilier de Soie` ke React native lalu hapus sisa file HTML di `templstandar/`.
+- [x] **Rapikan Admin Dashboard**: Hapus ketergantungan *dummy seed* yang membingungkan (`adminStore.ts`), perbarui tombol menjadi *Segarkan dari Database*, perbarui pesan akses klien ke subdomain & login email modern, serta tambahkan ajakan RSVP/doa di pesan WA.
+- [x] **Selesaikan 2 Template Standar Terakhir**: Konversi `Timeless Botanical` & `Voilier de Soie` ke React native (keduanya lulus evaluasi visual putaran ke-2 dengan status **PASS**) dan hapus seluruh sisa file HTML di `templstandar/`.
 
 ### Fase 2 — Kurangi Gesekan Alur Self-Service & Tingkatkan Konversi
 - [ ] **Sederhanakan Form Order (`OrderDataFormPage.tsx`)**: Pisahkan antara *Data Inti* (wajib untuk preview & bayar) dan *Data Tambahan* (opsional, bisa diisi nanti di Portal Mempelai), serta pertimbangkan agar calon pembeli bisa mencoba *Live Preview* sebelum dipaksa membuat akun.
